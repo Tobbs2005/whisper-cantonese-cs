@@ -1,0 +1,8 @@
+# Pipeline check with the smallest model. Runs anywhere (even CPU / Mac) in minutes with --smoke.
+name: smoke_tiny_lora
+base_model: openai/whisper-tiny
+method: lora
+learning_rate: 1.0e-4
+batch_size: 4
+epochs: 1
+gradient_checkpointing: false

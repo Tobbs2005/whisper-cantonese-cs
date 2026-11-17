@@ -1,0 +1,8 @@
+# Phase 3 (optional). Synthetic only, Small. Still scored on the real test set. Runs on: local RTX 4070.
+name: R10_small_synth_only
+base_model: openai/whisper-small
+method: full
+learning_rate: 1.0e-5
+batch_size: 16
+epochs: 5
+train_manifests: [data/manifests/synth_1x.jsonl]

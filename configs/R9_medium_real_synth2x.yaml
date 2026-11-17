@@ -1,0 +1,10 @@
+# Phase 3. Real + 2x synthetic, Medium. Runs on: Google Cloud L4.
+name: R9_medium_real_synth2x
+base_model: openai/whisper-medium
+method: lora          # TODO: same recipe as R8
+learning_rate: 1.0e-4
+batch_size: 8
+grad_accum: 2
+epochs: 5
+lora: {r: 32, alpha: 64}
+train_manifests: [data/manifests/train.jsonl, data/manifests/synth_1x.jsonl, data/manifests/synth_2x_extra.jsonl]

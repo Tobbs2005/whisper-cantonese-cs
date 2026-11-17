@@ -1,0 +1,9 @@
+# Phase 1. Small with LoRA (control for R2b; also LoRA vs full on Small vs R1). Runs on: local RTX 4070.
+name: R3_small_lora
+base_model: openai/whisper-small
+method: lora
+learning_rate: 1.0e-4
+batch_size: 16
+grad_accum: 1
+epochs: 5
+lora: {r: 32, alpha: 64}

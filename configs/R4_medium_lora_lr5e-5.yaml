@@ -1,0 +1,9 @@
+# Phase 2. Lower LR for the bigger model. Runs on: Google Cloud L4.
+name: R4_medium_lora_lr5e-5
+base_model: openai/whisper-medium
+method: lora
+learning_rate: 5.0e-5
+batch_size: 8
+grad_accum: 2
+epochs: 5
+lora: {r: 32, alpha: 64}

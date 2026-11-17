@@ -1,0 +1,8 @@
+# Phase 1. Paper's Small run (full fine-tune). Paper MER: 14.28%. Runs on: local RTX 4070.
+name: R1_small_full
+base_model: openai/whisper-small
+method: full
+learning_rate: 1.0e-5
+batch_size: 16
+grad_accum: 1
+epochs: 5

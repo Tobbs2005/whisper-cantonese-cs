@@ -1,0 +1,10 @@
+# Phase 3 control. Real only, same number of optimizer steps as R8 (train set is ~half R8's, so 2x epochs).
+# Answers: is R8's gain from new data or just more training steps? Runs on: Google Cloud L4.
+name: R8c_medium_real_samesteps
+base_model: openai/whisper-medium
+method: lora          # TODO: same recipe as R8
+learning_rate: 1.0e-4
+batch_size: 8
+grad_accum: 2
+epochs: 10            # TODO: set so total steps match R8
+lora: {r: 32, alpha: 64}

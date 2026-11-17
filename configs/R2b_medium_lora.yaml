@@ -1,0 +1,9 @@
+# Phase 1. Medium with LoRA, same setup as R3, so R2b vs R3 isolates model size. Runs on: Google Cloud L4.
+name: R2b_medium_lora
+base_model: openai/whisper-medium
+method: lora
+learning_rate: 1.0e-4
+batch_size: 8
+grad_accum: 2
+epochs: 5
+lora: {r: 32, alpha: 64}

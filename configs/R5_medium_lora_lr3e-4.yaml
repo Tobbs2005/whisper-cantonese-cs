@@ -1,0 +1,9 @@
+# Phase 2. Higher LR, to bracket the best rate. Runs on: Google Cloud L4.
+name: R5_medium_lora_lr3e-4
+base_model: openai/whisper-medium
+method: lora
+learning_rate: 3.0e-4
+batch_size: 8
+grad_accum: 2
+epochs: 5
+lora: {r: 32, alpha: 64}

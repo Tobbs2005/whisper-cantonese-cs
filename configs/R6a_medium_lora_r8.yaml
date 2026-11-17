@@ -1,0 +1,9 @@
+# Phase 2. Less trainable capacity. Set learning_rate to the best of R2b/R4/R5 (by dev MER) before running.
+name: R6a_medium_lora_r8
+base_model: openai/whisper-medium
+method: lora
+learning_rate: 1.0e-4   # TODO: best of R2b, R4, R5
+batch_size: 8
+grad_accum: 2
+epochs: 5
+lora: {r: 8, alpha: 16}

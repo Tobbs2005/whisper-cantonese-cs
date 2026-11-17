@@ -1,0 +1,10 @@
+# Phase 1. Paper's Medium run (full fine-tune). Paper MER: 19.51%. Runs on: Google Cloud L4 (24 GB).
+# LR follows Whisper's fine-tuning guidance (~40x below pretraining LR): 6.25e-6 for Medium.
+# Doesn't fit a 12 GB 4070 with standard AdamW; to try locally set optim: adamw_bnb_8bit, batch_size: 2, grad_accum: 8.
+name: R2_medium_full
+base_model: openai/whisper-medium
+method: full
+learning_rate: 6.25e-6
+batch_size: 8
+grad_accum: 2
+epochs: 5

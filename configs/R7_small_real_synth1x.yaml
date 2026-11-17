@@ -1,0 +1,8 @@
+# Phase 3. Real + 1x synthetic, Small. Copy Small's best recipe from Phase 1/2 before running. Runs on: local RTX 4070.
+name: R7_small_real_synth1x
+base_model: openai/whisper-small
+method: full          # TODO: Small's best recipe
+learning_rate: 1.0e-5
+batch_size: 16
+epochs: 5
+train_manifests: [data/manifests/train.jsonl, data/manifests/synth_1x.jsonl]

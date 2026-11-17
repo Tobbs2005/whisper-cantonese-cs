@@ -1,0 +1,10 @@
+# Phase 3. Real + 1x synthetic, Medium. Copy Medium's best recipe from Phase 2. Runs on: Google Cloud L4.
+name: R8_medium_real_synth1x
+base_model: openai/whisper-medium
+method: lora          # TODO: Medium's best recipe
+learning_rate: 1.0e-4
+batch_size: 8
+grad_accum: 2
+epochs: 5
+lora: {r: 32, alpha: 64}
+train_manifests: [data/manifests/train.jsonl, data/manifests/synth_1x.jsonl]
