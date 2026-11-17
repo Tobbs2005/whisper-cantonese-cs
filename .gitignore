@@ -1,0 +1,20 @@
+# dataset audio is research-use only: never commit it
+data/raw/
+data/synthetic/
+*.wav
+*.zip
+
+# training outputs (large)
+runs/
+*.safetensors
+*.bin
+*.pt
+
+# keep small result files (metrics, predictions) but not big ones
+results/**/predictions.jsonl
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
