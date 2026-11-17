@@ -1,0 +1,12 @@
+# Phase 1. Paper's Medium run (full fine-tune), squeezed onto a 12 GB RTX 4070 Super:
+# 8-bit AdamW (bitsandbytes) + gradient checkpointing + small batches (effective batch 16, same as R2).
+# Paper MER: 19.51%. If it runs out of memory, use R2_medium_full.yaml on a 24 GB GPU instead.
+name: R2_medium_full
+base_model: openai/whisper-medium
+method: full
+learning_rate: 6.25e-6
+optim: adamw_bnb_8bit
+batch_size: 2
+grad_accum: 8
+eval_batch_size: 8
+epochs: 5

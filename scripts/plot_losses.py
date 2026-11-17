@@ -29,7 +29,11 @@ def per_epoch(history):
 def main(runs):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.5))
     for i, name in enumerate(runs):
-        h = json.loads((ROOT / "runs" / name / "log_history.json").read_text())
+        f = ROOT / "runs" / name / "log_history.json"
+        if not f.exists():
+            print(f"skipping {name}: no log_history.json yet")
+            continue
+        h = json.loads(f.read_text())
         train, dev, mer = per_epoch(h)
         c = f"C{i}"
         ax1.plot(list(train), list(train.values()), "--", color=c, label=f"{name} train")
