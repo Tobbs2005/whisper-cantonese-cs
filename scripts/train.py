@@ -78,7 +78,7 @@ def main():
     name = cfg["name"] + ("_smoke" if args.smoke else "")
     out = Path(args.output_dir or ROOT / "runs" / name)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "config.json").write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+    (out / "config.json").write_text(json.dumps(cfg, indent=2), encoding="utf-8", newline="\n")
     set_seed(cfg["seed"])
 
     processor = load_processor(cfg["base_model"])
@@ -157,7 +157,7 @@ def main():
     best = out / "best"
     trainer.save_model(str(best))
     processor.save_pretrained(str(best))
-    (out / "log_history.json").write_text(json.dumps(trainer.state.log_history, indent=2), encoding="utf-8")
+    (out / "log_history.json").write_text(json.dumps(trainer.state.log_history, indent=2), encoding="utf-8", newline="\n")
     print(f"best checkpoint: {trainer.state.best_model_checkpoint} -> saved to {best}")
 
     if cfg["eval_test_at_end"]:

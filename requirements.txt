@@ -9,4 +9,4 @@ tqdm
 matplotlib
 tensorboard
 gdown
-bitsandbytes>=0.45   # 8-bit AdamW (optim: adamw_bnb_8bit); NVIDIA GPUs only
+# optional, installed separately: bitsandbytes>=0.45 (8-bit AdamW, NVIDIA only)

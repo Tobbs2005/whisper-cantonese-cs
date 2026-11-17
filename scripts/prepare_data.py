@@ -73,7 +73,7 @@ def collect(raw_dir: Path) -> list[dict]:
 
 def write(path: Path, items: list[dict]):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         for x in items:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
     hours = sum(x["duration"] for x in items) / 3600

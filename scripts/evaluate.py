@@ -44,11 +44,11 @@ def run_eval(model, processor, manifest, out_dir: Path, limit=None, batch_size=1
     for x, h, u in zip(items, hyps, counts.per_utt):
         rows.append({"id": x["id"], "speaker": x["speaker"], "ref": x["text"], "hyp": h, **u,
                      "mer": round(u["errors"] / max(u["ref_tokens"], 1), 4)})
-    with open(out_dir / "predictions.jsonl", "w", encoding="utf-8") as f:
+    with open(out_dir / "predictions.jsonl", "w", encoding="utf-8", newline="\n") as f:
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
-    with open(out_dir / "worst20.jsonl", "w", encoding="utf-8") as f:
+    with open(out_dir / "worst20.jsonl", "w", encoding="utf-8", newline="\n") as f:
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in sorted(rows, key=lambda r: -r["mer"])[:20])
-    (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
+    (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
     print(json.dumps(metrics, indent=2, ensure_ascii=False))
     return metrics
 
