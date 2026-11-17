@@ -27,11 +27,20 @@ conda run -p $env_path --no-capture-output pip install -r requirements.txt
 
 conda run -p $env_path --no-capture-output python -c "import torch; print('CUDA available:', torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
 
-# Git repo (the course grades commit history, so commit early and often)
+# Git repo (the course grades commit history, so commit early and often).
+# The project history ships as history.bundle; import it so this folder becomes the repo.
 if (-not (Test-Path .git)) {
-    git init
-    git add .
-    git commit -m "Project scaffold: data prep, MER, eval and training scripts, run configs"
+    git init -b main
+    if (Test-Path history.bundle) {
+        git fetch history.bundle main
+        git reset --mixed FETCH_HEAD
+        Remove-Item history.bundle
+    } else {
+        git add .
+        git commit -m "Project scaffold: data prep, MER, eval and training scripts, run configs"
+    }
+    git status --short
+    git log --oneline
 }
 
 Write-Host "`nNext:  conda activate $env_path ; python scripts/download_mce.py ; python scripts/prepare_data.py"

@@ -3,6 +3,7 @@ data/raw/
 data/synthetic/
 *.wav
 *.zip
+*.bundle
 
 # training outputs (large)
 runs/
