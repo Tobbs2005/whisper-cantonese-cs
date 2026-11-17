@@ -1,0 +1,9 @@
+# Small LoRA at a lower learning rate, matching Medium's R4. Runs on: local RTX 4070 Super.
+name: R3b_small_lora_lr5e-5
+base_model: openai/whisper-small
+method: lora
+learning_rate: 5.0e-5
+batch_size: 16
+grad_accum: 1
+epochs: 5
+lora: {r: 32, alpha: 64}

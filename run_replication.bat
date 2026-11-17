@@ -61,6 +61,13 @@ if not defined NOGIT (
   git config user.email >nul 2>&1 || git config user.email "ziyue.fang@columbia.edu"
 )
 
+rem commit code changes delivered since the last run (message in .pending_commit_msg)
+if not defined NOGIT if exist .pending_commit_msg (
+  git add -A scripts src configs .gitignore *.bat >> "%LOG%" 2>&1
+  git commit -q -F .pending_commit_msg >> "%LOG%" 2>&1
+  del .pending_commit_msg
+)
+
 rem ---------- 3. data ----------
 if not exist data\raw\MCE_Dataset\Audio (
   call :say "[3/7] downloading MCE (3 GB)"

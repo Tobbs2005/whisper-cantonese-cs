@@ -3,6 +3,8 @@
     python scripts/train.py configs/R1_small_full.yaml
     python scripts/train.py configs/R3_small_lora.yaml --smoke     # 1% of data, 1 epoch, checks the pipeline
 
+An interrupted run resumes from its last saved epoch when started again (use --fresh to start over).
+
 Each epoch logs train loss, dev loss and (optionally) dev MER. The best epoch (by dev MER, or dev loss)
 is saved to runs/<name>/best. With eval_test_at_end, the test set is scored once at the end
 into results/<name>/. Loss history goes to runs/<name>/log_history.json for plots.
@@ -71,7 +73,8 @@ def main():
     ap.add_argument("config")
     ap.add_argument("--smoke", action="store_true", help="1%% of data, 1 epoch, tiny eval")
     ap.add_argument("--output-dir")
-    ap.add_argument("--resume", action="store_true", help="resume from the last checkpoint in the run dir")
+    ap.add_argument("--fresh", action="store_true",
+                    help="ignore existing checkpoints and start over (default: resume an interrupted run)")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
@@ -152,7 +155,12 @@ def main():
         compute_metrics=compute_metrics if use_mer else None,
         processing_class=processor.feature_extractor,
     )
-    trainer.train(resume_from_checkpoint=True if args.resume else None)
+    # Resume automatically if an earlier attempt was interrupted (power loss, restart, closed window)
+    ckpts = sorted(out.glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1]))
+    resume = str(ckpts[-1]) if ckpts and not args.fresh and not args.smoke else None
+    if resume:
+        print(f"resuming from {resume}")
+    trainer.train(resume_from_checkpoint=resume)
 
     best = out / "best"
     trainer.save_model(str(best))
