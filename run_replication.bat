@@ -162,38 +162,6 @@ if errorlevel 1 (
 call :commit "Add %~1 results"
 exit /b 0
 
-:commit "Add R0a zero-shot Whisper-small results"
-)
-if not exist results\R0b\metrics.json (
-  call :say "[5/7] R0b zero-shot whisper-medium on test"
-  "%PY%" scripts\evaluate.py --model openai/whisper-medium --name R0b --batch-size 8 >> "%LOG%" 2>&1
-  if errorlevel 1 goto :fail
-  call :commit "Add R0b zero-shot Whisper-medium results"
-)
-
-rem ---------- 6. training ----------
-if not exist results\R1_small_full\metrics.json (
-  call :say "[6/7] R1 Small full fine-tune (about 2-3 h)"
-  "%PY%" scripts\train.py configs\R1_small_full.yaml >> "%LOG%" 2>&1
-  if errorlevel 1 goto :fail
-  call :commit "Add R1 Small full fine-tune results"
-)
-if not exist results\R3_small_lora\metrics.json (
-  call :say "[6/7] R3 Small LoRA (about 2 h)"
-  "%PY%" scripts\train.py configs\R3_small_lora.yaml >> "%LOG%" 2>&1
-  if errorlevel 1 goto :fail
-  call :commit "Add R3 Small LoRA results"
-)
-
-rem ---------- 7. plots ----------
-call :say "[7/7] loss curves"
-"%PY%" scripts\plot_losses.py R1_small_full R3_small_lora >> "%LOG%" 2>&1
-call :commit "Add R1 and R3 loss curves"
-
-call :say "=== all done %date% %time%"
-pause
-exit /b 0
-
 :commit
 if defined NOGIT exit /b 0
 git add -A results configs >> "%LOG%" 2>&1
