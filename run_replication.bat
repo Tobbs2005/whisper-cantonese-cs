@@ -1,5 +1,6 @@
 @echo off
-rem Phases 1 and 2, one click. Double-click this file in File Explorer.
+rem Double-click: setup, data, smoke test, R0a/R0b zero-shot only (about 1 h, no training).
+rem run_training.bat (= this file with "train") continues into the training runs below.
 rem Sets up the env on D:, downloads MCE, smoke test, R0a/R0b zero-shot, then trains easiest first:
 rem R1, R3 (Small), R2b, R4, R5, R6a, R6b (Medium LoRA), and last R2 (full Medium, 8-bit AdamW),
 rem and commits results to git after each step. Safe to re-run: finished steps are skipped.
@@ -92,6 +93,14 @@ if not exist results\R0b\metrics.json (
   "%PY%" scripts\evaluate.py --model openai/whisper-medium --name R0b --batch-size 8 >> "%LOG%" 2>&1
   if errorlevel 1 goto :fail
   call :commit "Add R0b zero-shot Whisper-medium results"
+)
+
+rem ---------- stop here unless training was asked for ----------
+if /i not "%~1"=="train" (
+  call :say "=== Setup and zero-shot done %date% %time%. No training started."
+  call :say "To train, double-click run_training.bat"
+  pause
+  exit /b 0
 )
 
 rem ---------- 6. training: easiest first ----------
