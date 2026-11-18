@@ -114,8 +114,13 @@ def main():
         for pid in queue + train:
             subprocess.run(["taskkill", "/PID", pid, "/T", "/F"], capture_output=True)
         print("training stopped. Restart later by double-clicking run_training.bat: it resumes from the checkpoint.")
-        with LOG.open("a", encoding="utf-8") as f:
-            f.write(f"=== stopped by sleep_safe {time.strftime('%Y-%m-%d %H:%M')}\n")
+        for _ in range(10):  # the killed process can hold the log open for a few seconds
+            try:
+                with LOG.open("a", encoding="utf-8") as f:
+                    f.write(f"=== stopped by sleep_safe {time.strftime('%Y-%m-%d %H:%M')}\n")
+                break
+            except PermissionError:
+                time.sleep(2)
 
     if not args.no_shutdown:
         subprocess.run(["shutdown", "/s", "/t", "60", "/c", "Training saved. Shutting down in 60 s (cancel: shutdown /a)"])
