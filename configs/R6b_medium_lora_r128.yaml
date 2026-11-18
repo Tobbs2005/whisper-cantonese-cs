@@ -7,3 +7,4 @@ batch_size: 8
 grad_accum: 2
 epochs: 3   # R2b peaked at epoch 3; cut from 5 to save time
 lora: {r: 128, alpha: 256}
+eval_batch_size: 8   # 16 filled the 12 GB card during dev generation (spilled to system RAM, 25x slower)
