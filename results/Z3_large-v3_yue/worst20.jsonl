@@ -1,0 +1,20 @@
+{"id": "83_28", "speaker": "83", "hyp": " 好味道, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, 肉片, ", "errors": 111, "ref_tokens": 23, "sub": 21, "del": 0, "ins": 90, "mer": 4.8261}
+{"id": "152_43", "speaker": "152", "hyp": " 不論你在CD店 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣 咁樣", "errors": 112, "ref_tokens": 46, "sub": 42, "del": 0, "ins": 70, "mer": 2.4348}
+{"id": "21_24", "speaker": "21", "hyp": " バリー 巴黎 巴黎是個完美的地方去 relax 和享受 tropical weather 巴黎是個完美的地方去 relax 和享受 tropical weather", "errors": 22, "ref_tokens": 15, "sub": 3, "del": 0, "ins": 19, "mer": 1.4667}
+{"id": "78_27", "speaker": "78", "hyp": " 在澳大利亞的悉尼, 老百貨在哈佛城市和哈佛城市的領域 進行一個有關聚酸的營運活動。", "errors": 35, "ref_tokens": 24, "sub": 22, "del": 0, "ins": 13, "mer": 1.4583}
+{"id": "42_21", "speaker": "42", "hyp": " 好多日本的東京 他們的技術和快速的生活 真是很印象深刻", "errors": 24, "ref_tokens": 17, "sub": 16, "del": 0, "ins": 8, "mer": 1.4118}
+{"id": "77_24", "speaker": "77", "hyp": " 在泰國和香港, 他們會在街上吃街食, 買來夜市, 拿來紀念, 並在食物園的天堂上。", "errors": 31, "ref_tokens": 23, "sub": 22, "del": 0, "ins": 9, "mer": 1.3478}
+{"id": "37_65", "speaker": "37", "hyp": " Mongkok 一代嘅 Ladies Market 同 Sneaker Street 真係買山買客又好去煮 價格雙移 款式又多 大家可以去嗰度 hunt for bargains", "errors": 36, "ref_tokens": 27, "sub": 26, "del": 0, "ins": 10, "mer": 1.3333}
+{"id": "54_6", "speaker": "54", "hyp": " 我哋area forecast tomorrow會有大霧 影響visibility 所以駕車嘅人要extra careful", "errors": 21, "ref_tokens": 16, "sub": 16, "del": 0, "ins": 5, "mer": 1.3125}
+{"id": "100_47", "speaker": "100", "hyp": " 我需要尋找靈感的時候 我通常都會去gallery walk 每次都會有好多新的idea總突然出現", "errors": 31, "ref_tokens": 24, "sub": 22, "del": 0, "ins": 9, "mer": 1.2917}
+{"id": "7_84", "speaker": "7", "hyp": " difference perspective 有助你understand事情的全流 所以keep open mind係好重要嘅", "errors": 21, "ref_tokens": 17, "sub": 17, "del": 0, "ins": 4, "mer": 1.2353}
+{"id": "37_15", "speaker": "37", "hyp": " 我細個嘅時候最鍾意係公園食picknick 媽媽會帶sandwich,foods同埋小蛋糕 美好嘅回憶呀", "errors": 27, "ref_tokens": 22, "sub": 18, "del": 0, "ins": 9, "mer": 1.2273}
+{"id": "7_77", "speaker": "7", "hyp": " 我嘅朋友成日都喺shopping mall買嘢食 佢話嗰個環境好relax 仲可以邊shopping邊享受美食", "errors": 29, "ref_tokens": 25, "sub": 23, "del": 0, "ins": 6, "mer": 1.16}
+{"id": "37_33", "speaker": "37", "hyp": " India嘅Touch Mahal 就好似一個Emblem of Love咁 浪漫得四日無法抗拒", "errors": 20, "ref_tokens": 18, "sub": 16, "del": 0, "ins": 4, "mer": 1.1111}
+{"id": "101_7", "speaker": "101", "hyp": " 不一定要做運動 做運動不一定要做健身 做運動在家做homeworkout都可以", "errors": 20, "ref_tokens": 18, "sub": 9, "del": 1, "ins": 10, "mer": 1.1111}
+{"id": "57_44", "speaker": "57", "hyp": " 大腿拳是一種全身運動,可以幫助提升你的肌肉積極力和肌肉健康。", "errors": 22, "ref_tokens": 20, "sub": 14, "del": 0, "ins": 8, "mer": 1.1}
+{"id": "6_63", "speaker": "6", "hyp": " 我買嘅每一件clothing我都好appreciate 每件都有嘅story 買嘅時候都好excitable", "errors": 24, "ref_tokens": 22, "sub": 22, "del": 0, "ins": 2, "mer": 1.0909}
+{"id": "27_48", "speaker": "27", "hyp": " Pelletive除了提升身體安靜度,同時還可以提升褲子的弱度和穩定度。", "errors": 19, "ref_tokens": 18, "sub": 11, "del": 0, "ins": 8, "mer": 1.0556}
+{"id": "7_85", "speaker": "7", "hyp": " Stay Curious 是學習的戲點 有了好嘅心理就會更加投入學習當中", "errors": 23, "ref_tokens": 22, "sub": 21, "del": 0, "ins": 2, "mer": 1.0455}
+{"id": "54_3", "speaker": "54", "hyp": " 我哋better大把Umbrella", "errors": 23, "ref_tokens": 23, "sub": 6, "del": 17, "ins": 0, "mer": 1.0}
+{"id": "7_81", "speaker": "7", "hyp": " focus on your goal 唔好輕易 give up", "errors": 28, "ref_tokens": 28, "sub": 10, "del": 18, "ins": 0, "mer": 1.0}

@@ -1,0 +1,23 @@
+{
+  "mer_paper_style": 49.43,
+  "mer": 37.69,
+  "sub_rate": 27.59,
+  "del_rate": 3.06,
+  "ins_rate": 7.04,
+  "ref_tokens": 37029,
+  "utterances": 1405,
+  "paper_style": {
+    "mer": 49.43,
+    "sub_rate": 34.48,
+    "del_rate": 8.87,
+    "ins_rate": 6.08,
+    "ref_tokens": 41339
+  },
+  "manifest": "D:\\whisper-cantonese-cs\\data\\manifests\\test.jsonl",
+  "script": "s",
+  "num_beams": 1,
+  "seconds": 106.8,
+  "model": "openai/whisper-large-v3-turbo",
+  "adapter": null,
+  "language": "zh"
+}
