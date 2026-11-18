@@ -4,8 +4,8 @@ rem No training. About 1.5 to 3 h of GPU. Run only after the training queue has 
 cd /d "%~dp0"
 set PY=D:\conda-envs\whisper-cs\python.exe
 set "HF_HOME=D:\hf_home"
-set "TEMP=D:	mp"
-set "TMP=D:	mp"
+set "TEMP=D:\tmp"
+set "TMP=D:\tmp"
 set PYTHONUTF8=1
 set PYTHONIOENCODING=utf-8
 set LOG=logs\screen.log
