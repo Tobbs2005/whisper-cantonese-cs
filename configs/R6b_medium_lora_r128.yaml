@@ -2,7 +2,7 @@
 name: R6b_medium_lora_r128
 base_model: openai/whisper-medium
 method: lora
-learning_rate: 1.0e-4   # TODO: best of R2b, R4, R5
+learning_rate: 0.0001   # best of R2b/R4/R5 by dev MER (R2b_medium_lora)
 batch_size: 8
 grad_accum: 2
 epochs: 3   # R2b peaked at epoch 3; cut from 5 to save time
