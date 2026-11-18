@@ -2,7 +2,7 @@
 rem Double-click: setup, data, smoke test, R0a/R0b zero-shot only (about 1 h, no training).
 rem run_training.bat (= this file with "train") continues into the training runs below.
 rem Sets up the env on D:, downloads MCE, smoke test, R0a/R0b zero-shot, then trains easiest first:
-rem R1, R3 (Small), R2b, R4, R5, R6a, R6b (Medium LoRA), and last R2 (full Medium, 8-bit AdamW),
+rem R1, R3 (Small), R2b, R4, R6a, R6b (Medium LoRA), and last R2 (full Medium, 8-bit AdamW),
 rem and commits results to git after each step. Safe to re-run: finished steps are skipped.
 rem Full log: logs\replication.log
 setlocal EnableExtensions
@@ -125,12 +125,11 @@ call :commit "Add Phase 1 loss curves"
 rem Phase 2: Medium LoRA learning-rate sweep, then rank sweep at the best rate
 call :train R4_medium_lora_lr5e-5 R4_medium_lora_lr5e-5.yaml "Medium LoRA lr 5e-5, about 4-5 h"
 if errorlevel 1 goto :fail
-call :train R5_medium_lora_lr3e-4 R5_medium_lora_lr3e-4.yaml "Medium LoRA lr 3e-4, about 4-5 h"
-if errorlevel 1 goto :fail
+rem R5 (lr 3e-4) skipped: R4 vs R2b showed LR changes dev MER by only about 0.4 points
 if not exist results\R6a_medium_lora_r8\metrics.json (
   "%PY%" scripts\pick_best_lr.py >> "%LOG%" 2>&1
   if errorlevel 1 goto :fail
-  call :commit "Set R6 learning rate to best of R2b, R4, R5"
+  call :commit "Set R6 learning rate to best of R2b, R4"
 )
 call :train R6a_medium_lora_r8 R6a_medium_lora_r8.yaml "Medium LoRA rank 8, about 4 h"
 if errorlevel 1 goto :fail
@@ -143,7 +142,7 @@ if errorlevel 1 call :say "R2 full Medium did not fit or failed; run R2_medium_f
 
 rem ---------- 7. plots ----------
 call :say "[7/7] loss curves"
-"%PY%" scripts\plot_losses.py R1_small_full R3_small_lora R2b_medium_lora R4_medium_lora_lr5e-5 R5_medium_lora_lr3e-4 R6a_medium_lora_r8 R6b_medium_lora_r128 R2_medium_full >> "%LOG%" 2>&1
+"%PY%" scripts\plot_losses.py R1_small_full R3_small_lora R2b_medium_lora R4_medium_lora_lr5e-5 R6a_medium_lora_r8 R6b_medium_lora_r128 R2_medium_full >> "%LOG%" 2>&1
 call :commit "Add Phase 1 and 2 loss curves"
 
 call :say "=== all done %date% %time%"
