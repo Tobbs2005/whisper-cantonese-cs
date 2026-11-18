@@ -156,7 +156,11 @@ def main():
         processing_class=processor.feature_extractor,
     )
     # Resume automatically if an earlier attempt was interrupted (power loss, restart, closed window)
-    ckpts = sorted(out.glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1]))
+    # Only complete checkpoints count: the Trainer writes trainer_state.json after the weights, optimizer and
+    # scheduler, so a checkpoint cut off by a shutdown mid-save is missing it and is skipped.
+    ckpts = sorted((p for p in out.glob("checkpoint-*")
+                    if all((p / f).exists() for f in ("trainer_state.json", "optimizer.pt", "scheduler.pt"))),
+                   key=lambda p: int(p.name.split("-")[1]))
     resume = str(ckpts[-1]) if ckpts and not args.fresh and not args.smoke else None
     if resume:
         print(f"resuming from {resume}")
