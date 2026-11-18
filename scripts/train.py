@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.data import Collator, SpeechDataset  # noqa: E402
 from src.mer import score  # noqa: E402
+from src import modeling  # noqa: E402
 from src.modeling import load_processor, set_generation_defaults  # noqa: E402
 
 DEFAULTS = {
@@ -42,6 +43,12 @@ DEFAULTS = {
     "gradient_checkpointing": True,
     "optim": "adamw_torch",      # adamw_bnb_8bit to fit full Medium on a 12 GB card
     "seed": 42,
+    "language": "zh",            # "yue" works only for large-v3 and large-v3-turbo
+    "label_lang_tokens": False,  # True: training labels start <|lang|><|transcribe|>, matching what generate()
+                                 # feeds at inference. R0-R6 and R2 trained without them (WhisperProcessor ignores
+                                 # language/task for its tokenizer), so False keeps those runs reproducible.
+    "spec_augment": None,        # e.g. {mask_time_prob: 0.05, mask_feature_prob: 0.05}: blank random strips of
+                                 # the spectrogram during training so the model cannot memorize clips
     "label_script": "none",      # train on transcripts as written (paper: no text normalization tricks)
     "score_script": "s",
     "dev_mer": True,             # generate on dev each epoch (slower, but tracks overfitting in MER)
@@ -83,9 +90,14 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     (out / "config.json").write_text(json.dumps(cfg, indent=2), encoding="utf-8", newline="\n")
     set_seed(cfg["seed"])
+    modeling.set_language(cfg["language"])
 
     processor = load_processor(cfg["base_model"])
-    model = WhisperForConditionalGeneration.from_pretrained(cfg["base_model"])
+    if cfg["label_lang_tokens"]:
+        processor.tokenizer.set_prefix_tokens(language=cfg["language"], task="transcribe")
+    sa = cfg["spec_augment"] or {}
+    model = WhisperForConditionalGeneration.from_pretrained(
+        cfg["base_model"], **({"apply_spec_augment": True, **sa} if sa else {}))
     set_generation_defaults(model)
     model.config.use_cache = False
 

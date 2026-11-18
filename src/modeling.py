@@ -11,6 +11,12 @@ LANGUAGE = "zh"  # Small/Medium have no Cantonese ("yue") token; it only exists 
 TASK = "transcribe"
 
 
+def set_language(lang: str):
+    """Switch the language token for every later load/generate call (e.g. "yue" for large-v3 models)."""
+    global LANGUAGE
+    LANGUAGE = lang
+
+
 def device() -> str:
     if torch.cuda.is_available():
         return "cuda"

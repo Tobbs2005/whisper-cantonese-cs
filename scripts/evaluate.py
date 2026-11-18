@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.data import read_manifest  # noqa: E402
 from src.mer import score  # noqa: E402
+from src import modeling  # noqa: E402
 from src.modeling import load_for_inference, transcribe  # noqa: E402
 
 
@@ -64,12 +65,14 @@ def main():
     ap.add_argument("--num-beams", type=int, default=1)
     ap.add_argument("--script", default="s", choices=["s", "hk", "none"],
                     help="convert ref and hyp to this Chinese script before scoring")
+    ap.add_argument("--language", default="zh", help='language token; "yue" only exists in large-v3 models')
     args = ap.parse_args()
+    modeling.set_language(args.language)
     if not args.model and not args.adapter:
         ap.error("give --model and/or --adapter")
     model, processor = load_for_inference(args.model, args.adapter)
     run_eval(model, processor, args.manifest, ROOT / "results" / args.name, args.limit, args.batch_size,
-             args.script, args.num_beams, extra={"model": args.model, "adapter": args.adapter})
+             args.script, args.num_beams, extra={"model": args.model, "adapter": args.adapter, "language": args.language})
 
 
 if __name__ == "__main__":
