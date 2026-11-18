@@ -1,0 +1,62 @@
+{
+  "mer_paper_style": 16.36,
+  "mer": 8.98,
+  "sub_rate": 7.23,
+  "del_rate": 0.92,
+  "ins_rate": 0.83,
+  "ref_tokens": 37029,
+  "utterances": 1405,
+  "paper_style": {
+    "mer": 16.36,
+    "sub_rate": 13.3,
+    "del_rate": 2.04,
+    "ins_rate": 1.01,
+    "ref_tokens": 41339
+  },
+  "manifest": "D:\\whisper-cantonese-cs\\data\\manifests\\test.jsonl",
+  "script": "s",
+  "num_beams": 1,
+  "seconds": 281.0,
+  "config": {
+    "method": "full",
+    "learning_rate": 6.25e-06,
+    "epochs": 5,
+    "batch_size": 2,
+    "grad_accum": 8,
+    "eval_batch_size": 8,
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.0,
+    "lr_scheduler": "linear",
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "optim": "adamw_bnb_8bit",
+    "seed": 42,
+    "label_script": "none",
+    "score_script": "s",
+    "dev_mer": true,
+    "dev_limit": null,
+    "eval_test_at_end": true,
+    "save_total_limit": 2,
+    "lora": {
+      "r": 32,
+      "alpha": 64,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "out_proj",
+        "fc1",
+        "fc2"
+      ]
+    },
+    "train_manifests": [
+      "data/manifests/train.jsonl"
+    ],
+    "dev_manifest": "data/manifests/dev.jsonl",
+    "test_manifest": "data/manifests/test.jsonl",
+    "name": "R2_medium_full",
+    "base_model": "openai/whisper-medium"
+  },
+  "best_checkpoint": "D:\\whisper-cantonese-cs\\runs\\R2_medium_full\\checkpoint-2136"
+}
