@@ -1,0 +1,12 @@
+# R2 (Medium full fine-tune, 12 GB local settings) with SpecAugment as the ONLY change.
+# Question: does data augmentation stop Medium full fine-tuning from overfitting (R2 dev loss rose after epoch 2)?
+name: R12_medium_full_specaug
+base_model: openai/whisper-medium
+method: full
+learning_rate: 6.25e-6
+optim: adamw_bnb_8bit
+batch_size: 2
+grad_accum: 8
+eval_batch_size: 8
+epochs: 5
+spec_augment: {mask_time_prob: 0.05, mask_time_length: 10, mask_feature_prob: 0.05, mask_feature_length: 10}
