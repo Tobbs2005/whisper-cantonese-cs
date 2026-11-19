@@ -1,0 +1,14 @@
+# Best-model attempt. Base: large-v3 won the zero-shot screen (25.76 clean MER with <|yue|>, vs 40.45 for Medium).
+# Recipe: best Medium settings (LoRA rank 128, LR 1e-4, 3 epochs) plus the label fix and SpecAugment.
+name: R11_large-v3_lora_r128
+base_model: openai/whisper-large-v3
+method: lora
+language: yue
+label_lang_tokens: true
+spec_augment: {mask_time_prob: 0.05, mask_time_length: 10, mask_feature_prob: 0.05, mask_feature_length: 10}
+learning_rate: 0.0001
+batch_size: 4
+grad_accum: 4          # same 16 clips per update as the Medium runs, in smaller pieces to fit 12 GB
+eval_batch_size: 4
+epochs: 3
+lora: {r: 128, alpha: 256}
