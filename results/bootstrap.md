@@ -15,6 +15,8 @@
 | R6b_medium_lora_r128 | 8.26 | 7.56 to 9.01 | 6.99 to 9.82 | 13.89 | 13.14 to 14.67 | 12.54 to 15.41 |
 | B1_R6b_beam5 | 7.80 | 7.05 to 8.64 | 6.52 to 9.36 | 12.96 | 12.07 to 14.04 | 11.56 to 14.60 |
 | Z3_large-v3_yue | 25.76 | 24.26 to 27.34 | 23.79 to 27.88 | 37.45 | 36.01 to 39.01 | 35.44 to 39.66 |
+| R11_large-v3_lora_r128 | 7.52 | 6.85 to 8.24 | 6.34 to 8.99 | 11.36 | 10.65 to 12.10 | 10.14 to 12.77 |
+| R11_beam5 | 7.38 | 6.58 to 8.30 | 6.10 to 8.95 | 11.23 | 10.39 to 12.20 | 9.91 to 12.77 |
 
 ## Differences (A minus B; positive means B is better)
 
@@ -29,3 +31,6 @@
 | Rank 32 beats rank 8? | R6a_medium_lora_r8 | R2b_medium_lora | +0.90 | 0.53 to 1.41 | 0.52 to 1.42 | +1.74 | 1.25 to 2.27 | 1.23 to 2.29 |
 | LR 1e-4 beats LR 5e-5? | R4_medium_lora_lr5e-5 | R2b_medium_lora | +1.05 | 0.33 to 2.32 | 0.33 to 2.37 | +2.26 | 1.49 to 3.48 | 1.48 to 3.55 |
 | Beam search beats greedy (R6b)? | R6b_medium_lora_r128 | B1_R6b_beam5 | +0.46 | 0.17 to 0.67 | 0.18 to 0.68 | +0.93 | 0.26 to 1.37 | 0.28 to 1.39 |
+| Large-v3 beats Medium (both LoRA r128, greedy)? | R6b_medium_lora_r128 | R11_large-v3_lora_r128 | +0.74 | 0.49 to 0.99 | 0.48 to 1.00 | +2.52 | 2.10 to 2.95 | 2.09 to 3.00 |
+| Large-v3 beats Medium (both LoRA r128, beam 5)? | B1_R6b_beam5 | R11_beam5 | +0.43 | 0.15 to 0.69 | 0.14 to 0.69 | +1.73 | 1.34 to 2.14 | 1.35 to 2.12 |
+| Beam search beats greedy (R11)? | R11_large-v3_lora_r128 | R11_beam5 | +0.14 | -0.31 to 0.42 | -0.33 to 0.45 | +0.14 | -0.40 to 0.47 | -0.41 to 0.49 |

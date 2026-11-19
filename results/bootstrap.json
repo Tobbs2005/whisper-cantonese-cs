@@ -266,6 +266,54 @@
           39.66
         ]
       }
+    },
+    "R11_large-v3_lora_r128": {
+      "clean": {
+        "mer": 7.52,
+        "ci": [
+          6.85,
+          8.24
+        ],
+        "ci_speaker": [
+          6.34,
+          8.99
+        ]
+      },
+      "paper": {
+        "mer": 11.36,
+        "ci": [
+          10.65,
+          12.1
+        ],
+        "ci_speaker": [
+          10.14,
+          12.77
+        ]
+      }
+    },
+    "R11_beam5": {
+      "clean": {
+        "mer": 7.38,
+        "ci": [
+          6.58,
+          8.3
+        ],
+        "ci_speaker": [
+          6.1,
+          8.95
+        ]
+      },
+      "paper": {
+        "mer": 11.23,
+        "ci": [
+          10.39,
+          12.2
+        ],
+        "ci_speaker": [
+          9.91,
+          12.77
+        ]
+      }
     }
   },
   "pairs": [
@@ -528,6 +576,93 @@
           1.39
         ],
         "p_b_not_better": 0.0047
+      }
+    },
+    {
+      "a": "R6b_medium_lora_r128",
+      "b": "R11_large-v3_lora_r128",
+      "question": "Large-v3 beats Medium (both LoRA r128, greedy)?",
+      "clean": {
+        "diff": 0.74,
+        "ci": [
+          0.49,
+          0.99
+        ],
+        "ci_speaker": [
+          0.48,
+          1.0
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 2.52,
+        "ci": [
+          2.1,
+          2.95
+        ],
+        "ci_speaker": [
+          2.09,
+          3.0
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "B1_R6b_beam5",
+      "b": "R11_beam5",
+      "question": "Large-v3 beats Medium (both LoRA r128, beam 5)?",
+      "clean": {
+        "diff": 0.43,
+        "ci": [
+          0.15,
+          0.69
+        ],
+        "ci_speaker": [
+          0.14,
+          0.69
+        ],
+        "p_b_not_better": 0.0025
+      },
+      "paper": {
+        "diff": 1.73,
+        "ci": [
+          1.34,
+          2.14
+        ],
+        "ci_speaker": [
+          1.35,
+          2.12
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R11_large-v3_lora_r128",
+      "b": "R11_beam5",
+      "question": "Beam search beats greedy (R11)?",
+      "clean": {
+        "diff": 0.14,
+        "ci": [
+          -0.31,
+          0.42
+        ],
+        "ci_speaker": [
+          -0.33,
+          0.45
+        ],
+        "p_b_not_better": 0.2223
+      },
+      "paper": {
+        "diff": 0.14,
+        "ci": [
+          -0.4,
+          0.47
+        ],
+        "ci_speaker": [
+          -0.41,
+          0.49
+        ],
+        "p_b_not_better": 0.2514
       }
     }
   ]
