@@ -1,0 +1,71 @@
+{
+  "mer_paper_style": 11.36,
+  "mer": 7.52,
+  "sub_rate": 5.96,
+  "del_rate": 0.92,
+  "ins_rate": 0.64,
+  "ref_tokens": 37029,
+  "utterances": 1405,
+  "paper_style": {
+    "mer": 11.36,
+    "sub_rate": 8.66,
+    "del_rate": 1.7,
+    "ins_rate": 1.0,
+    "ref_tokens": 41339
+  },
+  "manifest": "D:\\whisper-cantonese-cs\\data\\manifests\\test.jsonl",
+  "script": "s",
+  "num_beams": 1,
+  "seconds": 464.7,
+  "config": {
+    "method": "lora",
+    "learning_rate": 0.0001,
+    "epochs": 3,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "eval_batch_size": 4,
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.0,
+    "lr_scheduler": "linear",
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "optim": "adamw_torch",
+    "seed": 42,
+    "language": "yue",
+    "label_lang_tokens": true,
+    "base_dtype": "bfloat16",
+    "spec_augment": {
+      "mask_time_prob": 0.05,
+      "mask_time_length": 10,
+      "mask_feature_prob": 0.05,
+      "mask_feature_length": 10
+    },
+    "label_script": "none",
+    "score_script": "s",
+    "dev_mer": true,
+    "dev_limit": null,
+    "eval_test_at_end": true,
+    "save_total_limit": 2,
+    "lora": {
+      "r": 128,
+      "alpha": 256,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "out_proj",
+        "fc1",
+        "fc2"
+      ]
+    },
+    "train_manifests": [
+      "data/manifests/train.jsonl"
+    ],
+    "dev_manifest": "data/manifests/dev.jsonl",
+    "test_manifest": "data/manifests/test.jsonl",
+    "name": "R11_large-v3_lora_r128",
+    "base_model": "openai/whisper-large-v3"
+  },
+  "best_checkpoint": "D:\\whisper-cantonese-cs\\runs\\R11_large-v3_lora_r128\\checkpoint-1424"
+}

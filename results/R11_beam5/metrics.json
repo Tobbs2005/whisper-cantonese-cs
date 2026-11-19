@@ -1,0 +1,23 @@
+{
+  "mer_paper_style": 11.23,
+  "mer": 7.38,
+  "sub_rate": 5.77,
+  "del_rate": 0.81,
+  "ins_rate": 0.79,
+  "ref_tokens": 37029,
+  "utterances": 1405,
+  "paper_style": {
+    "mer": 11.23,
+    "sub_rate": 8.44,
+    "del_rate": 1.58,
+    "ins_rate": 1.2,
+    "ref_tokens": 41339
+  },
+  "manifest": "D:\\whisper-cantonese-cs\\data\\manifests\\test.jsonl",
+  "script": "s",
+  "num_beams": 5,
+  "seconds": 1306.3,
+  "model": null,
+  "adapter": "runs\\R11_large-v3_lora_r128\\best",
+  "language": "yue"
+}
