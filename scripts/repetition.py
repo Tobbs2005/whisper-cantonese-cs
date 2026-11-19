@@ -16,7 +16,7 @@ from src.textnorm import tokenize  # noqa: E402
 
 RUNS = ["R0a", "R0b", "R1_small_full", "R3_small_lora", "R2_medium_full", "R2b_medium_lora",
         "R4_medium_lora_lr5e-5", "R6a_medium_lora_r8", "R6b_medium_lora_r128", "B1_R6b_beam5",
-        "Z3_large-v3_yue", "R11_large-v3_lora_r128", "R11_beam5"]
+        "Z3_large-v3_yue", "R11_large-v3_lora_r128", "R11_beam5", "R12_medium_full_specaug"]
 MIN_REPEATS = 4
 
 

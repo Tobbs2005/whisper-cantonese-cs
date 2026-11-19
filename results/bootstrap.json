@@ -314,6 +314,30 @@
           12.77
         ]
       }
+    },
+    "R12_medium_full_specaug": {
+      "clean": {
+        "mer": 9.42,
+        "ci": [
+          8.45,
+          10.61
+        ],
+        "ci_speaker": [
+          7.92,
+          11.25
+        ]
+      },
+      "paper": {
+        "mer": 16.41,
+        "ci": [
+          15.41,
+          17.55
+        ],
+        "ci_speaker": [
+          14.81,
+          18.26
+        ]
+      }
     }
   },
   "pairs": [
@@ -663,6 +687,35 @@
           0.49
         ],
         "p_b_not_better": 0.2514
+      }
+    },
+    {
+      "a": "R2_medium_full",
+      "b": "R12_medium_full_specaug",
+      "question": "SpecAugment helps Medium full fine-tune?",
+      "clean": {
+        "diff": -0.44,
+        "ci": [
+          -1.37,
+          0.13
+        ],
+        "ci_speaker": [
+          -1.41,
+          0.12
+        ],
+        "p_b_not_better": 0.867
+      },
+      "paper": {
+        "diff": -0.05,
+        "ci": [
+          -0.94,
+          0.57
+        ],
+        "ci_speaker": [
+          -1.0,
+          0.59
+        ],
+        "p_b_not_better": 0.4998
       }
     }
   ]

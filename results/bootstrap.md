@@ -17,6 +17,7 @@
 | Z3_large-v3_yue | 25.76 | 24.26 to 27.34 | 23.79 to 27.88 | 37.45 | 36.01 to 39.01 | 35.44 to 39.66 |
 | R11_large-v3_lora_r128 | 7.52 | 6.85 to 8.24 | 6.34 to 8.99 | 11.36 | 10.65 to 12.10 | 10.14 to 12.77 |
 | R11_beam5 | 7.38 | 6.58 to 8.30 | 6.10 to 8.95 | 11.23 | 10.39 to 12.20 | 9.91 to 12.77 |
+| R12_medium_full_specaug | 9.42 | 8.45 to 10.61 | 7.92 to 11.25 | 16.41 | 15.41 to 17.55 | 14.81 to 18.26 |
 
 ## Differences (A minus B; positive means B is better)
 
@@ -34,3 +35,4 @@
 | Large-v3 beats Medium (both LoRA r128, greedy)? | R6b_medium_lora_r128 | R11_large-v3_lora_r128 | +0.74 | 0.49 to 0.99 | 0.48 to 1.00 | +2.52 | 2.10 to 2.95 | 2.09 to 3.00 |
 | Large-v3 beats Medium (both LoRA r128, beam 5)? | B1_R6b_beam5 | R11_beam5 | +0.43 | 0.15 to 0.69 | 0.14 to 0.69 | +1.73 | 1.34 to 2.14 | 1.35 to 2.12 |
 | Beam search beats greedy (R11)? | R11_large-v3_lora_r128 | R11_beam5 | +0.14 | -0.31 to 0.42 | -0.33 to 0.45 | +0.14 | -0.40 to 0.47 | -0.41 to 0.49 |
+| SpecAugment helps Medium full fine-tune? | R2_medium_full | R12_medium_full_specaug | -0.44 | -1.37 to 0.13 | -1.41 to 0.12 | -0.05 | -0.94 to 0.57 | -1.00 to 0.59 |
