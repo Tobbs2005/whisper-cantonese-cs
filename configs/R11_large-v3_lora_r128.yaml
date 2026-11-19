@@ -3,6 +3,7 @@
 name: R11_large-v3_lora_r128
 base_model: openai/whisper-large-v3
 method: lora
+base_dtype: bfloat16   # frozen weights in bf16: fp32 filled the 12 GB card (spilled to system RAM, 25 s/step)
 language: yue
 label_lang_tokens: true
 spec_augment: {mask_time_prob: 0.05, mask_time_length: 10, mask_feature_prob: 0.05, mask_feature_length: 10}

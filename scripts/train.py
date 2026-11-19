@@ -47,6 +47,7 @@ DEFAULTS = {
     "label_lang_tokens": False,  # True: training labels start <|lang|><|transcribe|>, matching what generate()
                                  # feeds at inference. R0-R6 and R2 trained without them (WhisperProcessor ignores
                                  # language/task for its tokenizer), so False keeps those runs reproducible.
+    "base_dtype": "float32",     # "bfloat16" halves the frozen base weights' memory (LoRA only; adapters stay fp32)
     "spec_augment": None,        # e.g. {mask_time_prob: 0.05, mask_feature_prob: 0.05}: blank random strips of
                                  # the spectrogram during training so the model cannot memorize clips
     "label_script": "none",      # train on transcripts as written (paper: no text normalization tricks)
@@ -97,9 +98,13 @@ def main():
         processor.tokenizer.set_prefix_tokens(language=cfg["language"], task="transcribe")
     sa = cfg["spec_augment"] or {}
     model = WhisperForConditionalGeneration.from_pretrained(
-        cfg["base_model"], **({"apply_spec_augment": True, **sa} if sa else {}))
+        cfg["base_model"], torch_dtype=getattr(torch, cfg["base_dtype"]),
+        **({"apply_spec_augment": True, **sa} if sa else {}))
     set_generation_defaults(model)
     model.config.use_cache = False
+    if cfg["base_dtype"] != "float32":  # audio features arrive as fp32; generate() runs outside autocast
+        conv = model.model.encoder.conv1
+        conv.register_forward_pre_hook(lambda m, inp: (inp[0].to(m.weight.dtype),) + tuple(inp[1:]))
 
     if cfg["method"] == "lora":
         from peft import LoraConfig, get_peft_model
@@ -107,6 +112,9 @@ def main():
         lc = cfg["lora"]
         model = get_peft_model(model, LoraConfig(r=lc["r"], lora_alpha=lc["alpha"], lora_dropout=lc["dropout"],
                                                  target_modules=lc["target_modules"], bias="none"))
+        for p_ in model.parameters():  # train the adapters in fp32 even when the frozen base is bf16
+            if p_.requires_grad:
+                p_.data = p_.data.float()
         model.print_trainable_parameters()
 
     abs_ = lambda p: str(p if Path(p).is_absolute() else ROOT / p)  # noqa: E731
