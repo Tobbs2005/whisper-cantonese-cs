@@ -1,0 +1,534 @@
+{
+  "n_clips": 1405,
+  "n_speakers": 159,
+  "n_boot": 10000,
+  "runs": {
+    "R0a": {
+      "clean": {
+        "mer": 41.94,
+        "ci": [
+          39.95,
+          44.25
+        ],
+        "ci_speaker": [
+          39.4,
+          44.81
+        ]
+      },
+      "paper": {
+        "mer": 51.49,
+        "ci": [
+          49.57,
+          53.78
+        ],
+        "ci_speaker": [
+          48.99,
+          54.31
+        ]
+      }
+    },
+    "R0b": {
+      "clean": {
+        "mer": 40.45,
+        "ci": [
+          38.56,
+          42.69
+        ],
+        "ci_speaker": [
+          38.1,
+          43.12
+        ]
+      },
+      "paper": {
+        "mer": 48.68,
+        "ci": [
+          47.01,
+          50.65
+        ],
+        "ci_speaker": [
+          46.49,
+          51.08
+        ]
+      }
+    },
+    "R1_small_full": {
+      "clean": {
+        "mer": 14.76,
+        "ci": [
+          13.1,
+          16.78
+        ],
+        "ci_speaker": [
+          12.62,
+          17.3
+        ]
+      },
+      "paper": {
+        "mer": 19.61,
+        "ci": [
+          18.11,
+          21.42
+        ],
+        "ci_speaker": [
+          17.55,
+          21.99
+        ]
+      }
+    },
+    "R3_small_lora": {
+      "clean": {
+        "mer": 15.67,
+        "ci": [
+          13.8,
+          17.89
+        ],
+        "ci_speaker": [
+          13.11,
+          18.92
+        ]
+      },
+      "paper": {
+        "mer": 20.09,
+        "ci": [
+          18.26,
+          22.26
+        ],
+        "ci_speaker": [
+          17.55,
+          23.26
+        ]
+      }
+    },
+    "R2_medium_full": {
+      "clean": {
+        "mer": 8.98,
+        "ci": [
+          8.27,
+          9.75
+        ],
+        "ci_speaker": [
+          7.69,
+          10.52
+        ]
+      },
+      "paper": {
+        "mer": 16.36,
+        "ci": [
+          15.56,
+          17.2
+        ],
+        "ci_speaker": [
+          14.89,
+          18.02
+        ]
+      }
+    },
+    "R2b_medium_lora": {
+      "clean": {
+        "mer": 8.71,
+        "ci": [
+          8.0,
+          9.47
+        ],
+        "ci_speaker": [
+          7.42,
+          10.27
+        ]
+      },
+      "paper": {
+        "mer": 15.48,
+        "ci": [
+          14.7,
+          16.3
+        ],
+        "ci_speaker": [
+          14.04,
+          17.09
+        ]
+      }
+    },
+    "R4_medium_lora_lr5e-5": {
+      "clean": {
+        "mer": 9.76,
+        "ci": [
+          8.62,
+          11.27
+        ],
+        "ci_speaker": [
+          8.11,
+          11.8
+        ]
+      },
+      "paper": {
+        "mer": 17.74,
+        "ci": [
+          16.59,
+          19.17
+        ],
+        "ci_speaker": [
+          15.98,
+          19.77
+        ]
+      }
+    },
+    "R6a_medium_lora_r8": {
+      "clean": {
+        "mer": 9.61,
+        "ci": [
+          8.81,
+          10.49
+        ],
+        "ci_speaker": [
+          8.19,
+          11.27
+        ]
+      },
+      "paper": {
+        "mer": 17.22,
+        "ci": [
+          16.35,
+          18.12
+        ],
+        "ci_speaker": [
+          15.66,
+          18.93
+        ]
+      }
+    },
+    "R6b_medium_lora_r128": {
+      "clean": {
+        "mer": 8.26,
+        "ci": [
+          7.56,
+          9.01
+        ],
+        "ci_speaker": [
+          6.99,
+          9.82
+        ]
+      },
+      "paper": {
+        "mer": 13.89,
+        "ci": [
+          13.14,
+          14.67
+        ],
+        "ci_speaker": [
+          12.54,
+          15.41
+        ]
+      }
+    },
+    "B1_R6b_beam5": {
+      "clean": {
+        "mer": 7.8,
+        "ci": [
+          7.05,
+          8.64
+        ],
+        "ci_speaker": [
+          6.52,
+          9.36
+        ]
+      },
+      "paper": {
+        "mer": 12.96,
+        "ci": [
+          12.07,
+          14.04
+        ],
+        "ci_speaker": [
+          11.56,
+          14.6
+        ]
+      }
+    },
+    "Z3_large-v3_yue": {
+      "clean": {
+        "mer": 25.76,
+        "ci": [
+          24.26,
+          27.34
+        ],
+        "ci_speaker": [
+          23.79,
+          27.88
+        ]
+      },
+      "paper": {
+        "mer": 37.45,
+        "ci": [
+          36.01,
+          39.01
+        ],
+        "ci_speaker": [
+          35.44,
+          39.66
+        ]
+      }
+    }
+  },
+  "pairs": [
+    {
+      "a": "R1_small_full",
+      "b": "R2_medium_full",
+      "question": "Medium beats Small (both full fine-tune)? The paper's comparison",
+      "clean": {
+        "diff": 5.77,
+        "ci": [
+          4.43,
+          7.47
+        ],
+        "ci_speaker": [
+          4.38,
+          7.57
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 3.25,
+        "ci": [
+          1.95,
+          4.81
+        ],
+        "ci_speaker": [
+          1.77,
+          5.0
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R3_small_lora",
+      "b": "R2b_medium_lora",
+      "question": "Medium beats Small (both LoRA r32)?",
+      "clean": {
+        "diff": 6.96,
+        "ci": [
+          5.34,
+          8.93
+        ],
+        "ci_speaker": [
+          5.09,
+          9.67
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 4.61,
+        "ci": [
+          2.96,
+          6.56
+        ],
+        "ci_speaker": [
+          2.66,
+          7.18
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R1_small_full",
+      "b": "R3_small_lora",
+      "question": "Small: full fine-tune vs LoRA",
+      "clean": {
+        "diff": -0.92,
+        "ci": [
+          -2.8,
+          0.71
+        ],
+        "ci_speaker": [
+          -3.36,
+          0.89
+        ],
+        "p_b_not_better": 0.8468
+      },
+      "paper": {
+        "diff": -0.48,
+        "ci": [
+          -2.13,
+          0.93
+        ],
+        "ci_speaker": [
+          -2.64,
+          1.07
+        ],
+        "p_b_not_better": 0.7236
+      }
+    },
+    {
+      "a": "R2_medium_full",
+      "b": "R2b_medium_lora",
+      "question": "Medium: LoRA r32 beats full fine-tune?",
+      "clean": {
+        "diff": 0.27,
+        "ci": [
+          0.06,
+          0.49
+        ],
+        "ci_speaker": [
+          0.06,
+          0.5
+        ],
+        "p_b_not_better": 0.0072
+      },
+      "paper": {
+        "diff": 0.88,
+        "ci": [
+          0.51,
+          1.24
+        ],
+        "ci_speaker": [
+          0.47,
+          1.29
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R2_medium_full",
+      "b": "R6b_medium_lora_r128",
+      "question": "Medium: LoRA r128 beats full fine-tune?",
+      "clean": {
+        "diff": 0.72,
+        "ci": [
+          0.49,
+          0.97
+        ],
+        "ci_speaker": [
+          0.48,
+          0.98
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 2.47,
+        "ci": [
+          2.05,
+          2.9
+        ],
+        "ci_speaker": [
+          1.99,
+          2.96
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R2b_medium_lora",
+      "b": "R6b_medium_lora_r128",
+      "question": "Rank 128 beats rank 32?",
+      "clean": {
+        "diff": 0.45,
+        "ci": [
+          0.24,
+          0.67
+        ],
+        "ci_speaker": [
+          0.22,
+          0.69
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 1.59,
+        "ci": [
+          1.24,
+          1.96
+        ],
+        "ci_speaker": [
+          1.21,
+          1.98
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R6a_medium_lora_r8",
+      "b": "R2b_medium_lora",
+      "question": "Rank 32 beats rank 8?",
+      "clean": {
+        "diff": 0.9,
+        "ci": [
+          0.53,
+          1.41
+        ],
+        "ci_speaker": [
+          0.52,
+          1.42
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 1.74,
+        "ci": [
+          1.25,
+          2.27
+        ],
+        "ci_speaker": [
+          1.23,
+          2.29
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R4_medium_lora_lr5e-5",
+      "b": "R2b_medium_lora",
+      "question": "LR 1e-4 beats LR 5e-5?",
+      "clean": {
+        "diff": 1.05,
+        "ci": [
+          0.33,
+          2.32
+        ],
+        "ci_speaker": [
+          0.33,
+          2.37
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 2.26,
+        "ci": [
+          1.49,
+          3.48
+        ],
+        "ci_speaker": [
+          1.48,
+          3.55
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R6b_medium_lora_r128",
+      "b": "B1_R6b_beam5",
+      "question": "Beam search beats greedy (R6b)?",
+      "clean": {
+        "diff": 0.46,
+        "ci": [
+          0.17,
+          0.67
+        ],
+        "ci_speaker": [
+          0.18,
+          0.68
+        ],
+        "p_b_not_better": 0.0021
+      },
+      "paper": {
+        "diff": 0.93,
+        "ci": [
+          0.26,
+          1.37
+        ],
+        "ci_speaker": [
+          0.28,
+          1.39
+        ],
+        "p_b_not_better": 0.0047
+      }
+    }
+  ]
+}

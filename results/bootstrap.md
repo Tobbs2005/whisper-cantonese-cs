@@ -1,0 +1,31 @@
+# Bootstrap 95% confidence intervals (test set: 1405 clips, 159 speakers, 10,000 draws)
+
+## Each run
+
+| Run | Clean MER | 95% CI (clips) | 95% CI (speakers) | Paper-style MER | 95% CI (clips) | 95% CI (speakers) |
+|---|---|---|---|---|---|---|
+| R0a | 41.94 | 39.95 to 44.25 | 39.40 to 44.81 | 51.49 | 49.57 to 53.78 | 48.99 to 54.31 |
+| R0b | 40.45 | 38.56 to 42.69 | 38.10 to 43.12 | 48.68 | 47.01 to 50.65 | 46.49 to 51.08 |
+| R1_small_full | 14.76 | 13.10 to 16.78 | 12.62 to 17.30 | 19.61 | 18.11 to 21.42 | 17.55 to 21.99 |
+| R3_small_lora | 15.67 | 13.80 to 17.89 | 13.11 to 18.92 | 20.09 | 18.26 to 22.26 | 17.55 to 23.26 |
+| R2_medium_full | 8.98 | 8.27 to 9.75 | 7.69 to 10.52 | 16.36 | 15.56 to 17.20 | 14.89 to 18.02 |
+| R2b_medium_lora | 8.71 | 8.00 to 9.47 | 7.42 to 10.27 | 15.48 | 14.70 to 16.30 | 14.04 to 17.09 |
+| R4_medium_lora_lr5e-5 | 9.76 | 8.62 to 11.27 | 8.11 to 11.80 | 17.74 | 16.59 to 19.17 | 15.98 to 19.77 |
+| R6a_medium_lora_r8 | 9.61 | 8.81 to 10.49 | 8.19 to 11.27 | 17.22 | 16.35 to 18.12 | 15.66 to 18.93 |
+| R6b_medium_lora_r128 | 8.26 | 7.56 to 9.01 | 6.99 to 9.82 | 13.89 | 13.14 to 14.67 | 12.54 to 15.41 |
+| B1_R6b_beam5 | 7.80 | 7.05 to 8.64 | 6.52 to 9.36 | 12.96 | 12.07 to 14.04 | 11.56 to 14.60 |
+| Z3_large-v3_yue | 25.76 | 24.26 to 27.34 | 23.79 to 27.88 | 37.45 | 36.01 to 39.01 | 35.44 to 39.66 |
+
+## Differences (A minus B; positive means B is better)
+
+| Question | A | B | Clean diff | 95% CI (clips) | 95% CI (speakers) | Paper-style diff | 95% CI (clips) | 95% CI (speakers) |
+|---|---|---|---|---|---|---|---|---|
+| Medium beats Small (both full fine-tune)? The paper's comparison | R1_small_full | R2_medium_full | +5.77 | 4.43 to 7.47 | 4.38 to 7.57 | +3.25 | 1.95 to 4.81 | 1.77 to 5.00 |
+| Medium beats Small (both LoRA r32)? | R3_small_lora | R2b_medium_lora | +6.96 | 5.34 to 8.93 | 5.09 to 9.67 | +4.61 | 2.96 to 6.56 | 2.66 to 7.18 |
+| Small: full fine-tune vs LoRA | R1_small_full | R3_small_lora | -0.92 | -2.80 to 0.71 | -3.36 to 0.89 | -0.48 | -2.13 to 0.93 | -2.64 to 1.07 |
+| Medium: LoRA r32 beats full fine-tune? | R2_medium_full | R2b_medium_lora | +0.27 | 0.06 to 0.49 | 0.06 to 0.50 | +0.88 | 0.51 to 1.24 | 0.47 to 1.29 |
+| Medium: LoRA r128 beats full fine-tune? | R2_medium_full | R6b_medium_lora_r128 | +0.72 | 0.49 to 0.97 | 0.48 to 0.98 | +2.47 | 2.05 to 2.90 | 1.99 to 2.96 |
+| Rank 128 beats rank 32? | R2b_medium_lora | R6b_medium_lora_r128 | +0.45 | 0.24 to 0.67 | 0.22 to 0.69 | +1.59 | 1.24 to 1.96 | 1.21 to 1.98 |
+| Rank 32 beats rank 8? | R6a_medium_lora_r8 | R2b_medium_lora | +0.90 | 0.53 to 1.41 | 0.52 to 1.42 | +1.74 | 1.25 to 2.27 | 1.23 to 2.29 |
+| LR 1e-4 beats LR 5e-5? | R4_medium_lora_lr5e-5 | R2b_medium_lora | +1.05 | 0.33 to 2.32 | 0.33 to 2.37 | +2.26 | 1.49 to 3.48 | 1.48 to 3.55 |
+| Beam search beats greedy (R6b)? | R6b_medium_lora_r128 | B1_R6b_beam5 | +0.46 | 0.17 to 0.67 | 0.18 to 0.68 | +0.93 | 0.26 to 1.37 | 0.28 to 1.39 |
