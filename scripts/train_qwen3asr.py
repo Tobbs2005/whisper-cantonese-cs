@@ -39,7 +39,8 @@ DEFAULTS = {
     "epochs": 3,
     "warmup_ratio": 0.05,
     "gpu_cap_gb": 10.0,
-    "num_workers": 2,  # load and featurize audio in parallel so the GPU is not left waiting
+    "num_workers": 2,
+    "log_steps": 25,  # load and featurize audio in parallel so the GPU is not left waiting
     "optim": "adamw_bnb_8bit",  # 8-bit optimizer state: saves ~1 GB, needed to stay inside 12 GB
     "lora": {"r": 128, "alpha": 256, "dropout": 0.05},
     "lora_audio": True,  # also adapt the audio encoder (as in our Whisper runs)
@@ -163,9 +164,17 @@ def main():
     if not getattr(cls, "_forward_patched", False):  # outer wrapper has no forward; route to the thinker (as Qwen's SFT script)
         def forward(self, input_ids=None, attention_mask=None, input_features=None, feature_attention_mask=None,
                     labels=None, **kwargs):
-            return self.thinker.forward(input_ids=input_ids, attention_mask=attention_mask,
-                                        input_features=input_features, feature_attention_mask=feature_attention_mask,
-                                        labels=labels, **kwargs)
+            kwargs.pop("num_items_in_batch", None)
+            out = self.thinker.forward(input_ids=input_ids, attention_mask=attention_mask,
+                                       input_features=input_features, feature_attention_mask=feature_attention_mask,
+                                       labels=None, **kwargs)
+            if labels is not None:
+                # Own loss, only over the transcript positions. The built-in loss upcasts the logits for EVERY
+                # position (audio tokens included, 151k-word vocabulary) to fp32, a ~1 GB spike that ran out of memory.
+                lg, lb = out.logits[:, :-1], labels[:, 1:]
+                keep = lb != -100
+                out["loss"] = torch.nn.functional.cross_entropy(lg[keep].float(), lb[keep])  # item, not attribute: ModelOutput only returns keys set this way
+            return out
         cls.forward = forward
         cls._forward_patched = True
     model.generation_config = GenerationConfig.from_model_config(model.config)
@@ -191,7 +200,7 @@ def main():
         output_dir=str(run_dir), per_device_train_batch_size=cfg["batch_size"],
         gradient_accumulation_steps=cfg["grad_accum"], learning_rate=cfg["learning_rate"],
         num_train_epochs=cfg["epochs"], max_steps=cfg["max_steps"], warmup_ratio=cfg["warmup_ratio"],
-        lr_scheduler_type="linear", optim=cfg["optim"], logging_steps=25, save_strategy="epoch", save_total_limit=1,
+        lr_scheduler_type="linear", optim=cfg["optim"], logging_steps=cfg["log_steps"], save_strategy="epoch", save_total_limit=1,
         bf16=True, remove_unused_columns=False, report_to="none", seed=cfg["seed"],
         dataloader_num_workers=cfg["num_workers"], dataloader_persistent_workers=cfg["num_workers"] > 0)
     cb = DevMER(w, pm, cfg, run_dir)
