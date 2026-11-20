@@ -1,0 +1,10 @@
+# Qwen3-ASR-1.7B with LoRA r128 on audio encoder + language model, same recipe as R11 (Whisper large-v3).
+# Zero-shot this model scores 10.66 clean MER on our test set (Q1). Run with scripts/train_qwen3asr.py (qwen-asr env).
+name: Q3_qwen3asr-1.7b_lora_r128
+base_model: Qwen/Qwen3-ASR-1.7B
+language: Cantonese
+learning_rate: 1.0e-4
+batch_size: 2
+grad_accum: 8
+epochs: 3
+lora: {r: 128, alpha: 256, dropout: 0.05}
