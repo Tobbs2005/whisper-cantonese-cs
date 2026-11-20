@@ -1,0 +1,20 @@
+{"id": "54_6", "speaker": "54", "hyp": "我哋area forecast tomorrow會有大霧，會影響visibility，所以駕車嘅人要extra careful。", "errors": 22, "ref_tokens": 16, "sub": 16, "del": 0, "ins": 6, "mer": 1.375}
+{"id": "37_65", "speaker": "37", "hyp": "旺角一带嘅Lady Smock同Sneaker Street真系买衫买鞋嘅好去处，价格相宜，款式又多，大家可以去嗰度 hunt for bargains。", "errors": 37, "ref_tokens": 27, "sub": 26, "del": 0, "ins": 11, "mer": 1.3704}
+{"id": "100_47", "speaker": "100", "hyp": "当我需要寻找灵感嘅时候，我通常都会去Gallery Walk，每次都会有好多新嘅idea总突然出现。", "errors": 32, "ref_tokens": 24, "sub": 22, "del": 0, "ins": 10, "mer": 1.3333}
+{"id": "37_15", "speaker": "37", "hyp": "我细个嘅时候最中意喺公园食冰嚟，妈妈会带sandwich、fruit同埋小蛋糕，美好嘅回忆啊！", "errors": 29, "ref_tokens": 22, "sub": 19, "del": 0, "ins": 10, "mer": 1.3182}
+{"id": "7_77", "speaker": "7", "hyp": "我嘅friend成日都喺Shopping Mall買度買嘢食，佢話嗰個環境好relax，仲可以邊shopping邊享受美食。", "errors": 30, "ref_tokens": 25, "sub": 23, "del": 0, "ins": 7, "mer": 1.2}
+{"id": "7_84", "speaker": "7", "hyp": "Different perspectives有助你understand事情嘅全貌，所以keep open mind係好重要嘅。", "errors": 20, "ref_tokens": 17, "sub": 16, "del": 0, "ins": 4, "mer": 1.1765}
+{"id": "37_33", "speaker": "37", "hyp": "India嘅Touch Me How就好似一個emblem of love咁，浪漫得使人無法抗拒。", "errors": 21, "ref_tokens": 18, "sub": 16, "del": 0, "ins": 5, "mer": 1.1667}
+{"id": "6_63", "speaker": "6", "hyp": "我買嘅每一件clothing，我都好appreciate，每件都有嘅story，買嘅時候都好excited喎。", "errors": 25, "ref_tokens": 22, "sub": 22, "del": 0, "ins": 3, "mer": 1.1364}
+{"id": "7_85", "speaker": "7", "hyp": "stay curious系学习嘅起点，有咗好奇心，你就会更加投入学习当中。", "errors": 24, "ref_tokens": 22, "sub": 22, "del": 0, "ins": 2, "mer": 1.0909}
+{"id": "54_3", "speaker": "54", "hyp": "上網check一下weather report，話聽日有heavy rain，我哋better帶把umbrella。", "errors": 23, "ref_tokens": 23, "sub": 19, "del": 4, "ins": 0, "mer": 1.0}
+{"id": "7_76", "speaker": "7", "hyp": "我中意去online shopping，因为你可以用更少嘅钱就get到高品质嘅产品。", "errors": 24, "ref_tokens": 24, "sub": 21, "del": 1, "ins": 2, "mer": 1.0}
+{"id": "75_45", "speaker": "75", "hyp": "You go later. Improve. They can drink coffee, see, see, green leaf tea.", "errors": 13, "ref_tokens": 13, "sub": 11, "del": 1, "ins": 1, "mer": 1.0}
+{"id": "7_81", "speaker": "7", "hyp": "Focus on your goal，唔好輕易give up。", "errors": 28, "ref_tokens": 28, "sub": 10, "del": 18, "ins": 0, "mer": 1.0}
+{"id": "37_19", "speaker": "37", "hyp": "我最近好中意食阿佛卡都 toast，营养丰富又健康，早餐吃完感觉整个人都充满咗活力。", "errors": 35, "ref_tokens": 35, "sub": 32, "del": 2, "ins": 1, "mer": 1.0}
+{"id": "33_71", "speaker": "33", "hyp": "", "errors": 33, "ref_tokens": 33, "sub": 0, "del": 33, "ins": 0, "mer": 1.0}
+{"id": "100_87", "speaker": "100", "hyp": "不如我哋揾日一齐join下volunteer work，去路边种啲植物，帮助reduce air pollution。", "errors": 26, "ref_tokens": 26, "sub": 20, "del": 4, "ins": 2, "mer": 1.0}
+{"id": "7_72", "speaker": "7", "hyp": "見到個discount，我通常都會入迷，但我知道要控制自己，唔可以overspend。", "errors": 27, "ref_tokens": 28, "sub": 23, "del": 4, "ins": 0, "mer": 0.9643}
+{"id": "97_71", "speaker": "97", "hyp": "元朗廣場喺新界，有大量嘅retail store同中西餐廳。", "errors": 22, "ref_tokens": 23, "sub": 15, "del": 6, "ins": 1, "mer": 0.9565}
+{"id": "37_32", "speaker": "37", "hyp": "個超級Amazon Rainforest就係一個nature treasure chest，擁有未知數量嘅animal and plant species。", "errors": 21, "ref_tokens": 22, "sub": 18, "del": 1, "ins": 2, "mer": 0.9545}
+{"id": "18_4", "speaker": "18", "hyp": "today有必雨，我哋要remember帶雨傘先啦。", "errors": 16, "ref_tokens": 17, "sub": 12, "del": 4, "ins": 0, "mer": 0.9412}

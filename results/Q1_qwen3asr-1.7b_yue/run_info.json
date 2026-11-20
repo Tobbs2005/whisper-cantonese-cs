@@ -1,0 +1,7 @@
+{
+  "model": "Qwen/Qwen3-ASR-1.7B",
+  "language": "Cantonese",
+  "manifest": "D:\\whisper-cantonese-cs\\data\\manifests\\test.jsonl",
+  "seconds": 172.8,
+  "limit": null
+}

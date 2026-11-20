@@ -33,13 +33,18 @@ def run_eval(model, processor, manifest, out_dir: Path, limit=None, batch_size=1
     items = read_manifest(manifest)[:limit] if limit else read_manifest(manifest)
     t0 = time.time()
     hyps = transcribe(model, processor, items, batch_size=batch_size, num_beams=num_beams)
+    return write_results(items, hyps, out_dir, manifest, script,
+                         {"num_beams": num_beams, "seconds": round(time.time() - t0, 1), **(extra or {})})
+
+
+def write_results(items, hyps, out_dir: Path, manifest, script="s", extra=None) -> dict:
+    """Score hypotheses against the manifest references and write the result files (any model's output)."""
     refs = [x["text"] for x in items]
     counts = score(refs, hyps, script=script)
     paper = score(refs, hyps, paper=True).summary()
     metrics = {"mer_paper_style": paper["mer"], **counts.summary(),
                "paper_style": {k: v for k, v in paper.items() if k != "utterances"},
-               "manifest": str(manifest), "script": script, "num_beams": num_beams,
-               "seconds": round(time.time() - t0, 1), **(extra or {})}
+               "manifest": str(manifest), "script": script, **(extra or {})}
     out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
     for x, h, u in zip(items, hyps, counts.per_utt):
