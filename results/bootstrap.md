@@ -18,6 +18,9 @@
 | R11_large-v3_lora_r128 | 7.52 | 6.85 to 8.24 | 6.34 to 8.99 | 11.36 | 10.65 to 12.10 | 10.14 to 12.77 |
 | R11_beam5 | 7.38 | 6.58 to 8.30 | 6.10 to 8.95 | 11.23 | 10.39 to 12.20 | 9.91 to 12.77 |
 | R12_medium_full_specaug | 9.42 | 8.45 to 10.61 | 7.92 to 11.25 | 16.41 | 15.41 to 17.55 | 14.81 to 18.26 |
+| R2_epoch5_last | 9.98 | 8.77 to 11.73 | 8.23 to 12.14 | 18.77 | 17.52 to 20.48 | 16.91 to 21.00 |
+| Q1_qwen3asr-1.7b_yue | 10.66 | 9.89 to 11.47 | 9.25 to 12.34 | 22.73 | 21.84 to 23.64 | 21.19 to 24.37 |
+| Q3_qwen3asr-1.7b_lora_r128 | 6.32 | 5.66 to 7.05 | 5.14 to 7.83 | 10.36 | 9.67 to 11.10 | 9.15 to 11.79 |
 
 ## Differences (A minus B; positive means B is better)
 
@@ -36,3 +39,7 @@
 | Large-v3 beats Medium (both LoRA r128, beam 5)? | B1_R6b_beam5 | R11_beam5 | +0.43 | 0.15 to 0.69 | 0.14 to 0.69 | +1.73 | 1.34 to 2.14 | 1.35 to 2.12 |
 | Beam search beats greedy (R11)? | R11_large-v3_lora_r128 | R11_beam5 | +0.14 | -0.31 to 0.42 | -0.33 to 0.45 | +0.14 | -0.40 to 0.47 | -0.41 to 0.49 |
 | SpecAugment helps Medium full fine-tune? | R2_medium_full | R12_medium_full_specaug | -0.44 | -1.37 to 0.13 | -1.41 to 0.12 | -0.05 | -0.94 to 0.57 | -1.00 to 0.59 |
+| Picking the best epoch on dev beats taking the last (R2)? | R2_epoch5_last | R2_medium_full | +1.00 | 0.24 to 2.32 | 0.24 to 2.32 | +2.42 | 1.60 to 3.75 | 1.59 to 3.76 |
+| Fine-tuning helps Qwen3-ASR? | Q1_qwen3asr-1.7b_yue | Q3_qwen3asr-1.7b_lora_r128 | +4.34 | 3.90 to 4.79 | 3.78 to 4.92 | +12.36 | 11.62 to 13.13 | 11.30 to 13.43 |
+| Qwen3-ASR LoRA beats Large-v3 LoRA (both greedy)? | R11_large-v3_lora_r128 | Q3_qwen3asr-1.7b_lora_r128 | +1.19 | 0.92 to 1.46 | 0.90 to 1.48 | +1.00 | 0.65 to 1.34 | 0.65 to 1.35 |
+| Qwen3-ASR LoRA (greedy) beats Large-v3 LoRA (beam 5)? | R11_beam5 | Q3_qwen3asr-1.7b_lora_r128 | +1.05 | 0.67 to 1.56 | 0.64 to 1.57 | +0.86 | 0.39 to 1.47 | 0.40 to 1.48 |
