@@ -38,6 +38,9 @@ DEFAULTS = {
     "eval_batch_size": 16,
     "epochs": 3,
     "warmup_ratio": 0.05,
+    "gpu_cap_gb": 10.0,
+    "num_workers": 2,  # load and featurize audio in parallel so the GPU is not left waiting
+    "optim": "adamw_bnb_8bit",  # 8-bit optimizer state: saves ~1 GB, needed to stay inside 12 GB
     "lora": {"r": 128, "alpha": 256, "dropout": 0.05},
     "lora_audio": True,  # also adapt the audio encoder (as in our Whisper runs)
     "seed": 42,
@@ -133,7 +136,8 @@ class DevMER(TrainerCallback):
         m = score([x["text"] for x in self.dev], hyps).summary()
         losses = [h["loss"] for h in state.log_history if "loss" in h]
         rec = {"epoch": ep, "step": state.global_step, "dev_mer": m["mer"], "train_loss": losses[-1] if losses else None,
-               "eval_seconds": round(time.time() - t0)}
+               "eval_seconds": round(time.time() - t0),
+               "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2)}
         self.hist.append(rec)
         self.hist_path.write_text(json.dumps(self.hist, indent=2))
         self.pm.save_pretrained(self.run_dir / f"epoch-{ep}")
@@ -146,6 +150,11 @@ def main():
     run_dir = ROOT / "runs" / name
     run_dir.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(cfg["seed"])
+    # Cap PyTorch's memory cache. Without a cap, the cache of odd-sized blocks (clips differ in length) grows past the
+    # card's 12 GB and Windows silently spills into system RAM (slow), although only ~7 GB is actually in use.
+    # With the cap, PyTorch frees cached blocks and reuses them instead.
+    total = torch.cuda.get_device_properties(0).total_memory
+    torch.cuda.set_per_process_memory_fraction(min(1.0, cfg["gpu_cap_gb"] * 2**30 / total))
 
     w = Qwen3ASRModel.from_pretrained(cfg["base_model"], dtype=torch.bfloat16, device_map="cuda:0",
                                       max_inference_batch_size=cfg["eval_batch_size"], max_new_tokens=256)
@@ -171,7 +180,8 @@ def main():
         if p.requires_grad:
             p.data = p.data.float()
     pm.print_trainable_parameters()
-    model.thinker.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    for part in (model.thinker.model, model.thinker.audio_tower):  # recompute activations instead of storing them
+        part.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.thinker.model.config.use_cache = False
     model.thinker.get_input_embeddings().register_forward_hook(lambda m, i, o: o.requires_grad_(True))
 
@@ -181,9 +191,9 @@ def main():
         output_dir=str(run_dir), per_device_train_batch_size=cfg["batch_size"],
         gradient_accumulation_steps=cfg["grad_accum"], learning_rate=cfg["learning_rate"],
         num_train_epochs=cfg["epochs"], max_steps=cfg["max_steps"], warmup_ratio=cfg["warmup_ratio"],
-        lr_scheduler_type="linear", logging_steps=25, save_strategy="epoch", save_total_limit=1,
+        lr_scheduler_type="linear", optim=cfg["optim"], logging_steps=25, save_strategy="epoch", save_total_limit=1,
         bf16=True, remove_unused_columns=False, report_to="none", seed=cfg["seed"],
-        dataloader_num_workers=0)
+        dataloader_num_workers=cfg["num_workers"], dataloader_persistent_workers=cfg["num_workers"] > 0)
     cb = DevMER(w, pm, cfg, run_dir)
     # The thinker computes a plain mean loss per micro-batch, so let the Trainer average over gradient accumulation
     # itself (otherwise it assumes a summed loss and the gradient comes out grad_accum times too large).
