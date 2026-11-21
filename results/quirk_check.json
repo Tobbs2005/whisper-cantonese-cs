@@ -1,0 +1,495 @@
+{
+  "panel": [
+    "R1_small_full",
+    "R2_medium_full",
+    "R12_medium_full_specaug",
+    "R6b_medium_lora_r128",
+    "R11_large-v3_lora_r128",
+    "R15_medium_paper_recipe",
+    "Q3_qwen3asr-1.7b_lora_r128"
+  ],
+  "loo": {
+    "R1_small_full": {
+      "all": {
+        "n": 1592,
+        "hits": 42,
+        "rate": 2.6
+      },
+      "habit": {
+        "n": 893,
+        "hits": 25,
+        "rate": 2.8
+      },
+      "unique": {
+        "n": 699,
+        "hits": 17,
+        "rate": 2.4
+      }
+    },
+    "R2_medium_full": {
+      "all": {
+        "n": 1598,
+        "hits": 48,
+        "rate": 3.0
+      },
+      "habit": {
+        "n": 890,
+        "hits": 22,
+        "rate": 2.5
+      },
+      "unique": {
+        "n": 708,
+        "hits": 26,
+        "rate": 3.7
+      }
+    },
+    "R12_medium_full_specaug": {
+      "all": {
+        "n": 1565,
+        "hits": 15,
+        "rate": 1.0
+      },
+      "habit": {
+        "n": 877,
+        "hits": 9,
+        "rate": 1.0
+      },
+      "unique": {
+        "n": 688,
+        "hits": 6,
+        "rate": 0.9
+      }
+    },
+    "R6b_medium_lora_r128": {
+      "all": {
+        "n": 1582,
+        "hits": 32,
+        "rate": 2.0
+      },
+      "habit": {
+        "n": 885,
+        "hits": 17,
+        "rate": 1.9
+      },
+      "unique": {
+        "n": 697,
+        "hits": 15,
+        "rate": 2.2
+      }
+    },
+    "R11_large-v3_lora_r128": {
+      "all": {
+        "n": 1608,
+        "hits": 58,
+        "rate": 3.6
+      },
+      "habit": {
+        "n": 893,
+        "hits": 25,
+        "rate": 2.8
+      },
+      "unique": {
+        "n": 715,
+        "hits": 33,
+        "rate": 4.6
+      }
+    },
+    "R15_medium_paper_recipe": {
+      "all": {
+        "n": 1605,
+        "hits": 55,
+        "rate": 3.4
+      },
+      "habit": {
+        "n": 903,
+        "hits": 35,
+        "rate": 3.9
+      },
+      "unique": {
+        "n": 702,
+        "hits": 20,
+        "rate": 2.8
+      }
+    },
+    "Q3_qwen3asr-1.7b_lora_r128": {
+      "all": {
+        "n": 1826,
+        "hits": 276,
+        "rate": 15.1
+      },
+      "habit": {
+        "n": 966,
+        "hits": 98,
+        "rate": 10.1
+      },
+      "unique": {
+        "n": 860,
+        "hits": 178,
+        "rate": 20.7
+      }
+    }
+  },
+  "tested": {
+    "R14_small_paper_recipe": {
+      "all": {
+        "n": 1550,
+        "hits": 39,
+        "rate": 2.5
+      },
+      "habit": {
+        "n": 868,
+        "hits": 28,
+        "rate": 3.2
+      },
+      "unique": {
+        "n": 682,
+        "hits": 11,
+        "rate": 1.6
+      },
+      "ci_all": [
+        1.6,
+        3.8
+      ],
+      "ci_unique": [
+        0.6,
+        2.9
+      ]
+    },
+    "P1_paper_small_released": {
+      "all": {
+        "n": 1550,
+        "hits": 322,
+        "rate": 20.8
+      },
+      "habit": {
+        "n": 868,
+        "hits": 123,
+        "rate": 14.2
+      },
+      "unique": {
+        "n": 682,
+        "hits": 199,
+        "rate": 29.2
+      },
+      "ci_all": [
+        15.7,
+        27.4
+      ],
+      "ci_unique": [
+        23.7,
+        35.4
+      ]
+    }
+  },
+  "examples": [
+    {
+      "id": "101_18",
+      "token": "餸",
+      "P1": "在我上班繁忙嘅生活之中，攞餸我隻tortoise幾分鐘，真係幫到我放鬆返，睇佢啲動作，我所有擔憂都會飛去喇。",
+      "Q3": "在我上班繁忙嘅生活之中，攞餓我隻turtl幾分鐘，真係幫到我放鬆返，睇佢啲動作，我所有憂慮都會飛去喇。",
+      "R14": "'在我想班繁忙嘅生活之中，攞送我隻turtoise幾分鐘，真係幫到我放鬆返，睇佢啲動作，我所有憂慮都會飛去喇。'"
+    },
+    {
+      "id": "101_18",
+      "token": "tortoise",
+      "P1": "在我上班繁忙嘅生活之中，攞餸我隻tortoise幾分鐘，真係幫到我放鬆返，睇佢啲動作，我所有擔憂都會飛去喇。",
+      "Q3": "在我上班繁忙嘅生活之中，攞餓我隻turtl幾分鐘，真係幫到我放鬆返，睇佢啲動作，我所有憂慮都會飛去喇。",
+      "R14": "'在我想班繁忙嘅生活之中，攞送我隻turtoise幾分鐘，真係幫到我放鬆返，睇佢啲動作，我所有憂慮都會飛去喇。'"
+    },
+    {
+      "id": "101_18",
+      "token": "憂",
+      "P1": "在我上班繁忙嘅生活之中，攞餸我隻tortoise幾分鐘，真係幫到我放鬆返，睇佢啲動作，我所有擔憂都會飛去喇。",
+      "Q3": "在我上班繁忙嘅生活之中，攞餓我隻turtl幾分鐘，真係幫到我放鬆返，睇佢啲動作，我所有憂慮都會飛去喇。",
+      "R14": "'在我想班繁忙嘅生活之中，攞送我隻turtoise幾分鐘，真係幫到我放鬆返，睇佢啲動作，我所有憂慮都會飛去喇。'"
+    },
+    {
+      "id": "103_23",
+      "token": "nobble",
+      "P1": "華為Nobble出咗5G network建設，但係同時都令世界各地嘅政府同企業陷入擔憂。",
+      "Q3": "華為Nova出咗5G network建設，但係同時都令世界各地嘅政府同企業陷入擔憂。",
+      "R14": "話為Nobelvo出咗5G network建設，但係同時都令世界各地嘅政府同企業入去擔憂。"
+    },
+    {
+      "id": "103_69",
+      "token": "favourites",
+      "P1": "好多YouTuber每個月都會share佢哋嘅monthly favourites，總會令人發現到新嘢。",
+      "Q3": "好多Youtuber每個月都會share佢哋嘅monthly favorites，總會令人發現到新嘢。",
+      "R14": "好多Youtuber每個月都會share佢哋嘅monthly favorites，總會令人發現到新野。"
+    },
+    {
+      "id": "106_66",
+      "token": "ideological",
+      "P1": "Vietnam War，其實除咗係一場 military conflict，佢更係一場 ideological war，係 freedom 嘅名義之下，成千上萬 innocent lives 付出咗冇必要嘅代價。",
+      "Q3": "Vietnam War其實係除咗一場military conflict，佢更係一場ideology war，喺freedom嘅名義之下，成千上萬innocent lives付出咗冇必要嘅代價。",
+      "R14": "Vietnamese喎，其實睇除咗一場military conflicts，佢更係一場ideology喎，喺freedom嘅名義之下，成千上萬in new sunslives付出咗務必要嘅代價。"
+    },
+    {
+      "id": "107_10",
+      "token": "荡",
+      "P1": "其實每個人都鍾意健康生活嘅料，只不過嚟自self-discipline樣荡舟。",
+      "Q3": "其實每個人都鍾意健康生活嘅了，只不過嚟自self-discipline，樣當周。",
+      "R14": "其實每個人都鍾意健康生活嘅了，只不過嚟自self-discipline樣當周。"
+    },
+    {
+      "id": "108_49",
+      "token": "着",
+      "P1": "每一種藝術形式都獨特，都代表着創作人嘅獨特視角同個人風格。",
+      "Q3": "每一種藝術形式都獨特，就代表著創作人嘅獨特視角同個人風格。",
+      "R14": "每一種藝術形式嘅都獨特就代表著創作人嘅獨特視覺同個人風格。"
+    },
+    {
+      "id": "10_64",
+      "token": "sources",
+      "P1": "Air pollution問題嚴重，香港應該invest in green and renewable energy sources。",
+      "Q3": "Air pollution問題嚴重，香港應該立即invest in greener renewable energy resources。",
+      "R14": "Air pollution問題嚴重，香港應該立即invest in greener renewable energy resources。"
+    },
+    {
+      "id": "112_33",
+      "token": "nine",
+      "P1": "如果你想睇部，好笑同埋輕鬆嘅劇集，我會推薦你去睇'Rooftain Nine-Nine'部，太有趣啦！",
+      "Q3": "如果你想睇部好笑同埋輕鬆嘅劇集，我會推薦你去睇Rockin' Line 1部，太有趣喇！",
+      "R14": "如果你想睇部好笑同埋輕鬆嘅劇集，我會推薦你去睇'rock'Nine Line'部，太有趣啦！"
+    },
+    {
+      "id": "112_33",
+      "token": "nine",
+      "P1": "如果你想睇部，好笑同埋輕鬆嘅劇集，我會推薦你去睇'Rooftain Nine-Nine'部，太有趣啦！",
+      "Q3": "如果你想睇部好笑同埋輕鬆嘅劇集，我會推薦你去睇Rockin' Line 1部，太有趣喇！",
+      "R14": "如果你想睇部好笑同埋輕鬆嘅劇集，我會推薦你去睇'rock'Nine Line'部，太有趣啦！"
+    },
+    {
+      "id": "115_42",
+      "token": "grey",
+      "P1": "Art 不同於科學，科學遠離 grey areas，但藝術卻喺呢啲地方找到動力。",
+      "Q3": "Art 不同於科學，科學遠離grave areas，但藝術喺呢啲地方找到動力。",
+      "R14": "Art不同於科學，科學遠離grave areas，但藝術大約喺呢啲地方找到動力。"
+    },
+    {
+      "id": "115_42",
+      "token": "卻",
+      "P1": "Art 不同於科學，科學遠離 grey areas，但藝術卻喺呢啲地方找到動力。",
+      "Q3": "Art 不同於科學，科學遠離grave areas，但藝術喺呢啲地方找到動力。",
+      "R14": "Art不同於科學，科學遠離grave areas，但藝術大約喺呢啲地方找到動力。"
+    },
+    {
+      "id": "117_14",
+      "token": "5",
+      "P1": "我養咗5隻紅色嘅goldfish，佢哋喺個魚缸度 swim，看上去真係好calming。",
+      "Q3": "我養咗五隻紅色嘅 goldfish，佢哋喺個魚缸度 swim，看上去真係好 calming。",
+      "R14": "我養咗五隻紅色嘅goldfish，佢哋喺個魚缸度swim，看上去真係好calming。"
+    },
+    {
+      "id": "118_40",
+      "token": "獻",
+      "P1": "Art 不只係賞心悅目嘅事物，而且係呈獻創作者嘅心靈嘅界面，佢承載咗創作者嘅念頭和情緒。",
+      "Q3": "Art不只係賞心悅目嘅事物，而且係呈現創作者嘅心靈嘅界面，佢承載咗創作者嘅念頭和情緒。",
+      "R14": "Art不只係想深入目目嘅事物，而且係呈現創作者嘅心靈嘅界面，佢承載咗創作者嘅念頭和情緒。"
+    },
+    {
+      "id": "119_32",
+      "token": "10",
+      "P1": "細佬回歸Marvel Cinematic Universe嘅Spiderman，Tom Holland嘅演出真係可以比10分，話說back worthiness同青春期嘅掙扎，佢都玩得一流。",
+      "Q3": "細佬迴歸Marvel cinematic universe嘅Spider-Man，Tom Holland嘅演出真係可以俾十分，話說back worthiness同青春期嘅爭扎，佢都玩得一流。",
+      "R14": "細佬回歸Marvel Cinematic Universe嘅Spiderman，Tom Whelan嘅演出真係可以比十分，話說back worthiness同青春期嘅挣扎，佢都玩得一流。"
+    },
+    {
+      "id": "11_1",
+      "token": "wrap",
+      "P1": "今日嘅weather真係好冷，唔好意思，我需要去wrap up一下先。",
+      "Q3": "今日嘅weather真系好冷，唔好意思，我需要去warm up一下先。",
+      "R14": "今日嘅weather真係好冷，唔好意思，我需要去walk up一下先。"
+    },
+    {
+      "id": "120_12",
+      "token": "座",
+      "P1": "昨日我買返條 goldfish，當然要買座 tank 先啱佢的 living environment，實在好調皮。",
+      "Q3": "昨日我買返條goldfish，當然要買咗tank先啱佢的living environment，實在好調皮。",
+      "R14": "昨日我買返條goldfish，當然要買助tank先啱佢的living environment，實在好條疲。"
+    },
+    {
+      "id": "120_46",
+      "token": "souffl",
+      "P1": "我鍾意做甜品，free time什麼soufflé, cheesecake都會試下做。",
+      "Q3": "我鍾意做甜品，free time什麼souffle、cheese cake都會試吓做。",
+      "R14": "我鍾意做甜品，free time some more soup嚟，cheesecake都會試下做。"
+    },
+    {
+      "id": "120_46",
+      "token": "é",
+      "P1": "我鍾意做甜品，free time什麼soufflé, cheesecake都會試下做。",
+      "Q3": "我鍾意做甜品，free time什麼souffle、cheese cake都會試吓做。",
+      "R14": "我鍾意做甜品，free time some more soup嚟，cheesecake都會試下做。"
+    },
+    {
+      "id": "123_52",
+      "token": "繫",
+      "P1": "研究歐洲歷史下，我發現到從The French Revolution到 Napoleon嘅時代，其實對於現今連繫歐洲嘅規範同制度有深遠嘅影響。",
+      "Q3": "研究歐洲歷史吓，我發現到從The French Revolution到Napoleon嘅時代，其實對於現今連係歐洲嘅規範同制度有深遠嘅影響。",
+      "R14": "研究歐洲歷史下，我發現到從The French Revolution到Napoleon嘅時代，其實對於現今年喺歐洲嘅規範同制度有深遠嘅影響。"
+    },
+    {
+      "id": "126_49",
+      "token": "畀",
+      "P1": "其實我都幾鍾意煲劇，每次畀drama帶走情緒，放鬆下都好唔錯。",
+      "Q3": "其實我都幾鍾意煲劇，每次比drama帶走情緒，放鬆下都好唔錯。",
+      "R14": "其實我都幾鍾意煲劇，每次比drama帶走情緒，放鬆下都好唔錯。"
+    },
+    {
+      "id": "127_16",
+      "token": "cheek",
+      "P1": "我隻 hamster 嘅 cheek pouches 超級可愛，佢每次儲食時我就笑到停唔到。",
+      "Q3": "我隻 hamster 嘅 chip pouches 超級可愛，佢每次儲食時，我就笑到停唔到。",
+      "R14": "我隻 hamster 嘅 chip hug 超級可愛，佢每次儲食時我就笑到停唔到。"
+    },
+    {
+      "id": "127_32",
+      "token": "inception",
+      "P1": "我鍾意Inception嘅creative plot twist同埋佢complicated嘅世界觀，每次睇都有新嘅體驗。",
+      "Q3": "我鍾意Interception嘅creative plot twist同埋佢complicated嘅世界觀，每次睇都有新嘅體驗。",
+      "R14": "我鍾意Interception嘅creative plot twist同埋佢complicated嘅世界觀，每次睇都有新嘅體驗。"
+    },
+    {
+      "id": "127_7",
+      "token": "洗",
+      "P1": "你試過做yoga? Yoga係一種好relax啲嘅運動，唔洗擔心你做唔到重嘅weight lifting啦。",
+      "Q3": "你試過做yoga? Yoga係一種好relax啲嘅運動，唔使擔心你做唔到重嘅weight lifting啦。",
+      "R14": "你試過做yoga？yoga係一種好relaxed嘅運動，唔駛擔心你做唔到重嘅weight lifting啦。"
+    },
+    {
+      "id": "128_72",
+      "token": "黎",
+      "P1": "網絡公開嘅post，就算delete咗都可能被人儲存咗落黎，所以傳輸前要諗清楚。",
+      "Q3": "我喺Facebook post嘅message，就算delete咗都可能比人儲存咗落嚟，所以傳輸前要諗清楚。",
+      "R14": "網絡公開嘅post，就算delete咗都可能比人全全咗落嚟，所以傳輸前要諗清楚。"
+    },
+    {
+      "id": "129_50",
+      "token": "裏",
+      "P1": "我好鍾意出國旅行，每次喺異地行街嘅時候，我都會帶住我條canvas bag，裏面就有個sketch book同支sketch pen，隨時隨地，我都可以capture咗我見到嘅美景。",
+      "Q3": "我好鍾意出國旅行，每次喺異地行街嘅時候，我都會帶住我條canvas bag，裡面就有個sketchbook同枝sketch pen，隨時隨地我都可以capture咗我見到嘅美景。",
+      "R14": "我好鍾意出國旅行，每次喺意地行街嘅時候我都會帶住我條canvas bag，裡面就有個sketchbook同枝sketch pen，隨時隨地我都可以capture咗我見到嘅美景。"
+    },
+    {
+      "id": "129_50",
+      "token": "sketch",
+      "P1": "我好鍾意出國旅行，每次喺異地行街嘅時候，我都會帶住我條canvas bag，裏面就有個sketch book同支sketch pen，隨時隨地，我都可以capture咗我見到嘅美景。",
+      "Q3": "我好鍾意出國旅行，每次喺異地行街嘅時候，我都會帶住我條canvas bag，裡面就有個sketchbook同枝sketch pen，隨時隨地我都可以capture咗我見到嘅美景。",
+      "R14": "我好鍾意出國旅行，每次喺意地行街嘅時候我都會帶住我條canvas bag，裡面就有個sketchbook同枝sketch pen，隨時隨地我都可以capture咗我見到嘅美景。"
+    },
+    {
+      "id": "129_50",
+      "token": "book",
+      "P1": "我好鍾意出國旅行，每次喺異地行街嘅時候，我都會帶住我條canvas bag，裏面就有個sketch book同支sketch pen，隨時隨地，我都可以capture咗我見到嘅美景。",
+      "Q3": "我好鍾意出國旅行，每次喺異地行街嘅時候，我都會帶住我條canvas bag，裡面就有個sketchbook同枝sketch pen，隨時隨地我都可以capture咗我見到嘅美景。",
+      "R14": "我好鍾意出國旅行，每次喺意地行街嘅時候我都會帶住我條canvas bag，裡面就有個sketchbook同枝sketch pen，隨時隨地我都可以capture咗我見到嘅美景。"
+    },
+    {
+      "id": "131_2",
+      "token": "intermitted",
+      "P1": "如果想要減輕體重，keep intermitted fasting，但呢個方法並唔適合每個人，所以你要咨詢下專業人士，睇下係咪match你嘅情況哦。",
+      "Q3": "如果想要減輕體重，keep intermittent fasting，但呢個方法並唔適合每個人，所以你要諮詢下專業人士，睇下係咪match你嘅情況喔。",
+      "R14": "如果想要減輕體重，keep intermittent fasting，但呢個方法並唔適合每個人，所以你要諮詢下專業人士，睇下係咪match你嘅情況噃。"
+    },
+    {
+      "id": "131_2",
+      "token": "咨",
+      "P1": "如果想要減輕體重，keep intermitted fasting，但呢個方法並唔適合每個人，所以你要咨詢下專業人士，睇下係咪match你嘅情況哦。",
+      "Q3": "如果想要減輕體重，keep intermittent fasting，但呢個方法並唔適合每個人，所以你要諮詢下專業人士，睇下係咪match你嘅情況喔。",
+      "R14": "如果想要減輕體重，keep intermittent fasting，但呢個方法並唔適合每個人，所以你要諮詢下專業人士，睇下係咪match你嘅情況噃。"
+    },
+    {
+      "id": "131_2",
+      "token": "哦",
+      "P1": "如果想要減輕體重，keep intermitted fasting，但呢個方法並唔適合每個人，所以你要咨詢下專業人士，睇下係咪match你嘅情況哦。",
+      "Q3": "如果想要減輕體重，keep intermittent fasting，但呢個方法並唔適合每個人，所以你要諮詢下專業人士，睇下係咪match你嘅情況喔。",
+      "R14": "如果想要減輕體重，keep intermittent fasting，但呢個方法並唔適合每個人，所以你要諮詢下專業人士，睇下係咪match你嘅情況噃。"
+    },
+    {
+      "id": "131_72",
+      "token": "鄰",
+      "P1": "你認為嗰啲網民對鄰一個post提供嘅comments係咪真心？",
+      "Q3": "你認為嗰啲網民對論一個post提供嘅comments係咪真心?",
+      "R14": "你認為嗰啲網民對論一個post提供嘅comments係咪真心?"
+    },
+    {
+      "id": "133_5",
+      "token": "訓",
+      "P1": "訓覺前唔好食太重嘅食物，否則你嘅digestive system會好辛苦嘅。",
+      "Q3": "瞓覺前唔好食太重嘅食物，否則你嘅digestive system會好辛苦嘅。",
+      "R14": "瞓覺前唔好食太重嘅食物，否則你嘅digestive system會好辛苦嘅。"
+    },
+    {
+      "id": "134_28",
+      "token": "story",
+      "P1": "一直都好讚賞李安，尤其係佢嘅Life of Pi，story-telling到位同浪漫，仲有成個visually stunning嘅畫面，真係就算唔鐘意嘅人都會被感動啲。",
+      "Q3": "一直都好讚賞你An，尤其係佢嘅Life of Pi，storytelling到位同浪漫，仲有成個visually stunning嘅畫面，真係就算唔鍾意嘅人都會被感動啲。",
+      "R14": "一直都好赞上你安悠其係佢嘅life of pie，storytelling到位同浪漫，仲有成功visually stunning嘅畫面，真係就算唔鍾意嘅人都會被感動啲。"
+    },
+    {
+      "id": "134_28",
+      "token": "telling",
+      "P1": "一直都好讚賞李安，尤其係佢嘅Life of Pi，story-telling到位同浪漫，仲有成個visually stunning嘅畫面，真係就算唔鐘意嘅人都會被感動啲。",
+      "Q3": "一直都好讚賞你An，尤其係佢嘅Life of Pi，storytelling到位同浪漫，仲有成個visually stunning嘅畫面，真係就算唔鍾意嘅人都會被感動啲。",
+      "R14": "一直都好赞上你安悠其係佢嘅life of pie，storytelling到位同浪漫，仲有成功visually stunning嘅畫面，真係就算唔鍾意嘅人都會被感動啲。"
+    },
+    {
+      "id": "135_54",
+      "token": "heroes",
+      "P1": "金庸喺嘅小說中，大量採用咗中國歷史和傳說，尤其係Legends of the Condor Heroes，好迷人。",
+      "Q3": "金庸喺嘅小說中，大量採用咗中國歷史和傳說，尤其係Legends of the Condor Hound，好迷人。",
+      "R14": "金庸喺嘅小說中大量採用咗中國歷史和傳說，尤其係Ladies of the Condel Horse，好迷人。"
+    },
+    {
+      "id": "136_53",
+      "token": "温",
+      "P1": "温斯頓·邱吉爾，喺第二次世界大戰期間嘅演說，如We Shall Fight on the Beaches，喺歷史上都佔有一席嘅重要地位。",
+      "Q3": "溫斯顿·丘吉尔喺第二次世界大戰期間嘅演說，如We shall fight on the beaches，喺歷史上都佔有一席嘅重要地位。",
+      "R14": "Monsie頓優吉爾係第二次世界大戰期間嘅演說，如We should fight on the beaches，係歷史上都佔有一席嘅重要地位。"
+    },
+    {
+      "id": "137_49",
+      "token": "累",
+      "P1": "我熱愛hiking，一步一步上山就好似life嘅journey，每一步都見到不同嘅view同感受到不同嘅累。",
+      "Q3": "我熱愛hiking，一步一步上山就好似life嘅journey，每一步都見到不同嘅view同感受到不同嘅旅。",
+      "R14": "我熱愛hiking，一步一步上山就好似life嘅journey，每一步都見到不同嘅view同感受到不同嘅淚。"
+    },
+    {
+      "id": "137_56",
+      "token": "obsess",
+      "P1": "我well obsess with描繪art work，每個stroke都代表我內心嘅emotions。",
+      "Q3": "我well obsessed with描繪artwork，每個stroke都代表我內心嘅emotions。",
+      "R14": "我well obsessed with 描繪artwork，每個stroke都代表我內心嘅emotions。"
+    }
+  ],
+  "consensus": {
+    "n": 954,
+    "strong_panel": [
+      "R11_large-v3_lora_r128",
+      "R15_medium_paper_recipe",
+      "Q3_qwen3asr-1.7b_lora_r128",
+      "R2_medium_full"
+    ],
+    "R14_small_paper_recipe": {
+      "ref": 41,
+      "consensus": 852
+    },
+    "P1_paper_small_released": {
+      "ref": 207,
+      "consensus": 664
+    }
+  },
+  "exact_match_pct": {
+    "R1_small_full": 12.4,
+    "R2_medium_full": 21.4,
+    "R12_medium_full_specaug": 21.6,
+    "R6b_medium_lora_r128": 22.9,
+    "R11_large-v3_lora_r128": 28.2,
+    "R15_medium_paper_recipe": 20.7,
+    "Q3_qwen3asr-1.7b_lora_r128": 33.9,
+    "R14_small_paper_recipe": 16.3,
+    "P1_paper_small_released": 42.8
+  },
+  "n_hard": 1550
+}
