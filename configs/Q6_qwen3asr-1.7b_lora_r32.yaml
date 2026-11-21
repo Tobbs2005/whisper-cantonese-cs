@@ -1,0 +1,9 @@
+# Q6: Q3 with LoRA rank 32 instead of 128 (alpha kept at 2 x rank). Is a smaller adapter enough?
+name: Q6_qwen3asr-1.7b_lora_r32
+base_model: Qwen/Qwen3-ASR-1.7B
+language: Cantonese
+learning_rate: 1.0e-4
+batch_size: 4
+grad_accum: 4
+epochs: 3
+lora: {r: 32, alpha: 64, dropout: 0.05}

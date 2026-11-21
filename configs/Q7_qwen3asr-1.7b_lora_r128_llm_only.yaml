@@ -1,0 +1,10 @@
+# Q7: Q3 with LoRA on the language model only; the audio encoder stays frozen. Does the encoder need adapting?
+name: Q7_qwen3asr-1.7b_lora_r128_llm_only
+base_model: Qwen/Qwen3-ASR-1.7B
+language: Cantonese
+learning_rate: 1.0e-4
+batch_size: 4
+grad_accum: 4
+epochs: 3
+lora: {r: 128, alpha: 256, dropout: 0.05}
+lora_audio: false
