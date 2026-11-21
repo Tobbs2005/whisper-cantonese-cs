@@ -23,6 +23,7 @@
 | Q3_qwen3asr-1.7b_lora_r128 | 6.32 | 5.66 to 7.05 | 5.14 to 7.83 | 10.36 | 9.67 to 11.10 | 9.15 to 11.79 |
 | P1_paper_small_released | 5.98 | 5.27 to 6.75 | 4.83 to 7.40 | 8.94 | 8.20 to 9.73 | 7.77 to 10.35 |
 | R14_small_paper_recipe | 11.42 | 10.54 to 12.40 | 9.99 to 13.08 | 15.39 | 14.51 to 16.35 | 13.94 to 17.00 |
+| R15_medium_paper_recipe | 9.41 | 8.71 to 10.15 | 8.16 to 10.95 | 12.85 | 12.14 to 13.59 | 11.63 to 14.27 |
 
 ## Differences (A minus B; positive means B is better)
 
@@ -47,4 +48,7 @@
 | Qwen3-ASR LoRA (greedy) beats Large-v3 LoRA (beam 5)? | R11_beam5 | Q3_qwen3asr-1.7b_lora_r128 | +1.05 | 0.67 to 1.56 | 0.64 to 1.57 | +0.86 | 0.39 to 1.47 | 0.40 to 1.48 |
 | Paper's recipe (LR 1e-4, 1000 steps x 64) beats ours for Small (LR 1e-5)? | R1_small_full | R14_small_paper_recipe | +3.33 | 1.98 to 4.96 | 1.98 to 5.04 | +4.21 | 2.97 to 5.68 | 2.95 to 5.75 |
 | Small on the paper's recipe beats our Medium full fine-tune? | R2_medium_full | R14_small_paper_recipe | -2.44 | -3.13 to -1.88 | -3.09 to -1.89 | +0.96 | 0.20 to 1.66 | 0.11 to 1.84 |
+| Medium beats Small on the paper's recipe? | R14_small_paper_recipe | R15_medium_paper_recipe | +2.02 | 1.49 to 2.68 | 1.49 to 2.65 | +2.54 | 1.99 to 3.19 | 2.00 to 3.16 |
+| Paper's recipe beats ours for Medium (LR 1e-4 vs 1e-5)? | R2_medium_full | R15_medium_paper_recipe | -0.42 | -0.74 to -0.10 | -0.77 to -0.07 | +3.50 | 2.98 to 4.04 | 2.80 to 4.27 |
+| Q3 still beats Medium on the paper's recipe? | R15_medium_paper_recipe | Q3_qwen3asr-1.7b_lora_r128 | +3.08 | 2.76 to 3.40 | 2.72 to 3.46 | +2.49 | 2.07 to 2.90 | 2.07 to 2.91 |
 | Paper's released Small beats Q3 (likely trained on our test clips)? | Q3_qwen3asr-1.7b_lora_r128 | P1_paper_small_released | +0.35 | -0.13 to 0.76 | -0.14 to 0.78 | +1.42 | 0.83 to 1.96 | 0.83 to 1.98 |

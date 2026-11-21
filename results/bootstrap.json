@@ -458,6 +458,30 @@
           17.0
         ]
       }
+    },
+    "R15_medium_paper_recipe": {
+      "clean": {
+        "mer": 9.41,
+        "ci": [
+          8.71,
+          10.15
+        ],
+        "ci_speaker": [
+          8.16,
+          10.95
+        ]
+      },
+      "paper": {
+        "mer": 12.85,
+        "ci": [
+          12.14,
+          13.59
+        ],
+        "ci_speaker": [
+          11.63,
+          14.27
+        ]
+      }
     }
   },
   "pairs": [
@@ -1010,6 +1034,93 @@
           1.84
         ],
         "p_b_not_better": 0.0082
+      }
+    },
+    {
+      "a": "R14_small_paper_recipe",
+      "b": "R15_medium_paper_recipe",
+      "question": "Medium beats Small on the paper's recipe?",
+      "clean": {
+        "diff": 2.02,
+        "ci": [
+          1.49,
+          2.68
+        ],
+        "ci_speaker": [
+          1.49,
+          2.65
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 2.54,
+        "ci": [
+          1.99,
+          3.19
+        ],
+        "ci_speaker": [
+          2.0,
+          3.16
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R2_medium_full",
+      "b": "R15_medium_paper_recipe",
+      "question": "Paper's recipe beats ours for Medium (LR 1e-4 vs 1e-5)?",
+      "clean": {
+        "diff": -0.42,
+        "ci": [
+          -0.74,
+          -0.1
+        ],
+        "ci_speaker": [
+          -0.77,
+          -0.07
+        ],
+        "p_b_not_better": 0.9944
+      },
+      "paper": {
+        "diff": 3.5,
+        "ci": [
+          2.98,
+          4.04
+        ],
+        "ci_speaker": [
+          2.8,
+          4.27
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R15_medium_paper_recipe",
+      "b": "Q3_qwen3asr-1.7b_lora_r128",
+      "question": "Q3 still beats Medium on the paper's recipe?",
+      "clean": {
+        "diff": 3.08,
+        "ci": [
+          2.76,
+          3.4
+        ],
+        "ci_speaker": [
+          2.72,
+          3.46
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 2.49,
+        "ci": [
+          2.07,
+          2.9
+        ],
+        "ci_speaker": [
+          2.07,
+          2.91
+        ],
+        "p_b_not_better": 0.0
       }
     },
     {
