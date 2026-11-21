@@ -25,7 +25,7 @@ RUNS = ["R0a", "R0b", "R1_small_full", "R3_small_lora", "R2_medium_full", "R2b_m
         "R4_medium_lora_lr5e-5", "R6a_medium_lora_r8", "R6b_medium_lora_r128", "B1_R6b_beam5",
         "Z3_large-v3_yue", "R11_large-v3_lora_r128", "R11_beam5", "R12_medium_full_specaug",
         "R2_epoch5_last", "Q1_qwen3asr-1.7b_yue", "Q3_qwen3asr-1.7b_lora_r128", "P1_paper_small_released",
-        "R14_small_paper_recipe", "R15_medium_paper_recipe"]
+        "R14_small_paper_recipe", "R15_medium_paper_recipe", "R16_small_paper_recipe_mce_cv"]
 PAIRS = [  # (a, b, question): a positive difference a - b means b is better
     ("R1_small_full", "R2_medium_full", "Medium beats Small (both full fine-tune)? The paper's comparison"),
     ("R3_small_lora", "R2b_medium_lora", "Medium beats Small (both LoRA r32)?"),
@@ -49,6 +49,7 @@ PAIRS = [  # (a, b, question): a positive difference a - b means b is better
     ("R14_small_paper_recipe", "R15_medium_paper_recipe", "Medium beats Small on the paper's recipe?"),
     ("R2_medium_full", "R15_medium_paper_recipe", "Paper's recipe beats ours for Medium (LR 1e-4 vs 1e-5)?"),
     ("R15_medium_paper_recipe", "Q3_qwen3asr-1.7b_lora_r128", "Q3 still beats Medium on the paper's recipe?"),
+    ("R14_small_paper_recipe", "R16_small_paper_recipe_mce_cv", "Adding Common Voice train+dev helps Small on MCE test?"),
     ("Q3_qwen3asr-1.7b_lora_r128", "P1_paper_small_released", "Paper's released Small beats Q3 (likely trained on our test clips)?"),
 ]
 

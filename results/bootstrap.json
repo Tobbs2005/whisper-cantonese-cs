@@ -482,6 +482,30 @@
           14.27
         ]
       }
+    },
+    "R16_small_paper_recipe_mce_cv": {
+      "clean": {
+        "mer": 11.97,
+        "ci": [
+          10.82,
+          13.42
+        ],
+        "ci_speaker": [
+          10.25,
+          14.05
+        ]
+      },
+      "paper": {
+        "mer": 16.11,
+        "ci": [
+          15.01,
+          17.42
+        ],
+        "ci_speaker": [
+          14.42,
+          18.11
+        ]
+      }
     }
   },
   "pairs": [
@@ -1121,6 +1145,35 @@
           2.91
         ],
         "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R14_small_paper_recipe",
+      "b": "R16_small_paper_recipe_mce_cv",
+      "question": "Adding Common Voice train+dev helps Small on MCE test?",
+      "clean": {
+        "diff": -0.55,
+        "ci": [
+          -1.61,
+          0.34
+        ],
+        "ci_speaker": [
+          -1.74,
+          0.37
+        ],
+        "p_b_not_better": 0.8793
+      },
+      "paper": {
+        "diff": -0.72,
+        "ci": [
+          -1.68,
+          0.12
+        ],
+        "ci_speaker": [
+          -1.79,
+          0.15
+        ],
+        "p_b_not_better": 0.9518
       }
     },
     {

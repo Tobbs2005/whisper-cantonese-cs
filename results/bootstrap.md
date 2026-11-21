@@ -24,6 +24,7 @@
 | P1_paper_small_released | 5.98 | 5.27 to 6.75 | 4.83 to 7.40 | 8.94 | 8.20 to 9.73 | 7.77 to 10.35 |
 | R14_small_paper_recipe | 11.42 | 10.54 to 12.40 | 9.99 to 13.08 | 15.39 | 14.51 to 16.35 | 13.94 to 17.00 |
 | R15_medium_paper_recipe | 9.41 | 8.71 to 10.15 | 8.16 to 10.95 | 12.85 | 12.14 to 13.59 | 11.63 to 14.27 |
+| R16_small_paper_recipe_mce_cv | 11.97 | 10.82 to 13.42 | 10.25 to 14.05 | 16.11 | 15.01 to 17.42 | 14.42 to 18.11 |
 
 ## Differences (A minus B; positive means B is better)
 
@@ -51,4 +52,5 @@
 | Medium beats Small on the paper's recipe? | R14_small_paper_recipe | R15_medium_paper_recipe | +2.02 | 1.49 to 2.68 | 1.49 to 2.65 | +2.54 | 1.99 to 3.19 | 2.00 to 3.16 |
 | Paper's recipe beats ours for Medium (LR 1e-4 vs 1e-5)? | R2_medium_full | R15_medium_paper_recipe | -0.42 | -0.74 to -0.10 | -0.77 to -0.07 | +3.50 | 2.98 to 4.04 | 2.80 to 4.27 |
 | Q3 still beats Medium on the paper's recipe? | R15_medium_paper_recipe | Q3_qwen3asr-1.7b_lora_r128 | +3.08 | 2.76 to 3.40 | 2.72 to 3.46 | +2.49 | 2.07 to 2.90 | 2.07 to 2.91 |
+| Adding Common Voice train+dev helps Small on MCE test? | R14_small_paper_recipe | R16_small_paper_recipe_mce_cv | -0.55 | -1.61 to 0.34 | -1.74 to 0.37 | -0.72 | -1.68 to 0.12 | -1.79 to 0.15 |
 | Paper's released Small beats Q3 (likely trained on our test clips)? | Q3_qwen3asr-1.7b_lora_r128 | P1_paper_small_released | +0.35 | -0.13 to 0.76 | -0.14 to 0.78 | +1.42 | 0.83 to 1.96 | 0.83 to 1.98 |
