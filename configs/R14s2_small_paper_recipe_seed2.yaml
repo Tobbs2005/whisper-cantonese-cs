@@ -1,0 +1,15 @@
+# The paper's released Small recipe, read from its trainer_state.json and training_args.bin:
+# full fine-tune, LR 1e-4, 500 warmup steps, linear decay, 1000 steps, batch 8 x grad accum 8 = 64.
+# Differences: trained on OUR train split; best checkpoint picked on OUR dev set (theirs used its eval set); bf16.
+name: R14s2_small_paper_recipe_seed2
+base_model: openai/whisper-small
+method: full
+learning_rate: 1.0e-4
+warmup_steps: 500
+max_steps: 1000
+batch_size: 16
+grad_accum: 4
+eval_batch_size: 16
+eval_steps: 100
+save_total_limit: 2   # only the final pick is scored for seed runs
+seed: 2   # second seed: same recipe, different data order and dropout

@@ -1,0 +1,11 @@
+# Q4: Q3 (our best model) plus Common Voice zh-HK train+dev (14,056 clips) in training, as the paper did.
+# Dev and test stay MCE only, so the score is directly comparable to Q3.
+name: Q4_qwen3asr-1.7b_lora_r128_mce_cv
+base_model: Qwen/Qwen3-ASR-1.7B
+language: Cantonese
+learning_rate: 1.0e-4
+batch_size: 4
+grad_accum: 4
+epochs: 3
+lora: {r: 128, alpha: 256, dropout: 0.05}
+train_manifest: data/manifests/train_mce_cv.jsonl
