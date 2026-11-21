@@ -11,3 +11,4 @@ batch_size: 16
 grad_accum: 4
 eval_batch_size: 16
 eval_steps: 100
+save_total_limit: null   # keep all 10 checkpoints so each can be scored on test afterwards
