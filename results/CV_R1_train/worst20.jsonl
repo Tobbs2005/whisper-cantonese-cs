@@ -1,0 +1,20 @@
+{"id": "common_voice_zh-HK_22430589", "speaker": "a9e8023ab5d4", "ref": "咳嗽程度也不大", "hyp": "咁樣係咗個好多嘅一種新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新嘅新�", "errors": 151, "ref_tokens": 7, "sub": 7, "del": 0, "ins": 144, "mer": 21.5714}
+{"id": "common_voice_zh-HK_22435916", "speaker": "6e48bd89b15e", "ref": "有碗話碗有碟話碟", "hyp": "有玩滑滑滑，有碟滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑滑�", "errors": 109, "ref_tokens": 8, "sub": 5, "del": 0, "ins": 104, "mer": 13.625}
+{"id": "common_voice_zh-HK_33297595", "speaker": "5a9688e20573", "ref": "你有無飲過保秀麗茶葉", "hyp": "有冇飲過飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲飲�", "errors": 111, "ref_tokens": 10, "sub": 6, "del": 1, "ins": 104, "mer": 11.1}
+{"id": "common_voice_zh-HK_23310345", "speaker": "dd8cb10c9e9f", "ref": "他是內歛、不善表逹內心的孩子", "hyp": "唔好嘅唔知咗嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅嘅�", "errors": 113, "ref_tokens": 13, "sub": 13, "del": 0, "ins": 100, "mer": 8.6923}
+{"id": "common_voice_zh-HK_32341424", "speaker": "3adf56045490", "ref": "檸啡", "hyp": "来善于fair。", "errors": 4, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 2, "mer": 2.0}
+{"id": "common_voice_zh-HK_31249712", "speaker": "17646eca2b24", "ref": "雲浮", "hyp": "揾個包。", "errors": 3, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 1, "mer": 1.5}
+{"id": "common_voice_zh-HK_22428066", "speaker": "e2a6a3baa0f5", "ref": "愛爾蘭", "hyp": "我以為啦，", "errors": 4, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 1, "mer": 1.3333}
+{"id": "common_voice_zh-HK_24745887", "speaker": "b0b9dc4ae92e", "ref": "杏仁霜", "hyp": "下日日商", "errors": 4, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 1, "mer": 1.3333}
+{"id": "common_voice_zh-HK_24178121", "speaker": "99be8c43a665", "ref": "呃蝦條", "hyp": "not hard to you。", "errors": 4, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 1, "mer": 1.3333}
+{"id": "common_voice_zh-HK_25007715", "speaker": "39db2ac7d73e", "ref": "雲吞", "hyp": "碗餐", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_24534878", "speaker": "497560b4c901", "ref": "還差得很遠很遠。", "hyp": "雲餐蠻軟軟軟的", "errors": 7, "ref_tokens": 7, "sub": 7, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_23432517", "speaker": "f3bb6e558e0c", "ref": "知你又問?", "hyp": "智力入蠻?", "errors": 4, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22290149", "speaker": "a740c518db0f", "ref": "咩意思", "hyp": "美丽丝", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22363331", "speaker": "dcab5b29b554", "ref": "漁利街", "hyp": "如理解", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_25830628", "speaker": "2ab8d7b231f6", "ref": "催催催", "hyp": "脆脆脆", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_24603219", "speaker": "5a9acff389e0", "ref": "測試", "hyp": "探索", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22393510", "speaker": "d35518fead03", "ref": "七億", "hyp": "判业", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_24599770", "speaker": "442af5cb6024", "ref": "碌葛", "hyp": "Looka!", "errors": 2, "ref_tokens": 2, "sub": 1, "del": 1, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22394631", "speaker": "d44614372315", "ref": "一萬", "hyp": "yum媽", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_25321735", "speaker": "935db87742fb", "ref": "蘿蔔糕", "hyp": "羅伯高", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}

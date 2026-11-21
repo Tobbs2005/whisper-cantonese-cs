@@ -1,0 +1,20 @@
+{"id": "common_voice_zh-HK_22310181", "speaker": "4299a389f0a7", "ref": "景賢里", "hyp": "竟然理", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_23236086", "speaker": "713087dcfa58", "ref": "六八九", "hyp": "六八九，賣講九", "errors": 3, "ref_tokens": 3, "sub": 0, "del": 0, "ins": 3, "mer": 1.0}
+{"id": "common_voice_zh-HK_22309707", "speaker": "f20f9aa87ad3", "ref": "覲龍圍圍牆及更樓", "hyp": "梗籠懷懷長及耕留", "errors": 7, "ref_tokens": 8, "sub": 7, "del": 0, "ins": 0, "mer": 0.875}
+{"id": "common_voice_zh-HK_24524223", "speaker": "be44591a20d9", "ref": "料必今晚梗扎炮", "hyp": "你必甘願敢宅跑", "errors": 6, "ref_tokens": 7, "sub": 6, "del": 0, "ins": 0, "mer": 0.8571}
+{"id": "common_voice_zh-HK_40996252", "speaker": "ad59740184e6", "ref": "甲、乙、丙、丁、戊、己、庚、辛、壬、癸", "hyp": "夾月秉丁茂，己更生任貴", "errors": 8, "ref_tokens": 10, "sub": 8, "del": 0, "ins": 0, "mer": 0.8}
+{"id": "common_voice_zh-HK_22263712", "speaker": "902ac6d8067b", "ref": "山廈村張氏宗祠", "hyp": "山下村將屎終遲", "errors": 5, "ref_tokens": 7, "sub": 5, "del": 0, "ins": 0, "mer": 0.7143}
+{"id": "common_voice_zh-HK_30449893", "speaker": "33049b978f1a", "ref": "羊公碑字在，讀罷淚沾襟。", "hyp": "陽光悲智在，獨霸淚箭襟。", "errors": 7, "ref_tokens": 10, "sub": 7, "del": 0, "ins": 0, "mer": 0.7}
+{"id": "common_voice_zh-HK_22222348", "speaker": "2d7d7ef23bd8", "ref": "波札那", "hyp": "波砸拿", "errors": 2, "ref_tokens": 3, "sub": 2, "del": 0, "ins": 0, "mer": 0.6667}
+{"id": "common_voice_zh-HK_22392439", "speaker": "dd4517846f22", "ref": "當年青人日以繼夜 夜以繼日", "hyp": "當年青人已計劃，已計劃，", "errors": 8, "ref_tokens": 12, "sub": 6, "del": 2, "ins": 0, "mer": 0.6667}
+{"id": "common_voice_zh-HK_22338660", "speaker": "44e0f6738a86", "ref": "琴行街", "hyp": "秦罕街", "errors": 2, "ref_tokens": 3, "sub": 2, "del": 0, "ins": 0, "mer": 0.6667}
+{"id": "common_voice_zh-HK_22431302", "speaker": "e0230fbbdc87", "ref": "渣甸台", "hyp": "乍煙台", "errors": 2, "ref_tokens": 3, "sub": 2, "del": 0, "ins": 0, "mer": 0.6667}
+{"id": "common_voice_zh-HK_22400567", "speaker": "c630a27232fa", "ref": "崇潔街", "hyp": "宋杰街", "errors": 2, "ref_tokens": 3, "sub": 2, "del": 0, "ins": 0, "mer": 0.6667}
+{"id": "common_voice_zh-HK_22348680", "speaker": "1edfdd9a96b5", "ref": "黃師傅去土瓜灣農圃道幫個後生仔睇跌打", "hyp": "黃師傅去北角民族幫個傅", "errors": 12, "ref_tokens": 18, "sub": 5, "del": 7, "ins": 0, "mer": 0.6667}
+{"id": "common_voice_zh-HK_22241374", "speaker": "75d30956b74f", "ref": "舒梨道", "hyp": "孰黎道", "errors": 2, "ref_tokens": 3, "sub": 2, "del": 0, "ins": 0, "mer": 0.6667}
+{"id": "common_voice_zh-HK_22241486", "speaker": "1e23ea15c6a9", "ref": "日葵徑", "hyp": "一褔徑", "errors": 2, "ref_tokens": 3, "sub": 2, "del": 0, "ins": 0, "mer": 0.6667}
+{"id": "common_voice_zh-HK_22354369", "speaker": "2b292121ff86", "ref": "火腿芝士治", "hyp": "火腿之使節", "errors": 3, "ref_tokens": 5, "sub": 3, "del": 0, "ins": 0, "mer": 0.6}
+{"id": "common_voice_zh-HK_22236912", "speaker": "5ce507d2690e", "ref": "閻羅王開賭", "hyp": "嫌羅黃開睹", "errors": 3, "ref_tokens": 5, "sub": 3, "del": 0, "ins": 0, "mer": 0.6}
+{"id": "common_voice_zh-HK_23809390", "speaker": "69b56fce1561", "ref": "使唔使畀埋個籮柚你呀", "hyp": "洗唔洗俾個囉有你呀", "errors": 6, "ref_tokens": 10, "sub": 5, "del": 1, "ins": 0, "mer": 0.6}
+{"id": "common_voice_zh-HK_31458220", "speaker": "f7109181c4b4", "ref": "侍兒扶起嬌無力，始是新承恩澤時。", "hyp": "侍兒扶起嬌毛力，此事生成因責任。", "errors": 8, "ref_tokens": 14, "sub": 8, "del": 0, "ins": 0, "mer": 0.5714}
+{"id": "common_voice_zh-HK_22407068", "speaker": "80dc208b8770", "ref": "鬧到個衰人匿喺枱底", "hyp": "咬到個衰人呢係抬抵", "errors": 5, "ref_tokens": 9, "sub": 5, "del": 0, "ins": 0, "mer": 0.5556}

@@ -1,0 +1,20 @@
+{"id": "common_voice_zh-HK_22315287", "speaker": "fa1fd114ac4b", "ref": "濕水欖核", "hyp": "濕水濫濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕濕", "errors": 111, "ref_tokens": 4, "sub": 2, "del": 0, "ins": 109, "mer": 27.75}
+{"id": "common_voice_zh-HK_22221510", "speaker": "3de0fbf9ccc4", "ref": "豉汁豆卜蒸排骨飯", "hyp": "豉汁豆腐、蒸排骨飯、骨髮、豉汁豆腐、蒸排骨飯、豉汁豆腐、蒸排骨飯、豉汁豆腐、蒸排骨飯、豉汁豆腐、蒸排骨飯、豉汁豆腐、蒸排骨飯、豉汁豆腐、蒸排骨飯、豉汁豆腐、蒸排骨飯、豉汁豆腐、蒸排骨飯、豉汁豆腐、蒸排骨飯、豉汁豆腐、蒸排骨飯、豉汁豆腐、蒸排骨飯、豉汁豆腐、蒸排骨飯、豉汁豆腐、蒸排骨飯、豉汁豆腐、蒸", "errors": 112, "ref_tokens": 8, "sub": 1, "del": 0, "ins": 111, "mer": 14.0}
+{"id": "common_voice_zh-HK_23011906", "speaker": "33c09b93e526", "ref": "悽悽慘慘戚戚。", "hyp": "唔係唔係唔係慘慘慘淒淒淒淒淒", "errors": 12, "ref_tokens": 6, "sub": 4, "del": 0, "ins": 8, "mer": 2.0}
+{"id": "common_voice_zh-HK_22224434", "speaker": "e7eda6b8d2ec", "ref": "旭日街", "hyp": "喲野怪嘎喲!", "errors": 5, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 2, "mer": 1.6667}
+{"id": "common_voice_zh-HK_23709158", "speaker": "b8ba8d069650", "ref": "唔好抽水喎", "hyp": "唔好偷懷於我哋嘅事。", "errors": 7, "ref_tokens": 5, "sub": 3, "del": 0, "ins": 4, "mer": 1.4}
+{"id": "common_voice_zh-HK_23236086", "speaker": "713087dcfa58", "ref": "六八九", "hyp": "六八餃賣廣角", "errors": 4, "ref_tokens": 3, "sub": 1, "del": 0, "ins": 3, "mer": 1.3333}
+{"id": "common_voice_zh-HK_22166876", "speaker": "2066236ee8f6", "ref": "聖若瑟徑", "hyp": "性虐忽竟勁。", "errors": 5, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 1, "mer": 1.25}
+{"id": "common_voice_zh-HK_22940215", "speaker": "1441a0fe9847", "ref": "挨門逐戶", "hyp": "那係滿足喎。", "errors": 5, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 1, "mer": 1.25}
+{"id": "common_voice_zh-HK_32198936", "speaker": "62248d90cd9c", "ref": "係佢背後暗中踢", "hyp": "喺佢背後那麼鍾情嘅情節。", "errors": 8, "ref_tokens": 7, "sub": 4, "del": 0, "ins": 4, "mer": 1.1429}
+{"id": "common_voice_zh-HK_26919278", "speaker": "b03415b4e92c", "ref": "蠟筆小新", "hyp": "立不少身", "errors": 4, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22317712", "speaker": "7837758d8b87", "ref": "張保仔路", "hyp": "將帽子露。", "errors": 4, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22239428", "speaker": "e87ddd745c7c", "ref": "冰島", "hyp": "叮倒", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22288112", "speaker": "64edbd191c44", "ref": "挪威", "hyp": "No way!", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22236854", "speaker": "a172e1458fd6", "ref": "校服街", "hyp": "效復佳", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22294444", "speaker": "31b2edc65e1b", "ref": "谷柏道", "hyp": "cook拍到", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22310181", "speaker": "4299a389f0a7", "ref": "景賢里", "hyp": "竟然你。", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_31234463", "speaker": "229218cb3ed0", "ref": "餐包", "hyp": "撐爆!", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_26968665", "speaker": "41780b907692", "ref": "五百萬", "hyp": "580,000", "errors": 3, "ref_tokens": 3, "sub": 2, "del": 1, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22391550", "speaker": "389a921e2130", "ref": "青衣", "hyp": "情意", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22384979", "speaker": "da263649c681", "ref": "十一", "hyp": "11.", "errors": 2, "ref_tokens": 2, "sub": 1, "del": 1, "ins": 0, "mer": 1.0}

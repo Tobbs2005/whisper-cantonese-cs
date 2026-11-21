@@ -1,0 +1,23 @@
+{
+  "mer_paper_style": 41.04,
+  "mer": 37.53,
+  "sub_rate": 30.85,
+  "del_rate": 3.72,
+  "ins_rate": 2.96,
+  "ref_tokens": 9833,
+  "utterances": 1000,
+  "paper_style": {
+    "mer": 41.04,
+    "sub_rate": 31.73,
+    "del_rate": 5.45,
+    "ins_rate": 3.86,
+    "ref_tokens": 10210
+  },
+  "manifest": "data\\manifests\\cv_zhHK\\train_sample.jsonl",
+  "script": "s",
+  "num_beams": 1,
+  "seconds": 27.8,
+  "model": "openai/whisper-small",
+  "adapter": null,
+  "language": "zh"
+}

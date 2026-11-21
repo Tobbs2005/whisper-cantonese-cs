@@ -1,0 +1,20 @@
+{"id": "common_voice_zh-HK_24484843", "speaker": "bb28adf1af84", "ref": "圖書館", "hyp": "頭髮的細孔", "errors": 5, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 2, "mer": 1.6667}
+{"id": "common_voice_zh-HK_22940215", "speaker": "1441a0fe9847", "ref": "挨門逐戶", "hyp": "那也沒人照顧", "errors": 6, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 2, "mer": 1.5}
+{"id": "common_voice_zh-HK_22392859", "speaker": "28d06fe1fb95", "ref": "欣喜若狂", "hyp": "因此,我會繼續", "errors": 6, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 2, "mer": 1.5}
+{"id": "common_voice_zh-HK_23396822", "speaker": "cfd783c1db77", "ref": "冇鞋挽屐走", "hyp": "沒有吃飯,就吃酒", "errors": 7, "ref_tokens": 5, "sub": 5, "del": 0, "ins": 2, "mer": 1.4}
+{"id": "common_voice_zh-HK_22940190", "speaker": "1441a0fe9847", "ref": "要記著", "hyp": "You can do it.", "errors": 4, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 1, "mer": 1.3333}
+{"id": "common_voice_zh-HK_23236086", "speaker": "713087dcfa58", "ref": "六八九", "hyp": "689 賣廣角", "errors": 4, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 1, "mer": 1.3333}
+{"id": "common_voice_zh-HK_24524210", "speaker": "be44591a20d9", "ref": "春眠不覺曉", "hyp": "千里百国旅游", "errors": 6, "ref_tokens": 5, "sub": 5, "del": 0, "ins": 1, "mer": 1.2}
+{"id": "common_voice_zh-HK_22165564", "speaker": "56ee8bc96197", "ref": "呢啲嘢點嚟㗎", "hyp": "這些東西怎來的", "errors": 7, "ref_tokens": 6, "sub": 6, "del": 0, "ins": 1, "mer": 1.1667}
+{"id": "common_voice_zh-HK_22234259", "speaker": "b0ab7e03931b", "ref": "丁香徑", "hyp": "叮嚇人", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22271538", "speaker": "f1275221a9da", "ref": "豉油皇炒麵", "hyp": "下次見", "errors": 5, "ref_tokens": 5, "sub": 3, "del": 2, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_23236108", "speaker": "713087dcfa58", "ref": "停車！", "hyp": "聽菜", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22309707", "speaker": "f20f9aa87ad3", "ref": "覲龍圍圍牆及更樓", "hyp": "僅供維維長級耕留", "errors": 8, "ref_tokens": 8, "sub": 8, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22222348", "speaker": "2d7d7ef23bd8", "ref": "波札那", "hyp": "包展啦", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22288112", "speaker": "64edbd191c44", "ref": "挪威", "hyp": "No way", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_23568280", "speaker": "b2ca9ee2ce15", "ref": "定啲黎", "hyp": "聽哩啦", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_26284856", "speaker": "5f5cdc3cda35", "ref": "醒目", "hyp": "生物", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_23817908", "speaker": "fdccae4fd17a", "ref": "乜你咁水皮㗎", "hyp": "什麼你那麼水癖的", "errors": 6, "ref_tokens": 6, "sub": 4, "del": 0, "ins": 2, "mer": 1.0}
+{"id": "common_voice_zh-HK_22340477", "speaker": "172117d0131c", "ref": "衣索匹亞", "hyp": "e刷刷R", "errors": 4, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22789827", "speaker": "1d19065a3078", "ref": "應該無事", "hyp": "跟ColmoC", "errors": 4, "ref_tokens": 4, "sub": 2, "del": 2, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22262530", "speaker": "5d618c7698e0", "ref": "蟹子", "hyp": "嗨! 吉", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}

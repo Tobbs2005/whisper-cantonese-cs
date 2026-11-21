@@ -1,0 +1,20 @@
+{"id": "common_voice_zh-HK_25510168", "speaker": "12a513a98f3b", "ref": "我家姐洗腳唔抹腳", "hyp": "我加啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫啫�", "errors": 112, "ref_tokens": 8, "sub": 7, "del": 0, "ins": 105, "mer": 14.0}
+{"id": "common_voice_zh-HK_31249712", "speaker": "17646eca2b24", "ref": "雲浮", "hyp": "玩得vow", "errors": 3, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 1, "mer": 1.5}
+{"id": "common_voice_zh-HK_32341424", "speaker": "3adf56045490", "ref": "檸啡", "hyp": "蓝蓝飞", "errors": 3, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 1, "mer": 1.5}
+{"id": "common_voice_zh-HK_25007716", "speaker": "39db2ac7d73e", "ref": "叉燒", "hyp": "茶 再見", "errors": 3, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 1, "mer": 1.5}
+{"id": "common_voice_zh-HK_24745887", "speaker": "b0b9dc4ae92e", "ref": "杏仁霜", "hyp": "好了 以上", "errors": 4, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 1, "mer": 1.3333}
+{"id": "common_voice_zh-HK_23595895", "speaker": "6ac7a13ed001", "ref": "點算呀", "hyp": "怎麼辦啊?", "errors": 4, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 1, "mer": 1.3333}
+{"id": "common_voice_zh-HK_26940195", "speaker": "f0c5be7f7035", "ref": "報仇雪恨", "hyp": "保持好水分", "errors": 5, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 1, "mer": 1.25}
+{"id": "common_voice_zh-HK_23412681", "speaker": "dda1f8eaa42d", "ref": "近排點呀", "hyp": "這麼快怎樣?", "errors": 5, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 1, "mer": 1.25}
+{"id": "common_voice_zh-HK_22939528", "speaker": "e48b4b550f30", "ref": "杯盤狼藉", "hyp": "雞皮盆 蘭桔", "errors": 5, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 1, "mer": 1.25}
+{"id": "common_voice_zh-HK_27357415", "speaker": "b8550a7de767", "ref": "依家即刻做", "hyp": "現在馬上開始", "errors": 6, "ref_tokens": 5, "sub": 5, "del": 0, "ins": 1, "mer": 1.2}
+{"id": "common_voice_zh-HK_26984120", "speaker": "c1b833679632", "ref": "俾我唞吓啦", "hyp": "給我休息一下吧", "errors": 6, "ref_tokens": 5, "sub": 4, "del": 0, "ins": 2, "mer": 1.2}
+{"id": "common_voice_zh-HK_28705101", "speaker": "88bb4c69f74a", "ref": "擔屎唔偷食", "hyp": "暫時已不透晉", "errors": 6, "ref_tokens": 5, "sub": 5, "del": 0, "ins": 1, "mer": 1.2}
+{"id": "common_voice_zh-HK_25154045", "speaker": "a7bdb7690976", "ref": "係咩都無晒", "hyp": "是甚麼都沒有了", "errors": 6, "ref_tokens": 5, "sub": 4, "del": 0, "ins": 2, "mer": 1.2}
+{"id": "common_voice_zh-HK_23166772", "speaker": "05cf213a04a5", "ref": "菠蘿包冇菠蘿", "hyp": "波羅巴沒有波羅", "errors": 7, "ref_tokens": 6, "sub": 6, "del": 0, "ins": 1, "mer": 1.1667}
+{"id": "common_voice_zh-HK_23695504", "speaker": "808dc17514fb", "ref": "咪行埋嚟呀你", "hyp": "位置走近利安尼", "errors": 7, "ref_tokens": 6, "sub": 6, "del": 0, "ins": 1, "mer": 1.1667}
+{"id": "common_voice_zh-HK_23711088", "speaker": "759d8f07a03f", "ref": "畀多啲指導佢哋", "hyp": "多給他們一些指導", "errors": 8, "ref_tokens": 7, "sub": 1, "del": 3, "ins": 4, "mer": 1.1429}
+{"id": "common_voice_zh-HK_27682102", "speaker": "e18823462396", "ref": "條隊係咪響呢度排呀？", "hyp": "這段時間是否在這裡排練?", "errors": 10, "ref_tokens": 9, "sub": 8, "del": 0, "ins": 2, "mer": 1.1111}
+{"id": "common_voice_zh-HK_26480059", "speaker": "dfadb2e19565", "ref": "條友睇落好大枝野喎", "hyp": "這傢伙看起來很大隻東西", "errors": 10, "ref_tokens": 9, "sub": 8, "del": 0, "ins": 2, "mer": 1.1111}
+{"id": "common_voice_zh-HK_32359698", "speaker": "3adf56045490", "ref": "你以為啦！", "hyp": "沒意外的", "errors": 4, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22392177", "speaker": "1620617d957c", "ref": "四十萬", "hyp": "Say something man", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}

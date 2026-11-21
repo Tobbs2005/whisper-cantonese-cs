@@ -1,0 +1,23 @@
+{
+  "mer_paper_style": 37.46,
+  "mer": 27.88,
+  "sub_rate": 20.78,
+  "del_rate": 0.6,
+  "ins_rate": 6.5,
+  "ref_tokens": 9833,
+  "utterances": 1000,
+  "paper_style": {
+    "mer": 37.46,
+    "sub_rate": 22.44,
+    "del_rate": 1.35,
+    "ins_rate": 13.67,
+    "ref_tokens": 10210
+  },
+  "manifest": "data\\manifests\\cv_zhHK\\train_sample.jsonl",
+  "script": "s",
+  "num_beams": 1,
+  "seconds": 33.5,
+  "model": "runs\\R1_small_full\\best",
+  "adapter": null,
+  "language": "zh"
+}

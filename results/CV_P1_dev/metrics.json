@@ -1,0 +1,23 @@
+{
+  "mer_paper_style": 5.77,
+  "mer": 4.54,
+  "sub_rate": 4.15,
+  "del_rate": 0.33,
+  "ins_rate": 0.06,
+  "ref_tokens": 11319,
+  "utterances": 1000,
+  "paper_style": {
+    "mer": 5.77,
+    "sub_rate": 4.45,
+    "del_rate": 0.96,
+    "ins_rate": 0.36,
+    "ref_tokens": 11688
+  },
+  "manifest": "data\\manifests\\cv_zhHK\\dev_sample.jsonl",
+  "script": "s",
+  "num_beams": 1,
+  "seconds": 33.5,
+  "model": "D:\\external\\whisper_mce_small_safe",
+  "adapter": null,
+  "language": "zh"
+}

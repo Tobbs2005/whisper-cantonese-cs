@@ -1,0 +1,20 @@
+{"id": "common_voice_zh-HK_22350588", "speaker": "f509f9bad9ae", "ref": "咩事呀", "hyp": "記得要有好多嘅時間去睇戲，唔好let it slip through your fingers。", "errors": 20, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 17, "mer": 6.6667}
+{"id": "common_voice_zh-HK_22350597", "speaker": "f509f9bad9ae", "ref": "蟹肉蟹膏", "hyp": "記得要有好多嘅時間去睇戲，唔好let it slip through your fingers。", "errors": 20, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 16, "mer": 5.0}
+{"id": "common_voice_zh-HK_22435620", "speaker": "1a563a58a9df", "ref": "我住喺油塘站附近", "hyp": "“我好似有個小小嘅小嘅小嘅小嘅小嘅小嘅小嘅小嘅小嘅小嘅小嘅", "errors": 27, "ref_tokens": 8, "sub": 7, "del": 0, "ins": 20, "mer": 3.375}
+{"id": "common_voice_zh-HK_22944205", "speaker": "4dc699358659", "ref": "我才有力氣走下去", "hyp": "記得要有好多時間去學習，唔好let it slip through your fingers。", "errors": 17, "ref_tokens": 8, "sub": 6, "del": 0, "ins": 11, "mer": 2.125}
+{"id": "common_voice_zh-HK_23559948", "speaker": "ededa7dd5e04", "ref": "成間學校都話我無人性", "hyp": "記得要有好多時間去學習，唔好let it slip through your fingers。", "errors": 17, "ref_tokens": 10, "sub": 8, "del": 0, "ins": 9, "mer": 1.7}
+{"id": "common_voice_zh-HK_22350600", "speaker": "f509f9bad9ae", "ref": "今晚第六場有冇心水貼士呀", "hyp": "記得要有好多嘅時間去睇戲，唔好let it slip through your fingers。", "errors": 20, "ref_tokens": 12, "sub": 12, "del": 0, "ins": 8, "mer": 1.6667}
+{"id": "common_voice_zh-HK_22418948", "speaker": "837575e2e8fe", "ref": "淡淡定就冇錢剩", "hyp": "擔擔定責任有潛值", "errors": 7, "ref_tokens": 7, "sub": 6, "del": 0, "ins": 1, "mer": 1.0}
+{"id": "common_voice_zh-HK_22944101", "speaker": "0540b5f41375", "ref": "陸榮廷睇相", "hyp": "六云亭體上", "errors": 5, "ref_tokens": 5, "sub": 5, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22237709", "speaker": "802c0befdcb0", "ref": "潘屋", "hyp": "Poom Poom", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22235628", "speaker": "a9c5c6f3e356", "ref": "保加利亞", "hyp": "寶咖哩吓", "errors": 4, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22261992", "speaker": "525e355646bf", "ref": "葡萄牙", "hyp": "普通亞", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22398916", "speaker": "af771d9b9c98", "ref": "麵飯類", "hyp": "免煩裏", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_41664613", "speaker": "117527e751f9", "ref": "三", "hyp": "十", "errors": 1, "ref_tokens": 1, "sub": 1, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22183512", "speaker": "54f7597f381a", "ref": "以色列", "hyp": "你失眠", "errors": 3, "ref_tokens": 3, "sub": 3, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_23070269", "speaker": "669b9101c064", "ref": "這樣走才可乾乾淨淨", "hyp": "手掌公公正正", "errors": 9, "ref_tokens": 9, "sub": 6, "del": 3, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22339381", "speaker": "a9894373a8d6", "ref": "啲孖寶系列咁抵，無理由唔嗌，先嚟一大碗粥", "hyp": "連路過的途人也打", "errors": 18, "ref_tokens": 18, "sub": 8, "del": 10, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22180946", "speaker": "818af1f322ee", "ref": "印尼", "hyp": "因彌", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22270097", "speaker": "5e5e2515d490", "ref": "軍艦", "hyp": "君南", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22183509", "speaker": "54f7597f381a", "ref": "雞心串燒", "hyp": "雖生錢生", "errors": 4, "ref_tokens": 4, "sub": 4, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_22243831", "speaker": "fc98f9f3efbe", "ref": "南順（香港）", "hyp": "藍信", "errors": 4, "ref_tokens": 4, "sub": 2, "del": 2, "ins": 0, "mer": 1.0}

@@ -1,0 +1,20 @@
+{"id": "common_voice_zh-HK_24599770", "speaker": "442af5cb6024", "ref": "碌葛", "hyp": "六角", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_25510361", "speaker": "12a513a98f3b", "ref": "論盡", "hyp": "鄰庉", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_25296587", "speaker": "8c093733e080", "ref": "箴言", "hyp": "汁燕", "errors": 2, "ref_tokens": 2, "sub": 2, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "common_voice_zh-HK_24534825", "speaker": "497560b4c901", "ref": "斯是陋室，惟吾德馨", "hyp": "事事漏失，遺誤德興", "errors": 7, "ref_tokens": 8, "sub": 7, "del": 0, "ins": 0, "mer": 0.875}
+{"id": "common_voice_zh-HK_24364797", "speaker": "28b3c4e8d651", "ref": "夏蟲也為我沉默", "hyp": "下床也有份折瘌", "errors": 6, "ref_tokens": 7, "sub": 6, "del": 0, "ins": 0, "mer": 0.8571}
+{"id": "common_voice_zh-HK_23432517", "speaker": "f3bb6e558e0c", "ref": "知你又問?", "hyp": "智利又猛", "errors": 3, "ref_tokens": 4, "sub": 3, "del": 0, "ins": 0, "mer": 0.75}
+{"id": "common_voice_zh-HK_22232605", "speaker": "b50ade2d9850", "ref": "年晚煎堆", "hyp": "連晚戰隊", "errors": 3, "ref_tokens": 4, "sub": 3, "del": 0, "ins": 0, "mer": 0.75}
+{"id": "common_voice_zh-HK_24996629", "speaker": "39db2ac7d73e", "ref": "白駒過隙", "hyp": "百倍過Guit", "errors": 3, "ref_tokens": 4, "sub": 3, "del": 0, "ins": 0, "mer": 0.75}
+{"id": "common_voice_zh-HK_23703456", "speaker": "5a5867cb947a", "ref": "您錄製左既片段", "hyp": "你淥咗嘅片段", "errors": 5, "ref_tokens": 7, "sub": 4, "del": 1, "ins": 0, "mer": 0.7143}
+{"id": "common_voice_zh-HK_23608737", "speaker": "700dceb3fa06", "ref": "個芒果青咇咇", "hyp": "芒果艇BB", "errors": 4, "ref_tokens": 6, "sub": 2, "del": 2, "ins": 0, "mer": 0.6667}
+{"id": "common_voice_zh-HK_23611961", "speaker": "5a9d93d514ed", "ref": "公我贏, 字你輸", "hyp": "功來贏治理輸", "errors": 4, "ref_tokens": 6, "sub": 4, "del": 0, "ins": 0, "mer": 0.6667}
+{"id": "common_voice_zh-HK_22289546", "speaker": "d9967053ea11", "ref": "譚臣道", "hyp": "譚慎都", "errors": 2, "ref_tokens": 3, "sub": 2, "del": 0, "ins": 0, "mer": 0.6667}
+{"id": "common_voice_zh-HK_31207963", "speaker": "5f7ae9bc4937", "ref": "十個古仔，九個係曳，淋漓盡致，嚇壞腸胃", "hyp": "十個故仔九個系人，林地俊之，黑歪長歪", "errors": 10, "ref_tokens": 16, "sub": 10, "del": 0, "ins": 0, "mer": 0.625}
+{"id": "common_voice_zh-HK_23167297", "speaker": "05cf213a04a5", "ref": "花間一壺酒，", "hyp": "怕間一無走", "errors": 3, "ref_tokens": 5, "sub": 3, "del": 0, "ins": 0, "mer": 0.6}
+{"id": "common_voice_zh-HK_22942067", "speaker": "c292d6de227a", "ref": "唔係老奉要讓坐比你㗎", "hyp": "唔係老奉要讓你坐嘅眼死廢落", "errors": 6, "ref_tokens": 10, "sub": 3, "del": 0, "ins": 3, "mer": 0.6}
+{"id": "common_voice_zh-HK_31208254", "speaker": "5f7ae9bc4937", "ref": "因為馬可思你無曬問題，因為馬可思你無曬問題", "hyp": "因為馬可思你冇晒問題", "errors": 11, "ref_tokens": 20, "sub": 1, "del": 10, "ins": 0, "mer": 0.55}
+{"id": "common_voice_zh-HK_23608706", "speaker": "700dceb3fa06", "ref": "唔使睇喇", "hyp": "唔洗睇啦", "errors": 2, "ref_tokens": 4, "sub": 2, "del": 0, "ins": 0, "mer": 0.5}
+{"id": "common_voice_zh-HK_23611975", "speaker": "5a9d93d514ed", "ref": "又屙又嘔", "hyp": "又嗰又嗰", "errors": 2, "ref_tokens": 4, "sub": 2, "del": 0, "ins": 0, "mer": 0.5}
+{"id": "common_voice_zh-HK_23012185", "speaker": "41ef2276c3c7", "ref": "雖則略瘦，", "hyp": "雖則零售", "errors": 2, "ref_tokens": 4, "sub": 2, "del": 0, "ins": 0, "mer": 0.5}
+{"id": "common_voice_zh-HK_25300393", "speaker": "519cf43a5de6", "ref": "客家煎釀豆腐", "hyp": "下間煎涼豆腐", "errors": 3, "ref_tokens": 6, "sub": 3, "del": 0, "ins": 0, "mer": 0.5}
