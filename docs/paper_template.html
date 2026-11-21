@@ -1,0 +1,128 @@
+<html><head><meta charset="utf-8"><style>
+body { font-family: 'Times New Roman'; font-size: 11pt; }
+h1 { font-family: 'Times New Roman'; text-align: center; }
+h2, h3 { font-family: 'Times New Roman'; }
+p.note { color: #6b6b6b; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid #999999; padding: 4px; font-size: 10pt; }
+th { background-color: #eeeeee; }
+</style></head><body>
+
+<h1>Cantonese-English Code-Switching ASR with Parameter-Efficient Fine-Tuning of Speech LLMs</h1>
+<p style="text-align:center">Ziyue Fang<br>Columbia University</p>
+
+<h2>Abstract</h2>
+<p class="note"><i>[150 to 200 words. One sentence each: the problem (Hong Kong speech mixes Cantonese and English; zero-shot Whisper scores around 40% MER on MCE), the method (LoRA fine-tuning of Qwen3-ASR on a speaker-disjoint MCE split), the headline result (6.32% clean MER, 10.36% paper-style, below every published MCE result), and the main analysis findings (speech LLM beats Whisper Large-v3; within Whisper, larger is better under matched training). Write this last.]</i></p>
+
+<h2>Introduction</h2>
+<p class="note"><i>[Paragraph 1: why Cantonese-English code-switching matters in Hong Kong and why it is hard for ASR (mixed scripts, written vs spoken Cantonese, little labelled data).]</i></p>
+<p class="note"><i>[Paragraph 2: prior work. Whisper-MCE fine-tuned Whisper on the MCE dataset and reported 14.28% MER for Small, with larger models doing worse. Speech LLMs such as Qwen3-ASR now support Cantonese but have not been adapted to code-switching.]</i></p>
+<p class="note"><i>[Paragraph 3: what we do and what we find.]</i></p>
+<p>Our contributions are:</p>
+<ul>
+<li><i>[A LoRA-tuned Qwen3-ASR-1.7B that reaches 6.32% clean MER on a speaker-disjoint MCE test set, the best reported result on MCE.]</i></li>
+<li><i>[A stricter evaluation protocol: speaker-disjoint split, clean and paper-style MER, speaker-level bootstrap confidence intervals.]</i></li>
+<li><i>[An analysis of what drives accuracy: model family, model size, adapter design, training recipe and extra data.]</i></li>
+</ul>
+
+<h2>Related Work</h2>
+<h3>Code-switching speech recognition</h3>
+<p class="note"><i>[Code-switching ASR in general; Mandarin-English (SEAME, ASCEND); Cantonese resources (Common Voice zh-HK, MCE).]</i></p>
+<h3>Fine-tuning Whisper</h3>
+<p class="note"><i>[Whisper; full fine-tuning vs LoRA; Whisper-MCE.]</i></p>
+<h3>Speech LLMs and parameter-efficient fine-tuning</h3>
+<p class="note"><i>[Speech LLMs (Qwen-Audio, Qwen3-ASR); LoRA; prior PEFT results for ASR.]</i></p>
+
+<h2>Data and Evaluation</h2>
+<h3>Dataset and split</h3>
+<p>MCE contains 14,051 clips of read Cantonese-English code-switching speech. We split it by speaker: 11,381 clips for training, 1,265 for development and 1,405 for test (159 test speakers). No test sentence appears in the training set. <i>[Explain why: a random split places the same speakers in both training and test sets, which makes scores optimistic.]</i></p>
+<h3>Extra data</h3>
+<p class="note"><i>[Common Voice zh-HK v27 train and dev (14,056 clips), used only in the Q4 and R16 experiments.]</i></p>
+<h3>Metrics</h3>
+<p>Mixed error rate (MER) counts each Chinese character and each English word as one token. We report clean MER (one script, lowercased, punctuation removed), which measures recognition, and paper-style MER (raw text, as scored by Whisper-MCE), which also penalises formatting and script choice. <i>[Give the formula.]</i></p>
+<h3>Statistical testing</h3>
+<p>We report 95% bootstrap confidence intervals (10,000 draws) resampled over speakers. A comparison is significant when the interval of the paired difference excludes zero. Checkpoints are always selected on the development set, and each system is scored on the test set once.</p>
+
+<h2>Models and Training</h2>
+<h3>Speech LLM: Qwen3-ASR</h3>
+<p class="note"><i>[Architecture: audio encoder plus language model. Sizes 0.6B and 1.7B. LoRA rank 128 (alpha 256, dropout 0.05) on the attention and MLP projections of both the audio encoder and the language model. LR 1e-4, 3 epochs, effective batch 16, 8-bit AdamW, bf16, best epoch on dev.]</i></p>
+<h3>Whisper baselines</h3>
+<p class="note"><i>[Small, Medium, Large-v3. Full fine-tuning (our recipe LR 1e-5; the recipe recovered from the released Whisper-MCE checkpoint: LR 1e-4, 500 warmup steps, linear decay, 1,000 steps, effective batch 64) and LoRA (ranks 8, 32, 128).]</i></p>
+<h3>Hardware</h3>
+<p class="note"><i>[Single RTX 4070 (12 GB) for most runs; Google Cloud L4 for long Medium runs. Training times.]</i></p>
+
+<h2>Results</h2>
+<p class="note"><i>[Lead with the conclusion: LoRA-tuned Qwen3-ASR-1.7B is the best system. Then walk through Table 1.]</i></p>
+<p><b>Table 1.</b> MCE test MER (%), with 95% speaker-level confidence intervals. Greedy decoding unless stated.</p>
+<table>
+<tr><th>Model</th><th>Params</th><th>Adaptation</th><th>Clean MER</th><th>Paper-style MER</th></tr>
+<tr><td>Whisper Small</td><td>244M</td><td>zero-shot</td><td>41.94 (39.40 to 44.81)</td><td>51.49 (48.99 to 54.31)</td></tr>
+<tr><td>Whisper Medium</td><td>769M</td><td>zero-shot</td><td>40.45 (38.10 to 43.12)</td><td>48.68 (46.49 to 51.08)</td></tr>
+<tr><td>Whisper Large-v3</td><td>1.55B</td><td>zero-shot</td><td>25.76 (23.79 to 27.88)</td><td>37.45 (35.44 to 39.66)</td></tr>
+<tr><td>Qwen3-ASR-0.6B</td><td>0.6B</td><td>zero-shot</td><td>[pending]</td><td>[pending]</td></tr>
+<tr><td>Qwen3-ASR-1.7B</td><td>1.7B</td><td>zero-shot</td><td>10.66 (9.25 to 12.34)</td><td>22.73 (21.19 to 24.37)</td></tr>
+<tr><td>Whisper Small</td><td>244M</td><td>full fine-tune</td><td>11.42 (9.99 to 13.08)</td><td>15.39 (13.94 to 17.00)</td></tr>
+<tr><td>Whisper Medium</td><td>769M</td><td>full fine-tune</td><td>9.41 (8.16 to 10.95)</td><td>12.85 (11.63 to 14.27)</td></tr>
+<tr><td>Whisper Medium</td><td>769M</td><td>LoRA r128</td><td>8.26 (6.99 to 9.82)</td><td>13.89 (12.54 to 15.41)</td></tr>
+<tr><td>Whisper Large-v3</td><td>1.55B</td><td>LoRA r128</td><td>7.52 (6.34 to 8.99)</td><td>11.36 (10.14 to 12.77)</td></tr>
+<tr><td>Whisper Large-v3, beam 5</td><td>1.55B</td><td>LoRA r128</td><td>7.38 (6.10 to 8.95)</td><td>11.23 (9.91 to 12.77)</td></tr>
+<tr><td>Qwen3-ASR-0.6B</td><td>0.6B</td><td>LoRA r128</td><td>[pending]</td><td>[pending]</td></tr>
+<tr><td><b>Qwen3-ASR-1.7B</b></td><td>1.7B</td><td><b>LoRA r128</b></td><td><b>6.32 (5.14 to 7.83)</b></td><td><b>10.36 (9.15 to 11.79)</b></td></tr>
+<tr><td>Qwen3-ASR-1.7B + Common Voice</td><td>1.7B</td><td>LoRA r128</td><td>[pending]</td><td>[pending]</td></tr>
+<tr><td><i>Whisper-MCE Small (reported)</i></td><td>244M</td><td>full fine-tune</td><td>n/a</td><td><i>14.28 (random split)</i></td></tr>
+</table>
+<p class="note"><i>[Key comparisons: Q3 beats Large-v3 LoRA by 1.19 clean MER (CI 0.90 to 1.48), and still by 1.05 when Large-v3 uses beam search (CI 0.64 to 1.57). Zero-shot Qwen3-ASR-1.7B already beats fine-tuned Whisper Small; LoRA adds 4.34 clean and 12.36 paper-style points.]</i></p>
+
+<h2>Analysis</h2>
+<h3>Adapting the speech LLM</h3>
+<p><b>Table 2.</b> Qwen3-ASR ablations. Each run changes one setting from the best system.</p>
+<table>
+<tr><th>Change from best system</th><th>Clean MER</th><th>Paper-style MER</th></tr>
+<tr><td>None (1.7B, LoRA r128, audio encoder and language model)</td><td>6.32</td><td>10.36</td></tr>
+<tr><td>0.6B model</td><td>[pending]</td><td>[pending]</td></tr>
+<tr><td>LoRA rank 32</td><td>[pending]</td><td>[pending]</td></tr>
+<tr><td>LoRA on the language model only</td><td>[pending]</td><td>[pending]</td></tr>
+<tr><td>+ Common Voice zh-HK train and dev</td><td>[pending]</td><td>[pending]</td></tr>
+</table>
+<p class="note"><i>[Does speech-LLM size matter; is a smaller adapter enough; does the audio encoder need adapting; does extra Cantonese data help.]</i></p>
+
+<h3>Model size within Whisper</h3>
+<p><b>Table 3.</b> Small vs Medium under two recipes. Positive differences mean Medium is better.</p>
+<table>
+<tr><th>Recipe</th><th>Small (clean / paper)</th><th>Medium (clean / paper)</th><th>Clean diff (CI)</th><th>Paper-style diff (CI)</th></tr>
+<tr><td>Ours, LR 1e-5</td><td>14.76 / 19.61</td><td>8.98 / 16.36</td><td>+5.77 (4.38 to 7.57)</td><td>+3.25 (1.77 to 5.00)</td></tr>
+<tr><td>Whisper-MCE's</td><td>11.42 / 15.39</td><td>9.41 / 12.85</td><td>+2.02 (1.49 to 2.65)</td><td>+2.54 (2.00 to 3.16)</td></tr>
+<tr><td>Whisper-MCE's, seed 2</td><td>[pending]</td><td>[pending]</td><td>[pending]</td><td>[pending]</td></tr>
+</table>
+<p class="note"><i>[Medium beats Small under every recipe, contrary to Whisper-MCE. With their recipe our Small (15.39) reproduces their 14.28, but our Medium (12.85) is 6.7 points better than their 19.51. Medium was still improving at step 1,000.]</i></p>
+
+<h3>Training recipe and adapters for Whisper</h3>
+<p class="note"><i>[LoRA matches or beats full fine-tuning for Medium; rank 8 &lt; 32 &lt; 128; LR 1e-4 beats 5e-5 for LoRA; SpecAugment did not help; beam search gives a small gain. Optional table, or move to the appendix.]</i></p>
+
+<h3>Extra data: Common Voice zh-HK</h3>
+<p class="note"><i>[Adding Common Voice to Whisper Small did not help on MCE: 11.97 vs 11.42 clean, difference not significant (CI -1.74 to 0.37). Training was unstable around the learning-rate peak. Then the Qwen result (Q4).]</i></p>
+
+<h3>Error analysis</h3>
+<p class="note"><i>[Optional: where the best system still fails, such as English words, written vs spoken Cantonese forms, and named entities. Two or three examples.]</i></p>
+
+<h2>Comparison with Prior Work</h2>
+<p class="note"><i>[The released Whisper-MCE Small scores 5.98 clean on our test set. Because prior work used a random split, we tested whether it had been trained on our test clips. It reproduces reference tokens that no unseen model produces at 20.8% (CI 15.7 to 27.4) vs 2.5% (CI 1.6 to 3.8) for an identically trained model on our split, and at 29.2% vs 1.6% for tokens unique to the clip. Where the speaker deviates from the prompt, it writes the prompt text 21.7% of the time vs 4.3%. Conclude neutrally: this follows from the random split, does not imply their own reported scores used seen data, and means we compare against their reported numbers rather than the released checkpoint.]</i></p>
+
+<h2>Limitations</h2>
+<ul>
+<li><i>[Most configurations were trained once; seed variation measured only for Whisper Small and Medium.]</i></li>
+<li><i>[Read speech from one dataset; spontaneous conversation is untested.]</i></li>
+<li><i>[Whisper-MCE's Medium and Large recipes were not released.]</i></li>
+<li><i>[Common Voice test results use a 2,000-clip sample.]</i></li>
+</ul>
+
+<h2>Conclusion</h2>
+<p class="note"><i>[Restate the best result and the two or three findings a reader should remember. Recommend speaker-disjoint splits, released splits and confidence intervals for future MCE work.]</i></p>
+
+<h2>References</h2>
+<p class="note"><i>[Whisper (Radford et al., 2023). Whisper-MCE (Xie and Chen, arXiv:2310.17953). Qwen3-ASR (arXiv:2601.21337). LoRA (Hu et al., 2022). Common Voice (Ardila et al., 2020). Bootstrap testing (Bisani and Ney, 2004).]</i></p>
+
+<h2>Appendix</h2>
+<p class="note"><i>[Full hyperparameter table; full bootstrap table; quirk-test method details; dev curves.]</i></p>
+
+</body></html>
