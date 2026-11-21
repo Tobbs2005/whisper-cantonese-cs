@@ -1,0 +1,52 @@
+[
+  {
+    "step": 100,
+    "mce_mer": 17.17,
+    "mce_mer_paper_style": 23.61
+  },
+  {
+    "step": 200,
+    "mce_mer": 15.2,
+    "mce_mer_paper_style": 20.28
+  },
+  {
+    "step": 300,
+    "mce_mer": 15.25,
+    "mce_mer_paper_style": 19.67
+  },
+  {
+    "step": 400,
+    "mce_mer": 14.03,
+    "mce_mer_paper_style": 18.55
+  },
+  {
+    "step": 500,
+    "mce_mer": 13.81,
+    "mce_mer_paper_style": 18.03
+  },
+  {
+    "step": 600,
+    "mce_mer": 13.86,
+    "mce_mer_paper_style": 17.86
+  },
+  {
+    "step": 700,
+    "mce_mer": 12.26,
+    "mce_mer_paper_style": 16.36
+  },
+  {
+    "step": 800,
+    "mce_mer": 11.86,
+    "mce_mer_paper_style": 15.92
+  },
+  {
+    "step": 900,
+    "mce_mer": 11.43,
+    "mce_mer_paper_style": 15.34
+  },
+  {
+    "step": 1000,
+    "mce_mer": 11.86,
+    "mce_mer_paper_style": 15.81
+  }
+]

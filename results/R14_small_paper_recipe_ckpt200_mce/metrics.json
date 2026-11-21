@@ -1,0 +1,23 @@
+{
+  "mer_paper_style": 20.28,
+  "mer": 15.2,
+  "sub_rate": 10.51,
+  "del_rate": 1.1,
+  "ins_rate": 3.59,
+  "ref_tokens": 37029,
+  "utterances": 1405,
+  "paper_style": {
+    "mer": 20.28,
+    "sub_rate": 13.53,
+    "del_rate": 3.4,
+    "ins_rate": 3.35,
+    "ref_tokens": 41339
+  },
+  "manifest": "D:\\whisper-cantonese-cs\\data\\manifests\\test.jsonl",
+  "script": "s",
+  "num_beams": 1,
+  "seconds": 66.6,
+  "model": "D:\\whisper-cantonese-cs\\runs\\R14_small_paper_recipe\\checkpoint-200",
+  "adapter": null,
+  "language": "zh"
+}

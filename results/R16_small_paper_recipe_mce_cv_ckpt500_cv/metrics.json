@@ -1,0 +1,23 @@
+{
+  "mer_paper_style": 32.89,
+  "mer": 30.8,
+  "sub_rate": 14.21,
+  "del_rate": 0.3,
+  "ins_rate": 16.29,
+  "ref_tokens": 21995,
+  "utterances": 2000,
+  "paper_style": {
+    "mer": 32.89,
+    "sub_rate": 14.45,
+    "del_rate": 1.25,
+    "ins_rate": 17.19,
+    "ref_tokens": 22384
+  },
+  "manifest": "D:\\whisper-cantonese-cs\\data\\manifests\\cv_zhHK\\test_sample.jsonl",
+  "script": "s",
+  "num_beams": 1,
+  "seconds": 87.0,
+  "model": "D:\\whisper-cantonese-cs\\runs\\R16_small_paper_recipe_mce_cv\\checkpoint-500",
+  "adapter": null,
+  "language": "zh"
+}

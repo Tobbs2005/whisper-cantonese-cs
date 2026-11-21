@@ -1,0 +1,20 @@
+{"id": "10_13", "speaker": "10", "hyp": "星期日大雨天气太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太太", "errors": 220, "ref_tokens": 15, "sub": 10, "del": 0, "ins": 210, "mer": 14.6667}
+{"id": "64_12", "speaker": "64", "hyp": "冬季夏冬冬夏冬冬夏冬冬夏冬冬夏冬冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏冬夏", "errors": 148, "ref_tokens": 14, "sub": 14, "del": 0, "ins": 134, "mer": 10.5714}
+{"id": "49_18", "speaker": "49", "hyp": "牛肉面好香啲beef aroma，加上spring-feeling noodles飽到好满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满满�", "errors": 101, "ref_tokens": 17, "sub": 3, "del": 0, "ins": 98, "mer": 5.9412}
+{"id": "68_19", "speaker": "68", "hyp": "阿卡热乜烤乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜乜�", "errors": 113, "ref_tokens": 21, "sub": 21, "del": 0, "ins": 92, "mer": 5.381}
+{"id": "65_4", "speaker": "65", "hyp": "天雪的sweet會變得好喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊喊", "errors": 114, "ref_tokens": 22, "sub": 20, "del": 0, "ins": 94, "mer": 5.1818}
+{"id": "102_56", "speaker": "102", "hyp": "閱讀係我嘅途比現實嘅方式，我最鍾意哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋哋�", "errors": 102, "ref_tokens": 49, "sub": 35, "del": 0, "ins": 67, "mer": 2.0816}
+{"id": "100_47", "speaker": "100", "hyp": "當我需要尋找靈感嘅時候，我通常都會去gallery walk，每次都會有好多新嘅新嘅idea總突然出現。", "errors": 34, "ref_tokens": 24, "sub": 22, "del": 0, "ins": 12, "mer": 1.4167}
+{"id": "54_6", "speaker": "54", "hyp": "我哋area forecast tomorrow會有大霧，會影響visibility，所以架車嘅人要extra careful。", "errors": 22, "ref_tokens": 16, "sub": 16, "del": 0, "ins": 6, "mer": 1.375}
+{"id": "37_65", "speaker": "37", "hyp": "Mong Kok一带嘅Ladies Market同sneaker street真係買衫買鞋又好去住咖咖雖然款式又多，大家可以去嗰度看貨Baggins。", "errors": 37, "ref_tokens": 27, "sub": 26, "del": 0, "ins": 11, "mer": 1.3704}
+{"id": "37_15", "speaker": "37", "hyp": "我細過嘅時候最鍾意係公園食零食零食，慢慢會帶failure，food同小蛋糕，美好嘅回憶呀！", "errors": 29, "ref_tokens": 22, "sub": 18, "del": 0, "ins": 11, "mer": 1.3182}
+{"id": "6_63", "speaker": "6", "hyp": "我买嘅每一件clothing我都好appreciate，每件都有嘅story，买嘅时候都好excited喎。", "errors": 25, "ref_tokens": 22, "sub": 22, "del": 0, "ins": 3, "mer": 1.1364}
+{"id": "7_84", "speaker": "7", "hyp": "different perspectives有助你understand事情的全球，需要keep open mind係好重要嘅。", "errors": 19, "ref_tokens": 17, "sub": 15, "del": 0, "ins": 4, "mer": 1.1176}
+{"id": "37_33", "speaker": "37", "hyp": "india嘅tachma how就好似一個amble of love咁，能聞得是一無快抗佢。", "errors": 20, "ref_tokens": 18, "sub": 16, "del": 0, "ins": 4, "mer": 1.1111}
+{"id": "7_77", "speaker": "7", "hyp": "我個fans成日都係shopping mall買食嘢話嗰個環境好relax，仲可以邊shopping邊享受美食", "errors": 27, "ref_tokens": 25, "sub": 23, "del": 0, "ins": 4, "mer": 1.08}
+{"id": "7_85", "speaker": "7", "hyp": "Stay curious係學習嘅氣點有咗好嘅心理就會更加投入學習幫助。", "errors": 23, "ref_tokens": 22, "sub": 21, "del": 0, "ins": 2, "mer": 1.0455}
+{"id": "79_28", "speaker": "79", "hyp": "有時牛豬們會轉返回家屋伯伯奶奶咖啡店買下咖啡老朋友嘅歌聲來杯啤飲咖啡咖啡延乾杯咖啡好relax嘅一晚。", "errors": 31, "ref_tokens": 30, "sub": 13, "del": 1, "ins": 17, "mer": 1.0333}
+{"id": "54_3", "speaker": "54", "hyp": "唔想網上check下網上reviewreport話明天有heavy rain，我哋 better 帶飽umbrella。", "errors": 23, "ref_tokens": 23, "sub": 21, "del": 2, "ins": 0, "mer": 1.0}
+{"id": "7_76", "speaker": "7", "hyp": "我鍾意去outlet shopping，因為你可以用更少嘅錢就get到高品質嘅產品。", "errors": 24, "ref_tokens": 24, "sub": 21, "del": 1, "ins": 2, "mer": 1.0}
+{"id": "7_81", "speaker": "7", "hyp": "focus on your goal，唔好輕易give up。", "errors": 28, "ref_tokens": 28, "sub": 10, "del": 18, "ins": 0, "mer": 1.0}
+{"id": "37_19", "speaker": "37", "hyp": "我最近好鍾意食阿富卡島toyce，營業豐富又健康，早餐吃完感覺整個人都充滿了活力。", "errors": 35, "ref_tokens": 35, "sub": 30, "del": 3, "ins": 2, "mer": 1.0}
