@@ -434,6 +434,30 @@
           10.35
         ]
       }
+    },
+    "R14_small_paper_recipe": {
+      "clean": {
+        "mer": 11.42,
+        "ci": [
+          10.54,
+          12.4
+        ],
+        "ci_speaker": [
+          9.99,
+          13.08
+        ]
+      },
+      "paper": {
+        "mer": 15.39,
+        "ci": [
+          14.51,
+          16.35
+        ],
+        "ci_speaker": [
+          13.94,
+          17.0
+        ]
+      }
     }
   },
   "pairs": [
@@ -928,6 +952,64 @@
           1.48
         ],
         "p_b_not_better": 0.0001
+      }
+    },
+    {
+      "a": "R1_small_full",
+      "b": "R14_small_paper_recipe",
+      "question": "Paper's recipe (LR 1e-4, 1000 steps x 64) beats ours for Small (LR 1e-5)?",
+      "clean": {
+        "diff": 3.33,
+        "ci": [
+          1.98,
+          4.96
+        ],
+        "ci_speaker": [
+          1.98,
+          5.04
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 4.21,
+        "ci": [
+          2.97,
+          5.68
+        ],
+        "ci_speaker": [
+          2.95,
+          5.75
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R2_medium_full",
+      "b": "R14_small_paper_recipe",
+      "question": "Small on the paper's recipe beats our Medium full fine-tune?",
+      "clean": {
+        "diff": -2.44,
+        "ci": [
+          -3.13,
+          -1.88
+        ],
+        "ci_speaker": [
+          -3.09,
+          -1.89
+        ],
+        "p_b_not_better": 1.0
+      },
+      "paper": {
+        "diff": 0.96,
+        "ci": [
+          0.2,
+          1.66
+        ],
+        "ci_speaker": [
+          0.11,
+          1.84
+        ],
+        "p_b_not_better": 0.0082
       }
     },
     {
