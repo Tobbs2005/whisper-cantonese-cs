@@ -1,6 +1,8 @@
 @echo off
 rem R15: Medium with the paper's released Small recipe. Resumes. Runs the Common Voice check first.
 cd /d D:\whisper-cantonese-cs
+call D:\whisper-cantonese-cs\run_r16.bat
+cd /d D:\whisper-cantonese-cs
 if not exist results\CV_R0a_other\metrics.json call D:\whisper-cantonese-cs\run_cv_eval.bat
 cd /d D:\whisper-cantonese-cs
 set "PY=D:\conda-envs\whisper-cs\python.exe"

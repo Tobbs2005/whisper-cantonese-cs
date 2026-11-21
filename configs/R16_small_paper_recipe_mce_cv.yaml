@@ -1,0 +1,16 @@
+# R14 (the paper's released Small recipe) plus Common Voice zh-HK train+dev (v27, 14,056 clips) in training.
+# The released checkpoint was trained on Common Voice train+dev (4.06 clean MER on CV train clips vs 10.17 on CV test).
+# Question: does MCE + Common Voice with their recipe reach their reported 14.28 on our held-out MCE test?
+# Best checkpoint still picked on OUR MCE dev set.
+name: R16_small_paper_recipe_mce_cv
+base_model: openai/whisper-small
+method: full
+learning_rate: 1.0e-4
+warmup_steps: 500
+max_steps: 1000
+batch_size: 16
+grad_accum: 4
+eval_batch_size: 16
+eval_steps: 100
+save_total_limit: null
+train_manifests: [data/manifests/train.jsonl, data/manifests/cv_zhHK/train_dev_full.jsonl]
