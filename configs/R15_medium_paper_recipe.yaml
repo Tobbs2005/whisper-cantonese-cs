@@ -1,0 +1,15 @@
+# Medium with the paper's released SMALL recipe (only the Small checkpoint was released, so we assume
+# they reused it): full fine-tune, LR 1e-4, 500 warmup, 1000 steps, effective batch 64.
+# Question: does this recipe make Medium worse than Small, as in the paper (19.51 vs 14.28)?
+# 8-bit AdamW and batch 2 x accum 32 to fit 12 GB, as in R2's local settings.
+name: R15_medium_paper_recipe
+base_model: openai/whisper-medium
+method: full
+learning_rate: 1.0e-4
+warmup_steps: 500
+max_steps: 1000
+optim: adamw_bnb_8bit
+batch_size: 2
+grad_accum: 32
+eval_batch_size: 8
+eval_steps: 100

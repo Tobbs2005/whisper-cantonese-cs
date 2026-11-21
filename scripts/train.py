@@ -37,6 +37,9 @@ DEFAULTS = {
     "grad_accum": 1,
     "eval_batch_size": 16,
     "warmup_ratio": 0.05,
+    "warmup_steps": 0,           # >0 overrides warmup_ratio (the paper's released Small used 500)
+    "max_steps": -1,             # >0 overrides epochs (the paper's released Small used 1000)
+    "eval_steps": None,          # set: evaluate and save every N steps instead of every epoch
     "weight_decay": 0.0,
     "lr_scheduler": "linear",
     "bf16": True,                # RTX 4070 and L4 both support bf16
@@ -146,15 +149,19 @@ def main():
         gradient_accumulation_steps=cfg["grad_accum"],
         learning_rate=float(cfg["learning_rate"]),
         num_train_epochs=epochs,
+        max_steps=-1 if args.smoke else cfg["max_steps"],
         warmup_ratio=cfg["warmup_ratio"],
+        warmup_steps=cfg["warmup_steps"],
         weight_decay=cfg["weight_decay"],
         lr_scheduler_type=cfg["lr_scheduler"],
         optim=cfg["optim"],
         bf16=cfg["bf16"] and torch.cuda.is_available(),
         gradient_checkpointing=cfg["gradient_checkpointing"],
         gradient_checkpointing_kwargs={"use_reentrant": False},
-        eval_strategy="epoch",
-        save_strategy="epoch",
+        eval_strategy="steps" if cfg["eval_steps"] and not args.smoke else "epoch",
+        save_strategy="steps" if cfg["eval_steps"] and not args.smoke else "epoch",
+        eval_steps=cfg["eval_steps"],
+        save_steps=cfg["eval_steps"],
         logging_strategy="steps",
         logging_steps=10 if args.smoke else 50,
         save_total_limit=cfg["save_total_limit"],
