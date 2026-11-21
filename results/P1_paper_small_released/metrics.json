@@ -1,0 +1,23 @@
+{
+  "mer_paper_style": 8.94,
+  "mer": 5.98,
+  "sub_rate": 4.38,
+  "del_rate": 1.15,
+  "ins_rate": 0.45,
+  "ref_tokens": 37029,
+  "utterances": 1405,
+  "paper_style": {
+    "mer": 8.94,
+    "sub_rate": 6.52,
+    "del_rate": 1.47,
+    "ins_rate": 0.95,
+    "ref_tokens": 41339
+  },
+  "manifest": "D:\\whisper-cantonese-cs\\data\\manifests\\test.jsonl",
+  "script": "s",
+  "num_beams": 1,
+  "seconds": 61.7,
+  "model": "D:/external/whisper_mce_small_safe",
+  "adapter": null,
+  "language": "zh"
+}

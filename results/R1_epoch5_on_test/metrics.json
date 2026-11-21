@@ -1,0 +1,23 @@
+{
+  "mer_paper_style": 23.53,
+  "mer": 18.08,
+  "sub_rate": 10.9,
+  "del_rate": 1.74,
+  "ins_rate": 5.43,
+  "ref_tokens": 37029,
+  "utterances": 1405,
+  "paper_style": {
+    "mer": 23.53,
+    "sub_rate": 13.81,
+    "del_rate": 4.97,
+    "ins_rate": 4.76,
+    "ref_tokens": 41339
+  },
+  "manifest": "data/manifests/test.jsonl",
+  "script": "s",
+  "num_beams": 1,
+  "seconds": 65.1,
+  "model": "runs/R1_small_full/checkpoint-3560",
+  "adapter": null,
+  "language": "zh"
+}

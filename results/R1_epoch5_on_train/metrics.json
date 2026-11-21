@@ -1,0 +1,23 @@
+{
+  "mer_paper_style": 15.12,
+  "mer": 10.42,
+  "sub_rate": 5.13,
+  "del_rate": 1.24,
+  "ins_rate": 4.05,
+  "ref_tokens": 36793,
+  "utterances": 1405,
+  "paper_style": {
+    "mer": 15.12,
+    "sub_rate": 7.44,
+    "del_rate": 4.23,
+    "ins_rate": 3.45,
+    "ref_tokens": 41043
+  },
+  "manifest": "C:/Users/Toby/AppData/Local/Temp/claude/c0ae655ac75378ad/9d836356-0ceb-407c-bd7d-90ac80111092/scratchpad/train_sample.jsonl",
+  "script": "s",
+  "num_beams": 1,
+  "seconds": 63.2,
+  "model": "runs/R1_small_full/checkpoint-3560",
+  "adapter": null,
+  "language": "zh"
+}

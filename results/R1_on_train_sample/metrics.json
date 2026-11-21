@@ -1,0 +1,23 @@
+{
+  "mer_paper_style": 15.71,
+  "mer": 11.11,
+  "sub_rate": 5.93,
+  "del_rate": 0.93,
+  "ins_rate": 4.25,
+  "ref_tokens": 36793,
+  "utterances": 1405,
+  "paper_style": {
+    "mer": 15.71,
+    "sub_rate": 8.88,
+    "del_rate": 2.93,
+    "ins_rate": 3.9,
+    "ref_tokens": 41043
+  },
+  "manifest": "C:/Users/Toby/AppData/Local/Temp/claude/c0ae655ac75378ad/9d836356-0ceb-407c-bd7d-90ac80111092/scratchpad/train_sample.jsonl",
+  "script": "s",
+  "num_beams": 1,
+  "seconds": 67.6,
+  "model": "runs/R1_small_full/best",
+  "adapter": null,
+  "language": "zh"
+}
