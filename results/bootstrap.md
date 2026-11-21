@@ -21,6 +21,7 @@
 | R2_epoch5_last | 9.98 | 8.77 to 11.73 | 8.23 to 12.14 | 18.77 | 17.52 to 20.48 | 16.91 to 21.00 |
 | Q1_qwen3asr-1.7b_yue | 10.66 | 9.89 to 11.47 | 9.25 to 12.34 | 22.73 | 21.84 to 23.64 | 21.19 to 24.37 |
 | Q3_qwen3asr-1.7b_lora_r128 | 6.32 | 5.66 to 7.05 | 5.14 to 7.83 | 10.36 | 9.67 to 11.10 | 9.15 to 11.79 |
+| P1_paper_small_released | 5.98 | 5.27 to 6.75 | 4.83 to 7.40 | 8.94 | 8.20 to 9.73 | 7.77 to 10.35 |
 
 ## Differences (A minus B; positive means B is better)
 
@@ -43,3 +44,4 @@
 | Fine-tuning helps Qwen3-ASR? | Q1_qwen3asr-1.7b_yue | Q3_qwen3asr-1.7b_lora_r128 | +4.34 | 3.90 to 4.79 | 3.78 to 4.92 | +12.36 | 11.62 to 13.13 | 11.30 to 13.43 |
 | Qwen3-ASR LoRA beats Large-v3 LoRA (both greedy)? | R11_large-v3_lora_r128 | Q3_qwen3asr-1.7b_lora_r128 | +1.19 | 0.92 to 1.46 | 0.90 to 1.48 | +1.00 | 0.65 to 1.34 | 0.65 to 1.35 |
 | Qwen3-ASR LoRA (greedy) beats Large-v3 LoRA (beam 5)? | R11_beam5 | Q3_qwen3asr-1.7b_lora_r128 | +1.05 | 0.67 to 1.56 | 0.64 to 1.57 | +0.86 | 0.39 to 1.47 | 0.40 to 1.48 |
+| Paper's released Small beats Q3 (likely trained on our test clips)? | Q3_qwen3asr-1.7b_lora_r128 | P1_paper_small_released | +0.35 | -0.13 to 0.76 | -0.14 to 0.78 | +1.42 | 0.83 to 1.96 | 0.83 to 1.98 |

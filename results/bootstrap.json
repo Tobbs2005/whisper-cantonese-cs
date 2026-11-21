@@ -410,6 +410,30 @@
           11.79
         ]
       }
+    },
+    "P1_paper_small_released": {
+      "clean": {
+        "mer": 5.98,
+        "ci": [
+          5.27,
+          6.75
+        ],
+        "ci_speaker": [
+          4.83,
+          7.4
+        ]
+      },
+      "paper": {
+        "mer": 8.94,
+        "ci": [
+          8.2,
+          9.73
+        ],
+        "ci_speaker": [
+          7.77,
+          10.35
+        ]
+      }
     }
   },
   "pairs": [
@@ -904,6 +928,35 @@
           1.48
         ],
         "p_b_not_better": 0.0001
+      }
+    },
+    {
+      "a": "Q3_qwen3asr-1.7b_lora_r128",
+      "b": "P1_paper_small_released",
+      "question": "Paper's released Small beats Q3 (likely trained on our test clips)?",
+      "clean": {
+        "diff": 0.35,
+        "ci": [
+          -0.13,
+          0.76
+        ],
+        "ci_speaker": [
+          -0.14,
+          0.78
+        ],
+        "p_b_not_better": 0.0702
+      },
+      "paper": {
+        "diff": 1.42,
+        "ci": [
+          0.83,
+          1.96
+        ],
+        "ci_speaker": [
+          0.83,
+          1.98
+        ],
+        "p_b_not_better": 0.0
       }
     }
   ]
