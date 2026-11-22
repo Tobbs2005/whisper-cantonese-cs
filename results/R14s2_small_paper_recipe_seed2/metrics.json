@@ -1,0 +1,69 @@
+{
+  "mer_paper_style": 14.86,
+  "mer": 10.87,
+  "sub_rate": 8.56,
+  "del_rate": 1.12,
+  "ins_rate": 1.19,
+  "ref_tokens": 37029,
+  "utterances": 1405,
+  "paper_style": {
+    "mer": 14.86,
+    "sub_rate": 11.21,
+    "del_rate": 2.1,
+    "ins_rate": 1.54,
+    "ref_tokens": 41339
+  },
+  "manifest": "D:\\whisper-cantonese-cs\\data\\manifests\\test.jsonl",
+  "script": "s",
+  "num_beams": 1,
+  "seconds": 98.9,
+  "config": {
+    "method": "full",
+    "learning_rate": 0.0001,
+    "epochs": 5,
+    "batch_size": 16,
+    "grad_accum": 4,
+    "eval_batch_size": 16,
+    "warmup_ratio": 0.05,
+    "warmup_steps": 500,
+    "max_steps": 1000,
+    "eval_steps": 100,
+    "weight_decay": 0.0,
+    "lr_scheduler": "linear",
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "optim": "adamw_torch",
+    "seed": 2,
+    "language": "zh",
+    "label_lang_tokens": false,
+    "base_dtype": "float32",
+    "spec_augment": null,
+    "label_script": "none",
+    "score_script": "s",
+    "dev_mer": true,
+    "dev_limit": null,
+    "eval_test_at_end": true,
+    "save_total_limit": 2,
+    "lora": {
+      "r": 32,
+      "alpha": 64,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "out_proj",
+        "fc1",
+        "fc2"
+      ]
+    },
+    "train_manifests": [
+      "data/manifests/train.jsonl"
+    ],
+    "dev_manifest": "data/manifests/dev.jsonl",
+    "test_manifest": "data/manifests/test.jsonl",
+    "name": "R14s2_small_paper_recipe_seed2",
+    "base_model": "openai/whisper-small"
+  },
+  "best_checkpoint": "D:\\whisper-cantonese-cs\\runs\\R14s2_small_paper_recipe_seed2\\checkpoint-1000"
+}
