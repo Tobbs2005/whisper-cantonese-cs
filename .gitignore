@@ -24,3 +24,9 @@ __pycache__/
 logs/
 results/*smoke*/
 .pending_commit_msg
+
+# local working notes and tool settings: never publish
+HANDOFF.md
+PAPER_HANDOFF.md
+.claude/
+docs/gdoc/render/
