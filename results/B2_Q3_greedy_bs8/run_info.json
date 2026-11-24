@@ -1,0 +1,10 @@
+{
+  "model": "Qwen/Qwen3-ASR-1.7B",
+  "adapter": "runs\\Q3_qwen3asr-1.7b_lora_r128\\epoch-2",
+  "language": "Cantonese",
+  "manifest": "D:\\whisper-cantonese-cs\\data\\manifests\\test.jsonl",
+  "beams": 1,
+  "batch_size": 8,
+  "seconds": 539.7,
+  "limit": null
+}

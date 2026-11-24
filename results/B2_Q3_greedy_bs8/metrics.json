@@ -1,0 +1,25 @@
+{
+  "mer_paper_style": 10.35,
+  "mer": 6.3,
+  "sub_rate": 4.8,
+  "del_rate": 0.86,
+  "ins_rate": 0.64,
+  "ref_tokens": 37029,
+  "utterances": 1405,
+  "paper_style": {
+    "mer": 10.35,
+    "sub_rate": 7.82,
+    "del_rate": 1.53,
+    "ins_rate": 1.0,
+    "ref_tokens": 41339
+  },
+  "manifest": "D:\\whisper-cantonese-cs\\data\\manifests\\test.jsonl",
+  "script": "s",
+  "model": "Qwen/Qwen3-ASR-1.7B",
+  "adapter": "runs\\Q3_qwen3asr-1.7b_lora_r128\\epoch-2",
+  "language": "Cantonese",
+  "beams": 1,
+  "batch_size": 8,
+  "seconds": 539.7,
+  "limit": null
+}
