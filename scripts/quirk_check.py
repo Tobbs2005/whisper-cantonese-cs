@@ -7,7 +7,7 @@ A model that reproduces many of them has likely been trained on those exact clip
 
 Method
   * Tokens: raw script kept (so 没 vs 沒 counts), lowercased, punctuation dropped.
-  * Panel: our fine-tuned models, all trained on a speaker-disjoint split (none heard a test clip).
+  * Panel: our fine-tuned models, all trained on our own split (none heard a test clip; test speakers are seen).
   * Hard token: a reference position that every panel model gets wrong (from a Levenshtein alignment).
   * Hit rate: share of hard tokens a model gets right.
   * Calibration: leave-one-out. For each panel model, define hard tokens from the OTHER panel models and

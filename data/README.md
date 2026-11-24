@@ -29,6 +29,9 @@ without publishing the split. We do the same with seed 42, then hold out 10% of 
 The split is random by clip, like the paper, so every speaker appears in train and test.
 `speaker_split/` holds a speaker-disjoint version (16 unseen test speakers) for an optional generalization check.
 
+Transcripts are not committed (MCE is research use only): run `python scripts/restore_text.py` after
+downloading the dataset to add the `text` field back to every manifest.
+
 ## Synthetic (Phase 3)
 
 `data/synthetic/` (git-ignored) will hold CosyVoice audio; its manifests go to `data/manifests/synth_1x.jsonl` and

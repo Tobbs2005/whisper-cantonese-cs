@@ -9,8 +9,9 @@ language model only). Sources: `results/bootstrap.md`, `results/quirk_check.md`,
 
 ### Setup in brief
 
-- **Data.** MCE (14,051 clips). Our split is speaker-disjoint: 11,381 train, 1,265 dev, 1,405 test
-  (159 test speakers). No test sentence appears in the training set. Prior work used a random split.
+- **Data.** MCE (14,051 clips). Our split is random by clip (seed 42), like prior work's 9:1 split: 11,381 train,
+  1,265 dev, 1,405 test. All 159 test speakers also appear in training. MCE sentences are unique (14,048 of
+  14,051), so no test sentence appears in the training set. Prior work did not release its split.
 - **Metric.** Mixed error rate (MER): each Chinese character and each English word is one token. *Clean MER*
   (one script, lowercased, punctuation removed) measures recognition. *Paper-style MER* (raw text, as scored
   by Whisper-MCE) also penalises formatting and script choice.
@@ -50,7 +51,7 @@ Findings:
 2. **The speech LLM starts far ahead.** Zero-shot Qwen3-ASR-1.7B (10.66) is already better than fine-tuned
    Whisper Small. LoRA still adds 4.34 clean and 12.36 paper-style points.
 3. **Lower than every prior result.** Q3's paper-style MER (10.36) is below the best published Whisper-MCE
-   result (14.28), even though our test set is stricter: speaker-disjoint, with no shared sentences.
+   result (14.28), under the same kind of split (random by clip, test speakers seen in training).
 
 ## 2. Parameter-efficient fine-tuning of the speech LLM
 
@@ -175,7 +176,8 @@ Findings:
    identically trained model, indicating it was trained on most of our test clips.
 2. This follows from the random split described in prior work. It does not imply that prior work's own reported
    scores were computed on seen data, but it means the released checkpoint cannot be ranked against systems
-   trained on a speaker-disjoint split. We therefore compare against prior work's reported numbers only.
+   trained on our split, whose test clips it has heard. We therefore compare against prior work's reported
+   numbers only.
 3. The released checkpoint's scores on Common Voice zh-HK (4.06 / 4.54 clean MER on train / dev, 10.17 on test,
    21.57 on "other") are consistent with Common Voice train and dev also having been used in training.
 
