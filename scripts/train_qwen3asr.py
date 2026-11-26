@@ -40,7 +40,8 @@ DEFAULTS = {
     "warmup_ratio": 0.05,
     "gpu_cap_gb": 10.0,
     "num_workers": 2,
-    "log_steps": 25,  # load and featurize audio in parallel so the GPU is not left waiting
+    "log_steps": 25,
+    "save_steps": 100,  # full checkpoint (~1.1 GB) every 100 steps (~7 min), so a crash or pause loses little  # load and featurize audio in parallel so the GPU is not left waiting
     "optim": "adamw_bnb_8bit",  # 8-bit optimizer state: saves ~1 GB, needed to stay inside 12 GB
     "lora": {"r": 128, "alpha": 256, "dropout": 0.05},
     "lora_audio": True,  # also adapt the audio encoder (as in our Whisper runs)
@@ -200,7 +201,7 @@ def main():
         output_dir=str(run_dir), per_device_train_batch_size=cfg["batch_size"],
         gradient_accumulation_steps=cfg["grad_accum"], learning_rate=cfg["learning_rate"],
         num_train_epochs=cfg["epochs"], max_steps=cfg["max_steps"], warmup_ratio=cfg["warmup_ratio"],
-        lr_scheduler_type="linear", optim=cfg["optim"], logging_steps=cfg["log_steps"], save_strategy="epoch", save_total_limit=1,
+        lr_scheduler_type="linear", optim=cfg["optim"], logging_steps=cfg["log_steps"], save_strategy="steps", save_steps=cfg["save_steps"], save_total_limit=1,
         bf16=True, remove_unused_columns=False, report_to="none", seed=cfg["seed"],
         dataloader_num_workers=cfg["num_workers"], dataloader_persistent_workers=cfg["num_workers"] > 0)
     cb = DevMER(w, pm, cfg, run_dir)
