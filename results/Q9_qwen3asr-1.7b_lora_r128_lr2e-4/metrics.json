@@ -1,0 +1,76 @@
+{
+  "mer_paper_style": 11.28,
+  "mer": 7.27,
+  "sub_rate": 5.48,
+  "del_rate": 1.02,
+  "ins_rate": 0.77,
+  "ref_tokens": 37029,
+  "utterances": 1405,
+  "paper_style": {
+    "mer": 11.28,
+    "sub_rate": 8.41,
+    "del_rate": 1.78,
+    "ins_rate": 1.1,
+    "ref_tokens": 41339
+  },
+  "manifest": "data/manifests/test.jsonl",
+  "script": "s",
+  "model": "Qwen/Qwen3-ASR-1.7B",
+  "adapter": "D:\\whisper-cantonese-cs\\runs\\Q9_qwen3asr-1.7b_lora_r128_lr2e-4\\epoch-2",
+  "language": "Cantonese",
+  "seconds": 297.8,
+  "best_epoch": 2,
+  "dev_history": [
+    {
+      "epoch": 1,
+      "step": 712,
+      "dev_mer": 8.64,
+      "train_loss": 0.4419,
+      "eval_seconds": 277,
+      "peak_gpu_gb": 7.52
+    },
+    {
+      "epoch": 2,
+      "step": 1424,
+      "dev_mer": 7.43,
+      "train_loss": 0.2339,
+      "eval_seconds": 277,
+      "peak_gpu_gb": 7.58
+    },
+    {
+      "epoch": 3,
+      "step": 2136,
+      "dev_mer": 7.43,
+      "train_loss": 0.092,
+      "eval_seconds": 263,
+      "peak_gpu_gb": 7.58
+    }
+  ],
+  "config": {
+    "base_model": "Qwen/Qwen3-ASR-1.7B",
+    "language": "Cantonese",
+    "learning_rate": 0.0002,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "eval_batch_size": 16,
+    "epochs": 3,
+    "warmup_ratio": 0.05,
+    "gpu_cap_gb": 10.0,
+    "num_workers": 2,
+    "log_steps": 25,
+    "optim": "adamw_bnb_8bit",
+    "lora": {
+      "r": 128,
+      "alpha": 256,
+      "dropout": 0.05
+    },
+    "lora_audio": true,
+    "seed": 42,
+    "train_manifest": "data/manifests/train.jsonl",
+    "dev_manifest": "data/manifests/dev.jsonl",
+    "test_manifest": "data/manifests/test.jsonl",
+    "dev_limit": null,
+    "max_steps": -1,
+    "name": "Q9_qwen3asr-1.7b_lora_r128_lr2e-4"
+  }
+}
