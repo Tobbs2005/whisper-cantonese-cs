@@ -1,0 +1,22 @@
+{
+  "mer_paper_style": 28.72,
+  "mer": 13.86,
+  "sub_rate": 9.93,
+  "del_rate": 1.03,
+  "ins_rate": 2.9,
+  "ref_tokens": 37029,
+  "utterances": 1405,
+  "paper_style": {
+    "mer": 28.72,
+    "sub_rate": 22.82,
+    "del_rate": 1.89,
+    "ins_rate": 4.0,
+    "ref_tokens": 41339
+  },
+  "manifest": "D:\\whisper-cantonese-cs\\data\\manifests\\test.jsonl",
+  "script": "s",
+  "model": "Qwen/Qwen3-ASR-0.6B",
+  "language": "Cantonese",
+  "seconds": 153.6,
+  "limit": null
+}

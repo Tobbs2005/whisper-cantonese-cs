@@ -1,0 +1,20 @@
+{"id": "54_6", "speaker": "54", "hyp": "我哋area forecast tomorrow會有大霧，會影響visibility，所以駕車嘅人要extra careful。", "errors": 22, "ref_tokens": 16, "sub": 16, "del": 0, "ins": 6, "mer": 1.375}
+{"id": "37_65", "speaker": "37", "hyp": "旺角一带嘅Ladies Market同Sneaker Street，真系买衫买鞋嘅好去处，价格相宜，款式又多，大家可以去嗰度啃货 bargain。", "errors": 37, "ref_tokens": 27, "sub": 26, "del": 0, "ins": 11, "mer": 1.3704}
+{"id": "100_47", "speaker": "100", "hyp": "当我需要寻找灵感嘅时候，我通常都会去Gallery Walk。每次都会有好多新嘅idea总突然出现。", "errors": 32, "ref_tokens": 24, "sub": 22, "del": 0, "ins": 10, "mer": 1.3333}
+{"id": "37_15", "speaker": "37", "hyp": "我细个嘅时候最中意喺公园食拼力，妈妈会带sandwich、fudge同埋小蛋糕，美好嘅回忆啊！", "errors": 29, "ref_tokens": 22, "sub": 19, "del": 0, "ins": 10, "mer": 1.3182}
+{"id": "7_84", "speaker": "7", "hyp": "Different perspectives有助你 understand 情節一全腦，所以 keep open mind 系好重要嘅。", "errors": 20, "ref_tokens": 17, "sub": 16, "del": 0, "ins": 4, "mer": 1.1765}
+{"id": "7_77", "speaker": "7", "hyp": "我個 friend 成日都喺 shopping mall 過買嘢食，佢話嗰個環境好 relax，仲可以邊 shopping 边享受美食。", "errors": 29, "ref_tokens": 25, "sub": 23, "del": 0, "ins": 6, "mer": 1.16}
+{"id": "6_63", "speaker": "6", "hyp": "我買嘅每一件clothing我都好appreciate，每件都有嘅story，買嘅時候都好excited喎。", "errors": 25, "ref_tokens": 22, "sub": 22, "del": 0, "ins": 3, "mer": 1.1364}
+{"id": "37_33", "speaker": "37", "hyp": "India嘅touch mark就好似一个emblem of love咁，罗文德使人无法抗拒。", "errors": 20, "ref_tokens": 18, "sub": 16, "del": 0, "ins": 4, "mer": 1.1111}
+{"id": "7_85", "speaker": "7", "hyp": "Stay curious係學習嘅氣點。有咗好嘅心力，就會更加投入學習，幫助。", "errors": 23, "ref_tokens": 22, "sub": 21, "del": 0, "ins": 2, "mer": 1.0455}
+{"id": "54_3", "speaker": "54", "hyp": "上網查一下 weather report，話聽日有heavy rain，我哋better帶把umbrella。", "errors": 23, "ref_tokens": 23, "sub": 19, "del": 4, "ins": 0, "mer": 1.0}
+{"id": "7_81", "speaker": "7", "hyp": "focus on your goal，唔好輕易積忽。", "errors": 28, "ref_tokens": 28, "sub": 10, "del": 18, "ins": 0, "mer": 1.0}
+{"id": "37_19", "speaker": "37", "hyp": "我最近好中意食阿福卡多吐司，营养丰富又健康。早餐吃完，感觉整个人都充满咗活力。", "errors": 35, "ref_tokens": 35, "sub": 35, "del": 0, "ins": 0, "mer": 1.0}
+{"id": "100_87", "speaker": "100", "hyp": "不如我哋搵日一齐join下volunteer work，去路边种啲植物，帮助reduce air pollution。", "errors": 26, "ref_tokens": 26, "sub": 20, "del": 4, "ins": 2, "mer": 1.0}
+{"id": "33_71", "speaker": "33", "hyp": "係。", "errors": 32, "ref_tokens": 33, "sub": 0, "del": 32, "ins": 0, "mer": 0.9697}
+{"id": "7_72", "speaker": "7", "hyp": "見到個discount，我通常都會入迷，但我知道要控制自己唔可以overspend。", "errors": 27, "ref_tokens": 28, "sub": 23, "del": 4, "ins": 0, "mer": 0.9643}
+{"id": "7_76", "speaker": "7", "hyp": "我將去Outlet shopping，因為你可以用更少嘅錢就get到高品質嘅產品。", "errors": 23, "ref_tokens": 24, "sub": 21, "del": 1, "ins": 1, "mer": 0.9583}
+{"id": "97_71", "speaker": "97", "hyp": "元朗广场喺新界，有大量嘅retail store同中西餐厅。", "errors": 22, "ref_tokens": 23, "sub": 15, "del": 6, "ins": 1, "mer": 0.9565}
+{"id": "75_45", "speaker": "75", "hyp": "你講呢首 improve the history for the CCC wave live take", "errors": 12, "ref_tokens": 13, "sub": 12, "del": 0, "ins": 0, "mer": 0.9231}
+{"id": "100_62", "speaker": "100", "hyp": "播过同北韩有关嘅documentary，真系有趣死。我觉得佢哋嘅历史好特别。", "errors": 23, "ref_tokens": 25, "sub": 23, "del": 0, "ins": 0, "mer": 0.92}
+{"id": "37_40", "speaker": "37", "hyp": "我最近超爱玩那种escape room games，想挑战下个脑袋，有可以同friend一齐解决嘅 puzzle。", "errors": 31, "ref_tokens": 34, "sub": 26, "del": 5, "ins": 0, "mer": 0.9118}
