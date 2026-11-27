@@ -26,7 +26,12 @@ RUNS = ["R0a", "R0b", "R1_small_full", "R3_small_lora", "R2_medium_full", "R2b_m
         "Z3_large-v3_yue", "R11_large-v3_lora_r128", "R11_beam5", "R12_medium_full_specaug",
         "R2_epoch5_last", "Q1_qwen3asr-1.7b_yue", "Q3_qwen3asr-1.7b_lora_r128", "P1_paper_small_released",
         "R14_small_paper_recipe", "R15_medium_paper_recipe", "R16_small_paper_recipe_mce_cv",
-        "R14s2_small_paper_recipe_seed2", "B2_Q3_greedy_bs8", "B3_Q3_beam5"]
+        "R14s2_small_paper_recipe_seed2", "B2_Q3_greedy_bs8", "B3_Q3_beam5",
+        "R15s2_medium_paper_recipe_seed2", "Q8_qwen3asr-1.7b_lora_r128_lr5e-5", "Q9_qwen3asr-1.7b_lora_r128_lr2e-4",
+        "Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5", "Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5_beam5",
+        "Q4_qwen3asr-1.7b_lora_r128_mce_cv", "Q1s_qwen3asr-0.6b_yue", "Q5_qwen3asr-0.6b_lora_r128",
+        "Q6_qwen3asr-1.7b_lora_r32", "Q7_qwen3asr-1.7b_lora_r128_llm_only"]
+Q10, Q10B = "Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5", "Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5_beam5"
 PAIRS = [  # (a, b, question): a positive difference a - b means b is better
     ("R1_small_full", "R2_medium_full", "Medium beats Small (both full fine-tune)? The paper's comparison"),
     ("R3_small_lora", "R2b_medium_lora", "Medium beats Small (both LoRA r32)?"),
@@ -55,6 +60,20 @@ PAIRS = [  # (a, b, question): a positive difference a - b means b is better
     ("B2_Q3_greedy_bs8", "B3_Q3_beam5", "Beam search beats greedy (Q3, same batch size)?"),
     ("R11_beam5", "B3_Q3_beam5", "Q3 beam 5 beats Large-v3 LoRA beam 5?"),
     ("Q3_qwen3asr-1.7b_lora_r128", "P1_paper_small_released", "Paper's released Small beats Q3 (likely trained on our test clips)?"),
+    ("R15_medium_paper_recipe", "R15s2_medium_paper_recipe_seed2", "Seed variation: Medium, paper recipe, seed 1 vs seed 2"),
+    ("Q9_qwen3asr-1.7b_lora_r128_lr2e-4", "Q3_qwen3asr-1.7b_lora_r128", "Qwen LR 1e-4 beats 2e-4?"),
+    ("Q3_qwen3asr-1.7b_lora_r128", "Q8_qwen3asr-1.7b_lora_r128_lr5e-5", "Qwen LR 5e-5 beats 1e-4?"),
+    ("Q8_qwen3asr-1.7b_lora_r128_lr5e-5", Q10, "Qwen LR 2.5e-5 beats 5e-5?"),
+    ("Q3_qwen3asr-1.7b_lora_r128", Q10, "Qwen LR 2.5e-5 (picked on dev) beats 1e-4?"),
+    (Q10, Q10B, "Beam search beats greedy (Q10)?"),
+    ("B3_Q3_beam5", Q10B, "Q10 beam 5 beats Q3 beam 5 (new best vs old best)?"),
+    ("R11_beam5", Q10B, "Q10 beam 5 beats Large-v3 LoRA beam 5 (best Qwen vs best Whisper)?"),
+    (Q10, "Q4_qwen3asr-1.7b_lora_r128_mce_cv", "Adding Common Voice train+dev helps Qwen on MCE test?"),
+    ("Q5_qwen3asr-0.6b_lora_r128", Q10, "Qwen 1.7B beats 0.6B (both LoRA r128)?"),
+    ("Q1s_qwen3asr-0.6b_yue", "Q1_qwen3asr-1.7b_yue", "Qwen 1.7B beats 0.6B (both zero-shot)?"),
+    ("Q1s_qwen3asr-0.6b_yue", "Q5_qwen3asr-0.6b_lora_r128", "Fine-tuning helps Qwen 0.6B?"),
+    ("Q6_qwen3asr-1.7b_lora_r32", Q10, "Qwen LoRA rank 128 beats rank 32?"),
+    ("Q7_qwen3asr-1.7b_lora_r128_llm_only", Q10, "Adapting the audio encoder too beats LLM-only LoRA?"),
 ]
 
 

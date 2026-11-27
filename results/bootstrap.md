@@ -28,6 +28,16 @@
 | R14s2_small_paper_recipe_seed2 | 10.87 | 10.12 to 11.67 | 9.53 to 12.46 | 14.86 | 14.08 to 15.65 | 13.52 to 16.38 |
 | B2_Q3_greedy_bs8 | 6.30 | 5.63 to 7.03 | 5.11 to 7.81 | 10.35 | 9.65 to 11.09 | 9.14 to 11.79 |
 | B3_Q3_beam5 | 6.05 | 5.39 to 6.77 | 4.87 to 7.57 | 10.05 | 9.38 to 10.79 | 8.84 to 11.51 |
+| R15s2_medium_paper_recipe_seed2 | 9.26 | 8.56 to 10.00 | 8.02 to 10.77 | 12.98 | 12.27 to 13.73 | 11.76 to 14.39 |
+| Q8_qwen3asr-1.7b_lora_r128_lr5e-5 | 6.09 | 5.43 to 6.81 | 4.89 to 7.60 | 10.03 | 9.35 to 10.76 | 8.82 to 11.49 |
+| Q9_qwen3asr-1.7b_lora_r128_lr2e-4 | 7.27 | 6.57 to 8.03 | 6.03 to 8.83 | 11.28 | 10.56 to 12.05 | 10.01 to 12.79 |
+| Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 | 6.20 | 5.51 to 6.95 | 5.00 to 7.72 | 10.08 | 9.38 to 10.84 | 8.85 to 11.54 |
+| Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5_beam5 | 5.76 | 5.11 to 6.47 | 4.61 to 7.26 | 9.54 | 8.87 to 10.27 | 8.38 to 10.98 |
+| Q4_qwen3asr-1.7b_lora_r128_mce_cv | 6.18 | 5.53 to 6.91 | 4.99 to 7.70 | 9.88 | 9.21 to 10.61 | 8.69 to 11.33 |
+| Q1s_qwen3asr-0.6b_yue | 13.86 | 13.00 to 14.76 | 12.26 to 15.66 | 28.72 | 27.79 to 29.66 | 27.17 to 30.39 |
+| Q5_qwen3asr-0.6b_lora_r128 | 7.21 | 6.53 to 7.95 | 5.99 to 8.74 | 11.25 | 10.54 to 11.99 | 10.01 to 12.71 |
+| Q6_qwen3asr-1.7b_lora_r32 | 6.21 | 5.55 to 6.93 | 5.01 to 7.72 | 10.29 | 9.60 to 11.03 | 9.07 to 11.75 |
+| Q7_qwen3asr-1.7b_lora_r128_llm_only | 6.66 | 5.97 to 7.41 | 5.42 to 8.23 | 10.55 | 9.83 to 11.30 | 9.31 to 12.02 |
 
 ## Differences (A minus B; positive means B is better)
 
@@ -60,3 +70,17 @@
 | Beam search beats greedy (Q3, same batch size)? | B2_Q3_greedy_bs8 | B3_Q3_beam5 | +0.25 | 0.14 to 0.36 | 0.13 to 0.39 | +0.30 | 0.14 to 0.45 | 0.12 to 0.49 |
 | Q3 beam 5 beats Large-v3 LoRA beam 5? | R11_beam5 | B3_Q3_beam5 | +1.32 | 0.96 to 1.83 | 0.94 to 1.84 | +1.17 | 0.70 to 1.77 | 0.70 to 1.80 |
 | Paper's released Small beats Q3 (likely trained on our test clips)? | Q3_qwen3asr-1.7b_lora_r128 | P1_paper_small_released | +0.35 | -0.13 to 0.76 | -0.14 to 0.78 | +1.42 | 0.83 to 1.96 | 0.83 to 1.98 |
+| Seed variation: Medium, paper recipe, seed 1 vs seed 2 | R15_medium_paper_recipe | R15s2_medium_paper_recipe_seed2 | +0.15 | -0.11 to 0.40 | -0.11 to 0.42 | -0.13 | -0.45 to 0.19 | -0.45 to 0.20 |
+| Qwen LR 1e-4 beats 2e-4? | Q9_qwen3asr-1.7b_lora_r128_lr2e-4 | Q3_qwen3asr-1.7b_lora_r128 | +0.95 | 0.66 to 1.24 | 0.62 to 1.28 | +0.92 | 0.60 to 1.25 | 0.58 to 1.27 |
+| Qwen LR 5e-5 beats 1e-4? | Q3_qwen3asr-1.7b_lora_r128 | Q8_qwen3asr-1.7b_lora_r128_lr5e-5 | +0.23 | 0.05 to 0.42 | 0.06 to 0.41 | +0.33 | 0.10 to 0.57 | 0.11 to 0.55 |
+| Qwen LR 2.5e-5 beats 5e-5? | Q8_qwen3asr-1.7b_lora_r128_lr5e-5 | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 | -0.11 | -0.36 to 0.12 | -0.37 to 0.13 | -0.05 | -0.33 to 0.22 | -0.34 to 0.22 |
+| Qwen LR 2.5e-5 (picked on dev) beats 1e-4? | Q3_qwen3asr-1.7b_lora_r128 | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 | +0.13 | -0.16 to 0.39 | -0.14 to 0.38 | +0.28 | -0.04 to 0.58 | -0.04 to 0.58 |
+| Beam search beats greedy (Q10)? | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5_beam5 | +0.44 | 0.24 to 0.67 | 0.22 to 0.70 | +0.54 | 0.31 to 0.79 | 0.29 to 0.82 |
+| Q10 beam 5 beats Q3 beam 5 (new best vs old best)? | B3_Q3_beam5 | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5_beam5 | +0.29 | 0.10 to 0.49 | 0.13 to 0.47 | +0.51 | 0.27 to 0.76 | 0.29 to 0.74 |
+| Q10 beam 5 beats Large-v3 LoRA beam 5 (best Qwen vs best Whisper)? | R11_beam5 | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5_beam5 | +1.61 | 1.26 to 2.08 | 1.24 to 2.10 | +1.68 | 1.22 to 2.25 | 1.19 to 2.29 |
+| Adding Common Voice train+dev helps Qwen on MCE test? | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 | Q4_qwen3asr-1.7b_lora_r128_mce_cv | +0.02 | -0.23 to 0.28 | -0.21 to 0.27 | +0.20 | -0.11 to 0.52 | -0.11 to 0.52 |
+| Qwen 1.7B beats 0.6B (both LoRA r128)? | Q5_qwen3asr-0.6b_lora_r128 | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 | +1.01 | 0.71 to 1.30 | 0.71 to 1.32 | +1.17 | 0.83 to 1.52 | 0.83 to 1.52 |
+| Qwen 1.7B beats 0.6B (both zero-shot)? | Q1s_qwen3asr-0.6b_yue | Q1_qwen3asr-1.7b_yue | +3.19 | 2.74 to 3.63 | 2.63 to 3.80 | +5.99 | 5.23 to 6.74 | 4.99 to 7.02 |
+| Fine-tuning helps Qwen 0.6B? | Q1s_qwen3asr-0.6b_yue | Q5_qwen3asr-0.6b_lora_r128 | +6.65 | 6.12 to 7.19 | 5.85 to 7.50 | +17.46 | 16.67 to 18.26 | 16.21 to 18.72 |
+| Qwen LoRA rank 128 beats rank 32? | Q6_qwen3asr-1.7b_lora_r32 | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 | +0.01 | -0.24 to 0.23 | -0.25 to 0.24 | +0.21 | -0.07 to 0.47 | -0.06 to 0.46 |
+| Adapting the audio encoder too beats LLM-only LoRA? | Q7_qwen3asr-1.7b_lora_r128_llm_only | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 | +0.46 | 0.19 to 0.72 | 0.19 to 0.75 | +0.47 | 0.17 to 0.76 | 0.16 to 0.78 |
