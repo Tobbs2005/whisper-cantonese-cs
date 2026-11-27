@@ -2,7 +2,7 @@
 name: Q6_qwen3asr-1.7b_lora_r32
 base_model: Qwen/Qwen3-ASR-1.7B
 language: Cantonese
-learning_rate: 5.0e-05  # picked by pick_qwen_lr.py (best dev MER)
+learning_rate: 2.5e-05  # picked by pick_qwen_lr.py (best dev MER)
 batch_size: 4
 grad_accum: 4
 epochs: 3

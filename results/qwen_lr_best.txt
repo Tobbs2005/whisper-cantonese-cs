@@ -1,1 +1,1 @@
-Q8_qwen3asr-1.7b_lora_r128_lr5e-5 2
+Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 2
