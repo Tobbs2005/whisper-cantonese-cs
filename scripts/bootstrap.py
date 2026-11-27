@@ -74,6 +74,10 @@ PAIRS = [  # (a, b, question): a positive difference a - b means b is better
     ("Q1s_qwen3asr-0.6b_yue", "Q5_qwen3asr-0.6b_lora_r128", "Fine-tuning helps Qwen 0.6B?"),
     ("Q6_qwen3asr-1.7b_lora_r32", Q10, "Qwen LoRA rank 128 beats rank 32?"),
     ("Q7_qwen3asr-1.7b_lora_r128_llm_only", Q10, "Adapting the audio encoder too beats LLM-only LoRA?"),
+    ("R14s2_small_paper_recipe_seed2", "R15s2_medium_paper_recipe_seed2", "Medium beats Small on the paper's recipe (seed 2)?"),
+    ("Q1_qwen3asr-1.7b_yue", Q10, "Fine-tuning helps Qwen 1.7B (Q10)?"),
+    ("R11_large-v3_lora_r128", Q10, "Q10 beats Large-v3 LoRA (both greedy)?"),
+    ("R15_medium_paper_recipe", Q10, "Q10 beats the best full fine-tuned Whisper (Medium, paper recipe)?"),
 ]
 
 

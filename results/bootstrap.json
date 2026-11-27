@@ -2009,6 +2009,122 @@
         ],
         "p_b_not_better": 0.001
       }
+    },
+    {
+      "a": "R14s2_small_paper_recipe_seed2",
+      "b": "R15s2_medium_paper_recipe_seed2",
+      "question": "Medium beats Small on the paper's recipe (seed 2)?",
+      "clean": {
+        "diff": 1.61,
+        "ci": [
+          1.28,
+          1.95
+        ],
+        "ci_speaker": [
+          1.27,
+          1.96
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 1.87,
+        "ci": [
+          1.48,
+          2.28
+        ],
+        "ci_speaker": [
+          1.43,
+          2.34
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "Q1_qwen3asr-1.7b_yue",
+      "b": "Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5",
+      "question": "Fine-tuning helps Qwen 1.7B (Q10)?",
+      "clean": {
+        "diff": 4.47,
+        "ci": [
+          4.02,
+          4.92
+        ],
+        "ci_speaker": [
+          3.91,
+          5.05
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 12.64,
+        "ci": [
+          11.88,
+          13.4
+        ],
+        "ci_speaker": [
+          11.56,
+          13.74
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R11_large-v3_lora_r128",
+      "b": "Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5",
+      "question": "Q10 beats Large-v3 LoRA (both greedy)?",
+      "clean": {
+        "diff": 1.32,
+        "ci": [
+          1.0,
+          1.62
+        ],
+        "ci_speaker": [
+          0.98,
+          1.66
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 1.28,
+        "ci": [
+          0.9,
+          1.65
+        ],
+        "ci_speaker": [
+          0.84,
+          1.69
+        ],
+        "p_b_not_better": 0.0
+      }
+    },
+    {
+      "a": "R15_medium_paper_recipe",
+      "b": "Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5",
+      "question": "Q10 beats the best full fine-tuned Whisper (Medium, paper recipe)?",
+      "clean": {
+        "diff": 3.21,
+        "ci": [
+          2.85,
+          3.56
+        ],
+        "ci_speaker": [
+          2.81,
+          3.61
+        ],
+        "p_b_not_better": 0.0
+      },
+      "paper": {
+        "diff": 2.77,
+        "ci": [
+          2.34,
+          3.18
+        ],
+        "ci_speaker": [
+          2.3,
+          3.23
+        ],
+        "p_b_not_better": 0.0
+      }
     }
   ]
 }

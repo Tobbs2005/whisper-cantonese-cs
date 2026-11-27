@@ -84,3 +84,7 @@
 | Fine-tuning helps Qwen 0.6B? | Q1s_qwen3asr-0.6b_yue | Q5_qwen3asr-0.6b_lora_r128 | +6.65 | 6.12 to 7.19 | 5.85 to 7.50 | +17.46 | 16.67 to 18.26 | 16.21 to 18.72 |
 | Qwen LoRA rank 128 beats rank 32? | Q6_qwen3asr-1.7b_lora_r32 | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 | +0.01 | -0.24 to 0.23 | -0.25 to 0.24 | +0.21 | -0.07 to 0.47 | -0.06 to 0.46 |
 | Adapting the audio encoder too beats LLM-only LoRA? | Q7_qwen3asr-1.7b_lora_r128_llm_only | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 | +0.46 | 0.19 to 0.72 | 0.19 to 0.75 | +0.47 | 0.17 to 0.76 | 0.16 to 0.78 |
+| Medium beats Small on the paper's recipe (seed 2)? | R14s2_small_paper_recipe_seed2 | R15s2_medium_paper_recipe_seed2 | +1.61 | 1.28 to 1.95 | 1.27 to 1.96 | +1.87 | 1.48 to 2.28 | 1.43 to 2.34 |
+| Fine-tuning helps Qwen 1.7B (Q10)? | Q1_qwen3asr-1.7b_yue | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 | +4.47 | 4.02 to 4.92 | 3.91 to 5.05 | +12.64 | 11.88 to 13.40 | 11.56 to 13.74 |
+| Q10 beats Large-v3 LoRA (both greedy)? | R11_large-v3_lora_r128 | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 | +1.32 | 1.00 to 1.62 | 0.98 to 1.66 | +1.28 | 0.90 to 1.65 | 0.84 to 1.69 |
+| Q10 beats the best full fine-tuned Whisper (Medium, paper recipe)? | R15_medium_paper_recipe | Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5 | +3.21 | 2.85 to 3.56 | 2.81 to 3.61 | +2.77 | 2.34 to 3.18 | 2.30 to 3.23 |

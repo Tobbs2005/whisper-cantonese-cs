@@ -22,8 +22,10 @@ removes punctuation and converts all Chinese to one script. *Paper-style* MER sc
 | Whisper Medium | full fine-tune | 9.41 | 12.85 |
 | Whisper Medium | LoRA r128 | 8.26 | 13.89 |
 | Whisper Large-v3 | LoRA r128 | 7.52 | 11.36 |
-| **Qwen3-ASR-1.7B** | **LoRA r128** | **6.32** | **10.36** |
+| Qwen3-ASR-1.7B | LoRA r128 | 6.20 | 10.08 |
+| **Qwen3-ASR-1.7B, beam 5** | **LoRA r128** | **5.76** | **9.54** |
 
+Qwen3-ASR LoRA uses learning rate 2.5e-5, picked on dev (`configs/Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5.yaml`).
 More runs (learning rates, LoRA ranks, SpecAugment, beam search, extra Common Voice data, seeds) are listed with
 their scores in `results/bootstrap.md`. Each run's settings are in `configs/`, and its scores in `results/<run>/`.
 
@@ -72,12 +74,12 @@ python scripts/train.py configs/R14_small_paper_recipe.yaml
 python scripts/evaluate.py --model openai/whisper-small --name R0a          # zero-shot
 
 # Qwen3-ASR + LoRA (Qwen environment), then score with the Whisper environment
-python scripts/train_qwen3asr.py configs/Q3_qwen3asr-1.7b_lora_r128.yaml
-python scripts/score_hyps.py results/Q3_qwen3asr-1.7b_lora_r128
+python scripts/train_qwen3asr.py configs/Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5.yaml
+python scripts/score_hyps.py results/Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5
 
 # Qwen3-ASR zero-shot, or a trained adapter with beam search
 python scripts/eval_qwen3asr.py --name Q1_qwen3asr-1.7b_yue --language Cantonese
-python scripts/eval_qwen3asr_adapter.py --adapter runs/Q3_qwen3asr-1.7b_lora_r128/epoch-2 --name Q3_beam5 --beams 5
+python scripts/eval_qwen3asr_adapter.py --adapter runs/Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5/epoch-2 --name Q10_beam5 --beams 5
 
 # Confidence intervals for every run and comparison
 python scripts/bootstrap.py

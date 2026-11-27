@@ -2,9 +2,7 @@
 
 ## Results (draft)
 
-Status: draft for Ziyue Fang's write-up. [pending] marks runs still in the queue: R14s2 and R15s2 (second
-seeds), Q4 (+ Common Voice), Q1s and Q5 (Qwen3-ASR-0.6B zero-shot and LoRA), Q6 (LoRA rank 32), Q7 (LoRA on the
-language model only). Sources: `results/bootstrap.md`, `results/quirk_check.md`,
+Status: draft for Ziyue Fang's write-up. All runs are finished (Nov 27). Sources: `results/bootstrap.md`, `results/quirk_check.md`,
 `results/*/checkpoint_scores.json`, `results/P1_paper_small_released/NOTES.md`.
 
 ### Setup in brief
@@ -30,44 +28,70 @@ language model only). Sources: `results/bootstrap.md`, `results/quirk_check.md`,
 | Whisper Small | 244M | zero-shot | 41.94 (39.40 to 44.81) | 51.49 (48.99 to 54.31) |
 | Whisper Medium | 769M | zero-shot | 40.45 (38.10 to 43.12) | 48.68 (46.49 to 51.08) |
 | Whisper Large-v3 (yue) | 1.55B | zero-shot | 25.76 (23.79 to 27.88) | 37.45 (35.44 to 39.66) |
-| Qwen3-ASR-0.6B | 0.6B | zero-shot | [pending] | [pending] |
+| Qwen3-ASR-0.6B | 0.6B | zero-shot | 13.86 (12.26 to 15.66) | 28.72 (27.17 to 30.39) |
 | Qwen3-ASR-1.7B | 1.7B | zero-shot | 10.66 (9.25 to 12.34) | 22.73 (21.19 to 24.37) |
 | Whisper Small (R14) | 244M | full fine-tune | 11.42 (9.99 to 13.08) | 15.39 (13.94 to 17.00) |
 | Whisper Medium (R15) | 769M | full fine-tune | 9.41 (8.16 to 10.95) | 12.85 (11.63 to 14.27) |
 | Whisper Medium (R6b) | 769M | LoRA r128 | 8.26 (6.99 to 9.82) | 13.89 (12.54 to 15.41) |
 | Whisper Large-v3 (R11) | 1.55B | LoRA r128 | 7.52 (6.34 to 8.99) | 11.36 (10.14 to 12.77) |
 | Whisper Large-v3 (R11), beam 5 | 1.55B | LoRA r128 | 7.38 (6.10 to 8.95) | 11.23 (9.91 to 12.77) |
-| Qwen3-ASR-0.6B (Q5) | 0.6B | LoRA r128 | [pending] | [pending] |
-| **Qwen3-ASR-1.7B (Q3)** | 1.7B | **LoRA r128** | **6.32 (5.14 to 7.83)** | **10.36 (9.15 to 11.79)** |
-| Qwen3-ASR-1.7B + Common Voice (Q4) | 1.7B | LoRA r128 | [pending] | [pending] |
+| Qwen3-ASR-0.6B (Q5) | 0.6B | LoRA r128 | 7.21 (5.99 to 8.74) | 11.25 (10.01 to 12.71) |
+| Qwen3-ASR-1.7B (Q3), LR 1e-4 | 1.7B | LoRA r128 | 6.32 (5.14 to 7.83) | 10.36 (9.15 to 11.79) |
+| Qwen3-ASR-1.7B (Q10), LR 2.5e-5 | 1.7B | LoRA r128 | 6.20 (5.00 to 7.72) | 10.08 (8.85 to 11.54) |
+| Qwen3-ASR-1.7B + Common Voice (Q4) | 1.7B | LoRA r128 | 6.18 (4.99 to 7.70) | 9.88 (8.69 to 11.33) |
+| **Qwen3-ASR-1.7B (Q10), beam 5** | 1.7B | **LoRA r128** | **5.76 (4.61 to 7.26)** | **9.54 (8.38 to 10.98)** |
 | *Whisper-MCE (prior work), best reported* | 244M | full fine-tune | n/a | *14.28* (random split) |
 
 Findings:
 
-1. **LoRA-tuned Qwen3-ASR-1.7B is the best system**: 6.32 clean / 10.36 paper-style MER.
-   - It beats Whisper Large-v3 LoRA by 1.19 clean MER (CI 0.90 to 1.48), even when Large-v3 uses beam search
-     (1.05, CI 0.64 to 1.57).
-   - It beats the best full fine-tuned Whisper (Medium, R15) by 3.08 (CI 2.72 to 3.46).
+1. **LoRA-tuned Qwen3-ASR-1.7B is the best system**: 5.76 clean / 9.54 paper-style MER (Q10, LR 2.5e-5 picked
+   on dev, beam 5).
+   - With beam search on both, it beats Whisper Large-v3 LoRA by 1.61 clean MER (CI 1.24 to 2.10) and 1.68
+     paper-style (CI 1.19 to 2.29). With greedy decoding on both, by 1.32 (CI 0.98 to 1.66).
+   - It beats the best full fine-tuned Whisper (Medium, R15) by 3.21 (CI 2.81 to 3.61), both greedy.
+   - Beam search adds 0.44 clean (CI 0.22 to 0.70) over greedy. Q10 beam 5 beats Q3 beam 5 (6.05) by 0.29
+     (CI 0.13 to 0.47).
 2. **The speech LLM starts far ahead.** Zero-shot Qwen3-ASR-1.7B (10.66) is already better than fine-tuned
-   Whisper Small. LoRA still adds 4.34 clean and 12.36 paper-style points.
-3. **Lower than every prior result.** Q3's paper-style MER (10.36) is below the best published Whisper-MCE
-   result (14.28), under the same kind of split (random by clip, test speakers seen in training).
+   Whisper Small. LoRA still adds 4.47 clean (CI 3.91 to 5.05) and 12.64 paper-style points.
+3. **Lower than every prior result.** The best paper-style MER (9.54) is 33% below the best published
+   Whisper-MCE result (14.28), under the same kind of split (random by clip, test speakers seen in training).
 
 ## 2. Parameter-efficient fine-tuning of the speech LLM
 
-**Table 2.** Qwen3-ASR ablations (MCE test, clean / paper-style MER). All differ from Q3 in one setting.
+**Table 2a.** Learning rate (1.7B, LoRA r128, 3 epochs, greedy). The rate was picked by best dev MER.
 
-| Run | Change from Q3 | Clean MER | Paper-style MER |
+| Run | Learning rate | Best dev MER | Test clean / paper-style |
 |---|---|---|---|
-| Q3 | none (1.7B, LoRA r128, audio encoder + LLM) | 6.32 | 10.36 |
-| Q5 | 0.6B model | [pending] | [pending] |
-| Q6 | LoRA rank 32 | [pending] | [pending] |
-| Q7 | LoRA on the language model only (audio encoder frozen) | [pending] | [pending] |
-| Q4 | + Common Voice zh-HK train and dev (14,056 clips) | [pending] | [pending] |
+| Q9 | 2e-4 | 7.43 | 7.27 / 11.28 |
+| Q3 | 1e-4 | 6.40 | 6.32 / 10.36 |
+| Q8 | 5e-5 | 6.33 | 6.09 / 10.03 |
+| **Q10** | **2.5e-5** | **6.11** | 6.20 / 10.08 |
 
-Questions answered: does speech-LLM size matter (Q5), is a smaller adapter enough (Q6), does the audio
-encoder need adapting (Q7), and does extra monolingual Cantonese data help (Q4).
-[Findings to be written once the runs finish.]
+Paired test differences (clean, CI): 2e-4 to 1e-4 +0.95 (0.62 to 1.28); 1e-4 to 5e-5 +0.23 (0.06 to 0.41);
+5e-5 to 2.5e-5 -0.11 (-0.37 to 0.13, not significant); 1e-4 to 2.5e-5 +0.13 (-0.14 to 0.38, not significant).
+
+**Table 2b.** Qwen3-ASR ablations (MCE test, greedy). All differ from Q10 in one setting and use its learning
+rate (2.5e-5). Positive differences mean Q10 is better.
+
+| Run | Change from Q10 | Best dev MER | Clean / paper-style MER | Clean diff (CI) | Paper-style diff (CI) |
+|---|---|---|---|---|---|
+| Q10 | none (1.7B, LoRA r128, audio encoder + LLM) | 6.11 | 6.20 / 10.08 | | |
+| Q5 | 0.6B model | 7.38 | 7.21 / 11.25 | +1.01 (0.71 to 1.32) | +1.17 (0.83 to 1.52) |
+| Q7 | LoRA on the language model only (audio encoder frozen) | 6.77 | 6.66 / 10.55 | +0.46 (0.19 to 0.75) | +0.47 (0.16 to 0.78) |
+| Q6 | LoRA rank 32 | 6.29 | 6.21 / 10.29 | +0.01 (-0.25 to 0.24) | +0.21 (-0.06 to 0.46) |
+| Q4 | + Common Voice zh-HK train and dev (14,056 clips) | 6.11 | 6.18 / 9.88 | -0.02 (-0.27 to 0.21) | -0.20 (-0.52 to 0.11) |
+
+Findings:
+
+1. **Model size matters.** 1.7B beats 0.6B by 1.01 after LoRA, and by 3.19 zero-shot (CI 2.63 to 3.80).
+   LoRA helps the 0.6B model more (+6.65, CI 5.85 to 7.50) but does not close the gap.
+2. **The audio encoder needs adapting.** Freezing it costs 0.46 clean MER: the model must adapt how it hears
+   code-switched speech, not only how it writes it.
+3. **Rank 32 is enough.** It ties rank 128 on clean MER with a quarter of the adapter size (peak GPU memory
+   6.7 GB vs 7.6 GB).
+4. **Common Voice does not help** on MCE, matching the Whisper Small result (Section 3.3).
+5. **Learning rate.** 2e-4 is clearly too high. Any rate from 2.5e-5 to 5e-5 works equally well on test; dev
+   picked 2.5e-5.
 
 ## 3. Analysis with Whisper baselines
 
@@ -83,7 +107,7 @@ recipes: ours (LR 1e-5, best epoch on dev) and the recipe recovered from the aut
 |---|---|---|---|---|
 | Ours (R1 vs R2) | 14.76 / 19.61 | 8.98 / 16.36 | +5.77 (4.38 to 7.57) | +3.25 (1.77 to 5.00) |
 | Paper's (R14 vs R15) | 11.42 / 15.39 | 9.41 / 12.85 | +2.02 (1.49 to 2.65) | +2.54 (2.00 to 3.16) |
-| Paper's, seed 2 | [pending] | [pending] | [pending] | [pending] |
+| Paper's, seed 2 (R14s2 vs R15s2) | 10.87 / 14.86 | 9.26 / 12.98 | +1.61 (1.27 to 1.96) | +1.87 (1.43 to 2.34) |
 
 Findings:
 
@@ -140,7 +164,7 @@ Findings:
    The difference (-0.55 clean, CI -1.74 to 0.37) is not significant.
 2. Selecting the checkpoint by Common Voice test or by MCE dev picks the same step (1,000).
 3. Training on the mixed data is unstable around the learning-rate peak (Common Voice test MER 39.36 at step 300).
-4. Whether this holds for the speech LLM is tested by Q4 [pending].
+4. The same holds for the speech LLM: Q4 vs Q10 differs by 0.02 clean (CI -0.27 to 0.21, Table 2b).
 
 Footnote: R16's `best/` model scores 11.97 when evaluated at the end of training and 12.38 when checkpoint-1000
 is rescored by `score_checkpoints.py`, likely due to batching differences in generation. Table 5 uses the
@@ -183,7 +207,10 @@ Findings:
 
 ## Limitations
 
-- Most configurations were trained once. Seed variation is measured for Whisper Small and Medium [pending].
+- Most configurations were trained once. Seed variation, measured on the paper's recipe, is 0.55 clean MER
+  for Whisper Small (CI 0.06 to 1.20) and 0.15 for Medium (CI -0.11 to 0.42, not significant). Qwen
+  differences below about 0.3 should be read with this in mind.
+- The learning rate picked on dev (2.5e-5) is not significantly better than 5e-5 on test.
 - Prior work's Medium and Large recipes were not released. We assume the released Small recipe.
 - Common Voice test results use a 2,000-clip sample of the 5,604-clip test set.
 - The quirk test shows the released checkpoint was exposed to our test clips. It cannot reveal prior work's own
