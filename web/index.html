@@ -34,6 +34,7 @@
   .h { font-size: 18px; margin: 0 0 4px; }
   .hint { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
   .prompts { margin: 8px 0 0; padding-left: 22px; font-size: 22px; line-height: 1.8; }
+  .down { background: #fbeceb; color: var(--red); border: 2px solid var(--red); border-radius: 12px; padding: 14px 18px; margin-bottom: 18px; font-size: 17px; }
   details { color: var(--muted); }
   details input { font: inherit; width: min(560px, 100%); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #bbb; margin-right: 6px; }
@@ -45,6 +46,9 @@
   <h1>Cantonese-English code-switching ASR</h1>
   <p class="sub">Say a sentence that mixes Cantonese and English. Left: Whisper Large-v3 with no fine-tuning.
     Right: our model, Qwen3-ASR with LoRA fine-tuning. The models run live on a GPU.</p>
+
+  <div id="down" class="down" hidden>Can't reach the model server on the PC, so the example clips and transcription are off.
+    Start <code>scripts\start_web_demo.ps1</code> on the PC and open the new link it prints (the address changes on every restart).</div>
 
   <div class="card">
     <div class="row">
@@ -103,14 +107,14 @@ function setApi(url) {
 }
 async function checkServer() {
   $("dot").className = "dot"; $("conn").textContent = "Model server: checking...";
-  if (!api) { $("dot").className = "dot off"; $("conn").textContent = "Model server: not set (open this panel)"; return; }
+  if (!api) { $("dot").className = "dot off"; $("conn").textContent = "Model server: not set (open this panel)"; $("down").hidden = false; return; }
   try {
     const r = await fetch(api + "/api/health", { cache: "no-store" });
     if (!r.ok) throw 0;
-    $("dot").className = "dot on"; $("conn").textContent = "Model server: connected";
+    $("dot").className = "dot on"; $("conn").textContent = "Model server: connected"; $("down").hidden = true;
     loadClips();
   } catch {
-    $("dot").className = "dot off"; $("conn").textContent = "Model server: not reachable";
+    $("dot").className = "dot off"; $("conn").textContent = "Model server: not reachable"; $("down").hidden = false;
     document.querySelector("details").open = true;
   }
 }
