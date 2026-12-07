@@ -1,8 +1,8 @@
 # Cantonese-English Code-Switching ASR with Parameter-Efficient Fine-Tuning of Speech LLMs
 
-Ziyue Fang, Columbia University. Final project, Fall 2026.
+Ziyue Fang, Columbia University. STAT UN3108 Applied Deep Learning and AI, final project, Fall 2026.
 
-Report: [`docs/report.pdf`](docs/report.pdf) · Slides: [`docs/slides.pdf`](docs/slides.pdf)
+Report: [`report/group_topic_2page_report.pdf`](report/group_topic_2page_report.pdf) · Slides: [`poster/Ziyue_Fang_final_project_slides.pdf`](poster/Ziyue_Fang_final_project_slides.pdf)
 
 ## 1. Introduction
 
@@ -17,8 +17,9 @@ This project starts from a published result on the [MCE dataset](https://github.
 2. Can a speech LLM (Qwen3-ASR) adapted with LoRA, a parameter-efficient method that trains a small fraction of the
    weights, beat every fine-tuned Whisper model?
 
-Short answers: Small does not beat Medium once both are trained the same way, and LoRA-tuned Qwen3-ASR-1.7B is the
-best system we trained, with 5.76 clean MER and 9.54 paper-style MER on the MCE test set.
+Short answers: smaller was never better. The published result is explained by overfitting under full fine-tuning,
+not by model size. With overfitting controlled, every step up in size lowers the error, and LoRA-tuned
+Qwen3-ASR-1.7B is the best system we trained, with 5.76 clean MER and 9.54 paper-style MER on the MCE test set.
 
 ## 2. Live demo
 
@@ -52,18 +53,25 @@ speaker-level confidence intervals.
 - Our Small with the paper's recipe scores 15.39 paper-style MER. Their 14.28 lies inside our interval
   (13.94 to 17.00), so **the Small result reproduces**.
 - Our Medium scores 12.85, 6.7 points better than their 19.51, and Medium beats Small under every recipe and seed
-  we tried. So **the Small-beats-Medium claim does not reproduce**. Their Medium recipe was not released; a fixed
-  1,000-step budget favours the smaller model, and Medium was still improving at step 1,000.
+  we tried. So **the Small-beats-Medium claim does not reproduce**.
+- **Why their Medium lost: overfitting.** Under full fine-tuning, Medium's training loss keeps falling (0.39 to 0.04
+  over five epochs) while validation loss bottoms out after epoch 2 and then rises. Our Medium scores 16.36 at its
+  best epoch (picked on dev) but 18.77 at its last epoch, right next to their reported 19.51. Their released Small
+  trained only about 1.3 epochs, so it stopped before overfitting set in. Their Medium recipe was never released,
+  so this is the likely explanation, not proof.
 
 ## 4. GitHub contents
 
 ```
 README.md       this file
-docs/           report.pdf, slides.pdf, DEMO.md (demo notes), results_draft.md (all tables and findings)
+LICENSE         MIT
+report/         group_topic_2page_report.pdf (the 2-page report)
+poster/         Ziyue_Fang_final_project_slides.pdf (the presentation slides)
+docs/           DEMO.md (demo notes), results_draft.md (all tables and findings)
 configs/        one YAML per training run (R* = Whisper, Q* = Qwen3-ASR)
 data/           manifests/ (train/dev/test splits, no MCE transcripts), README with dataset notes
-src/            textnorm.py (MER tokenization), mer.py (scoring), data.py, modeling.py
-scripts/        training, evaluation, scoring, bootstrap, data preparation, demo
+src/            code: textnorm.py (MER tokenization), mer.py (scoring), data.py, modeling.py
+scripts/        code: training, evaluation, scoring, bootstrap, data preparation, demo
 results/        metrics.json per run, worst20.jsonl error samples, bootstrap.md (all confidence intervals)
 *.bat           the Windows job queues used to run the experiments
 ```
@@ -146,7 +154,9 @@ What we learned:
    (CI 1.24 to 2.10), both with beam search.
 2. **Bigger is better when training is matched.** Medium beats Small, Large-v3 beats Medium, and Qwen 1.7B beats
    0.6B by 1.01 after LoRA.
-3. **The recipe matters as much as size.** For Small, the learning rate alone moves clean MER by 3.33 points.
+3. **Overfitting, not size, explains the published result.** Picking the checkpoint on dev instead of training
+   to the end is worth about 2.4 paper-style points for Medium. For Small, the learning rate alone moves clean MER
+   by 3.33 points.
 4. **The audio encoder needs adapting.** LoRA on the language model only costs 0.46 clean MER: the model has to
    change how it hears code-switched speech, not only how it writes it. Rank 32 ties rank 128, and adding Common
    Voice zh-HK data does not help.
@@ -158,22 +168,24 @@ What we learned:
 A speech LLM adapted with LoRA, training a small fraction of its weights on one 12 GB GPU, recognizes
 Cantonese-English code-switched speech better than every fully fine-tuned Whisper model we trained: 9.54
 paper-style MER, 33% below the best published Whisper-MCE result (14.28) under the same kind of split. The prior
-claim that Whisper Small beats Medium does not hold once both sizes get the same training budget.
+claim that Whisper Small beats Medium does not hold: smaller was never better, it was overfitting.
 
 Limits: most configurations were trained once (seed variation is about 0.2 to 0.6 clean MER); the test speakers
-also appear in training, as in prior work; prior work's split and Medium recipe were not released; and MCE is read
-speech, so spontaneous conversation is untested.
+also appear in training, as in prior work; prior work's split and Medium recipe were not released, so overfitting
+is the likely cause, not proven; and MCE is read speech, so spontaneous conversation is untested. Next steps: a
+speaker-disjoint test, conversational code-switched speech, and a smaller streaming model for live captions.
 
 ## 9. References
 
 1. Xie and Chen. Developing a multilingual dataset and evaluation metrics for code-switching: A focus on Hong Kong's
    polylingual dynamics. [arXiv:2310.17953](https://arxiv.org/abs/2310.17953), 2025. (MCE dataset and
    Whisper-MCE.)
-2. Radford et al. Robust speech recognition via large-scale weak supervision (Whisper).
-   [arXiv:2212.04356](https://arxiv.org/abs/2212.04356), 2022.
-3. Qwen team. Qwen3-ASR. [huggingface.co/Qwen/Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B).
-4. Hu et al. LoRA: Low-rank adaptation of large language models.
-   [arXiv:2106.09685](https://arxiv.org/abs/2106.09685), 2021.
+2. Radford et al. Robust speech recognition via large-scale weak supervision. ICML 2023. (Whisper,
+   [arXiv:2212.04356](https://arxiv.org/abs/2212.04356).)
+3. Qwen Team. Qwen3-ASR technical report. [arXiv:2601.21337](https://arxiv.org/abs/2601.21337), 2026.
+   Model: [huggingface.co/Qwen/Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B).
+4. Hu et al. LoRA: Low-rank adaptation of large language models. ICLR 2022.
+   ([arXiv:2106.09685](https://arxiv.org/abs/2106.09685).)
 5. Ardila et al. Common Voice: A massively-multilingual speech corpus.
    [arXiv:1912.06670](https://arxiv.org/abs/1912.06670), 2020.
 
