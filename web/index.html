@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantonese-English ASR demo</title>
+<style>
+  :root { --blue: #2F5D8A; --ink: #1d232b; --muted: #66707c; --line: #d9dee5; --bg: #f6f7f9; --red: #b4413a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+         color: var(--ink); background: var(--bg); }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-size: 17px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  button { font: inherit; font-size: 18px; padding: 12px 22px; border-radius: 10px; border: 1px solid var(--line);
+           background: #fff; cursor: pointer; }
+  button.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  button.rec { background: var(--red); color: #fff; border-color: var(--red); }
+  button:disabled { opacity: .45; cursor: default; }
+  audio { height: 40px; }
+  .outs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .outs { grid-template-columns: 1fr; } }
+  .out h2 { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 10px; text-transform: none; }
+  .out .text { font-size: 30px; line-height: 1.45; min-height: 96px; word-break: break-word; }
+  .out.after { border: 3px solid var(--blue); }
+  .status { color: var(--muted); font-size: 16px; min-height: 22px; margin-top: 10px; }
+  .err { color: var(--red); }
+  .clips { display: grid; gap: 8px; }
+  .clip { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .clip .t { flex: 1; font-size: 17px; }
+  .clip button { font-size: 15px; padding: 7px 14px; }
+  .h { font-size: 18px; margin: 0 0 4px; }
+  .hint { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+  .prompts { margin: 8px 0 0; padding-left: 22px; font-size: 22px; line-height: 1.8; }
+  details { color: var(--muted); }
+  details input { font: inherit; width: min(560px, 100%); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #bbb; margin-right: 6px; }
+  .dot.on { background: #3a9a5b; } .dot.off { background: var(--red); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Cantonese-English code-switching ASR</h1>
+  <p class="sub">Say a sentence that mixes Cantonese and English. Left: Whisper Large-v3 with no fine-tuning.
+    Right: our model, Qwen3-ASR with LoRA fine-tuning. The models run live on a GPU.</p>
+
+  <div class="card">
+    <div class="row">
+      <button id="rec" class="rec">● Record</button>
+      <button id="go" class="primary" disabled>Transcribe</button>
+      <label><input id="file" type="file" accept="audio/*" hidden><button id="pick" type="button">Upload audio</button></label>
+      <audio id="player" controls hidden></audio>
+    </div>
+    <div id="status" class="status"></div>
+  </div>
+
+  <div class="outs">
+    <div class="card out"><h2>Before: Whisper Large-v3, no fine-tuning</h2><div id="before" class="text"></div></div>
+    <div class="card out after"><h2>After: our model, Qwen3-ASR + LoRA fine-tuning</h2><div id="after" class="text"></div></div>
+  </div>
+
+  <div class="card" id="clipsCard" hidden>
+    <h2 class="h">Example clips: play one instead of speaking</h2>
+    <p class="hint">Real test-set recordings. The text is what the speaker read.</p>
+    <div id="clips" class="clips"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="h">Try saying</h2>
+    <ul class="prompts">
+      <li>我聽日要 present 個 project，好 nervous。</li>
+      <li>今晚可能有 light shower，記得帶遮。</li>
+      <li>呢個 weekend 一齊去 hiking 好唔好？</li>
+      <li>我哋個 team 下個禮拜要 submit 份 report。</li>
+      <li>佢個 presentation 好 impressive，啲 slides 做得好 clean。</li>
+      <li>唔好意思，我個 meeting delay 咗半個鐘。</li>
+    </ul>
+  </div>
+
+  <details>
+    <summary><span id="dot" class="dot"></span><span id="conn">Model server</span></summary>
+    <p>Address of the model server (the tunnel URL printed on the PC):</p>
+    <div class="row"><input id="api" placeholder="https://xxxx.trycloudflare.com"><button id="save" type="button">Connect</button></div>
+  </details>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const SR = 16000, MAX_S = 30;
+let api = "", blob = null, wav = null, recorder = null, chunks = [], timer = null;
+
+function setStatus(msg, err) { $("status").textContent = msg; $("status").className = "status" + (err ? " err" : ""); }
+
+// ---- model server address: ?api=... wins, then the last one used on this browser ----
+function setApi(url) {
+  api = (url || "").trim().replace(/\/+$/, "");
+  $("api").value = api;
+  if (api) localStorage.setItem("asrApi", api);
+  checkServer();
+}
+async function checkServer() {
+  $("dot").className = "dot"; $("conn").textContent = "Model server: checking...";
+  if (!api) { $("dot").className = "dot off"; $("conn").textContent = "Model server: not set (open this panel)"; return; }
+  try {
+    const r = await fetch(api + "/api/health", { cache: "no-store" });
+    if (!r.ok) throw 0;
+    $("dot").className = "dot on"; $("conn").textContent = "Model server: connected";
+    loadClips();
+  } catch {
+    $("dot").className = "dot off"; $("conn").textContent = "Model server: not reachable";
+    document.querySelector("details").open = true;
+  }
+}
+async function loadClips() {
+  try {
+    const list = await (await fetch(api + "/api/clips")).json();
+    $("clips").innerHTML = "";
+    for (const c of list) {
+      const el = document.createElement("div"); el.className = "clip";
+      const play = document.createElement("button"); play.textContent = "▶ Play only";
+      const run = document.createElement("button"); run.textContent = "▶ Play & transcribe"; run.className = "primary";
+      const t = document.createElement("span"); t.className = "t"; t.textContent = c.text;
+      const playIt = () => { $("player").src = api + "/api/clips/" + c.id + ".wav"; $("player").hidden = false; $("player").play(); };
+      play.onclick = playIt;
+      run.onclick = () => { playIt(); send(fetch(api + "/api/transcribe/" + encodeURIComponent(c.id), { method: "POST" })); };
+      el.append(t, play, run); $("clips").append(el);
+    }
+    $("clipsCard").hidden = list.length === 0;
+  } catch { $("clipsCard").hidden = true; }
+}
+
+// ---- turn any recording/upload into 16 kHz mono 16-bit WAV in the browser ----
+async function toWav(b) {
+  const ctx = new AudioContext();
+  const decoded = await ctx.decodeAudioData(await b.arrayBuffer());
+  ctx.close();
+  const secs = Math.min(decoded.duration, MAX_S);
+  const off = new OfflineAudioContext(1, Math.ceil(secs * SR), SR);
+  const src = off.createBufferSource(); src.buffer = decoded; src.connect(off.destination); src.start();
+  const pcm = (await off.startRendering()).getChannelData(0);
+  const buf = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(buf);
+  const s = (o, str) => [...str].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)));
+  s(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); s(8, "WAVE"); s(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, SR, true);
+  v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, "data"); v.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 0x7fff, true);
+  return { wav: new Blob([buf], { type: "audio/wav" }), secs: decoded.duration };
+}
+async function useAudio(b) {
+  blob = b; wav = null;
+  $("player").src = URL.createObjectURL(b); $("player").hidden = false;
+  try {
+    const r = await toWav(b); wav = r.wav;
+    $("go").disabled = false;
+    setStatus(r.secs > MAX_S ? `Got ${r.secs.toFixed(0)} s; only the first ${MAX_S} s will be used.` : "Ready. Press Transcribe.");
+  } catch { setStatus("Could not read that audio.", true); }
+}
+
+// ---- recording ----
+$("rec").onclick = async () => {
+  if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
+    recorder = new MediaRecorder(stream); chunks = [];
+    recorder.ondataavailable = e => chunks.push(e.data);
+    recorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop()); clearInterval(timer);
+      $("rec").textContent = "● Record"; useAudio(new Blob(chunks, { type: recorder.mimeType }));
+    };
+    recorder.start();
+    const t0 = Date.now(); $("rec").textContent = "■ Stop";
+    timer = setInterval(() => {
+      const s = (Date.now() - t0) / 1000; setStatus(`Recording... ${s.toFixed(0)} s`);
+      if (s >= MAX_S) recorder.stop();
+    }, 250);
+  } catch { setStatus("No microphone access. Allow the microphone for this site and try again.", true); }
+};
+$("pick").onclick = () => $("file").click();
+$("file").onchange = () => { if ($("file").files[0]) useAudio($("file").files[0]); };
+
+// ---- transcription ----
+async function send(request) {
+  if (!api) { setStatus("Set the model server address first (bottom of the page).", true); document.querySelector("details").open = true; return; }
+  window.scrollTo({ top: 0, behavior: "smooth" });  // results sit right under the Record bar
+  $("go").disabled = true; $("before").textContent = "…"; $("after").textContent = "…"; setStatus("Transcribing on the GPU...");
+  try {
+    const r = await request;
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.status);
+    const d = await r.json();
+    $("before").textContent = d.before; $("after").textContent = d.after;
+    setStatus(`Both transcripts in ${d.seconds} s`);
+  } catch (e) {
+    $("before").textContent = ""; $("after").textContent = "";
+    setStatus("Model server error: " + e.message + ". Is the PC server and tunnel running?", true);
+  } finally { $("go").disabled = !wav; }
+}
+$("go").onclick = () => wav && send(fetch(api + "/api/transcribe", { method: "POST", headers: { "Content-Type": "audio/wav" }, body: wav }));
+
+$("save").onclick = () => setApi($("api").value);
+setApi(new URLSearchParams(location.search).get("api") || localStorage.getItem("asrApi") || "");
+</script>
+</body>
+</html>
