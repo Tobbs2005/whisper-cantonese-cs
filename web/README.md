@@ -5,6 +5,7 @@ The page in this folder is static and is hosted on Vercel. The models are too la
 
 ```
 Mac browser  ->  Vercel page (web/index.html)  ->  https://xxxx.trycloudflare.com  ->  PC: scripts/demo_api.py (GPU)
+                 (reads the current tunnel address from a GitHub gist that the PC's start script updates)
 ```
 
 ## Before a presentation
@@ -15,10 +16,12 @@ Mac browser  ->  Vercel page (web/index.html)  ->  https://xxxx.trycloudflare.co
    powershell -ExecutionPolicy Bypass -File scripts\start_web_demo.ps1
    ```
 
-   It loads the models, opens the tunnel and prints a link like
-   `https://whisper-cantonese-cs-web.vercel.app/?api=https://xxxx.trycloudflare.com`.
-2. Open that link on the Mac. The address is remembered on that browser, but it changes every time
-   the script is restarted, so use the new link each time. The dot at the bottom of the page turns green when connected.
+   It loads the models, opens the tunnel and saves the tunnel's address to a GitHub gist
+   (`demo_server.json`). Needs the GitHub CLI (`gh`) logged in on the PC.
+2. On the Mac, open https://whisper-cantonese-cs-web.vercel.app. The page reads the PC's address from the gist,
+   so the link never changes, even though the tunnel address changes on every restart. If the PC isn't running yet,
+   the page shows a red banner and reconnects by itself within about a minute of the script starting.
+   The dot at the bottom turns green when connected.
 3. Allow the microphone when the browser asks.
 
 ## What the page does
