@@ -12,7 +12,7 @@ Mac browser  ->  Vercel page (web/index.html)  ->  https://xxxx.trycloudflare.co
 1. On the PC, close games and anything else using the GPU, then run:
 
    ```
-   powershell -ExecutionPolicy Bypass -File scripts\start_web_demo.ps1 -Page https://<your-project>.vercel.app
+   powershell -ExecutionPolicy Bypass -File scripts\start_web_demo.ps1
    ```
 
    It loads the models, opens the tunnel and prints a link like
