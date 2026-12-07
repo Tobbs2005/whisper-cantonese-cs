@@ -48,7 +48,7 @@
     Right: our model, Qwen3-ASR with LoRA fine-tuning. The models run live on a GPU.</p>
 
   <div id="down" class="down" hidden>Can't reach the model server on the PC, so the example clips and transcription are off.
-    Start <code>scripts\start_web_demo.ps1</code> on the PC and open the new link it prints (the address changes on every restart).</div>
+    Start <code>scripts\start_web_demo.ps1</code> on the PC; this page reconnects by itself within about a minute.</div>
 
   <div class="card">
     <div class="row">
@@ -88,7 +88,7 @@
   <details>
     <summary><span id="dot" class="dot"></span><span id="conn">Model server</span></summary>
     <p>Address of the model server (the tunnel URL printed on the PC):</p>
-    <div class="row"><input id="api" placeholder="https://xxxx.trycloudflare.com"><button id="save" type="button">Connect</button></div>
+    <div class="row"><input id="api" placeholder="found automatically; paste a tunnel URL only to override"><button id="save" type="button">Connect</button></div>
   </details>
 </main>
 <script>
@@ -98,25 +98,42 @@ let api = "", blob = null, wav = null, recorder = null, chunks = [], timer = nul
 
 function setStatus(msg, err) { $("status").textContent = msg; $("status").className = "status" + (err ? " err" : ""); }
 
-// ---- model server address: ?api=... wins, then the last one used on this browser ----
-function setApi(url) {
-  api = (url || "").trim().replace(/\/+$/, "");
-  $("api").value = api;
-  if (api) localStorage.setItem("asrApi", api);
-  checkServer();
-}
-async function checkServer() {
-  $("dot").className = "dot"; $("conn").textContent = "Model server: checking...";
-  if (!api) { $("dot").className = "dot off"; $("conn").textContent = "Model server: not set (open this panel)"; $("down").hidden = false; return; }
+// ---- model server address ----
+// The PC's start script saves its current tunnel address in a GitHub gist; the page reads it from there,
+// so the plain page URL always finds the PC. Order tried: ?api=... in the URL, the gist, the last one that worked here.
+const GIST = "95a5ee8819c8f3a929262b51d5ecbf3b", GIST_USER = "Tobbs2005";
+let retry = null;
+async function gistAddress() {
   try {
-    const r = await fetch(api + "/api/health", { cache: "no-store" });
-    if (!r.ok) throw 0;
-    $("dot").className = "dot on"; $("conn").textContent = "Model server: connected"; $("down").hidden = true;
-    loadClips();
-  } catch {
-    $("dot").className = "dot off"; $("conn").textContent = "Model server: not reachable"; $("down").hidden = false;
-    document.querySelector("details").open = true;
+    const r = await fetch("https://api.github.com/gists/" + GIST, { cache: "no-store" });
+    if (r.ok) return JSON.parse((await r.json()).files["demo_server.json"].content).api || "";
+  } catch {}
+  try {  // fallback if the GitHub API rate limit is hit (this copy can lag a few minutes)
+    const r = await fetch(`https://gist.githubusercontent.com/${GIST_USER}/${GIST}/raw/demo_server.json?t=${Date.now()}`, { cache: "no-store" });
+    if (r.ok) return (await r.json()).api || "";
+  } catch {}
+  return "";
+}
+async function alive(url) {
+  try { return (await fetch(url + "/api/health", { cache: "no-store" })).ok; } catch { return false; }
+}
+function clean(u) { return (u || "").trim().replace(/\/+$/, ""); }
+async function connect(manual) {
+  clearTimeout(retry);
+  $("dot").className = "dot"; $("conn").textContent = "Model server: looking for the PC...";
+  const tries = manual ? [clean(manual)]
+    : [clean(new URLSearchParams(location.search).get("api")), clean(await gistAddress()), clean(localStorage.getItem("asrApi"))];
+  for (const u of [...new Set(tries)].filter(Boolean)) {
+    if (await alive(u)) {
+      api = u; $("api").value = u; localStorage.setItem("asrApi", u);
+      $("dot").className = "dot on"; $("conn").textContent = "Model server: connected"; $("down").hidden = true;
+      loadClips(); return true;
+    }
   }
+  api = ""; $("clipsCard").hidden = true;
+  $("dot").className = "dot off"; $("conn").textContent = "Model server: not reachable (retrying every 20 s)"; $("down").hidden = false;
+  retry = setTimeout(() => connect(manual), 20000);  // picks the PC up automatically once its script is running
+  return false;
 }
 async function loadClips() {
   try {
@@ -198,13 +215,13 @@ async function send(request) {
     setStatus(`Both transcripts in ${d.seconds} s`);
   } catch (e) {
     $("before").textContent = ""; $("after").textContent = "";
-    setStatus("Model server error: " + e.message + ". Is the PC server and tunnel running?", true);
+    setStatus("Model server error: " + e.message + ". Reconnecting to the PC...", true); connect();
   } finally { $("go").disabled = !wav; }
 }
 $("go").onclick = () => wav && send(fetch(api + "/api/transcribe", { method: "POST", headers: { "Content-Type": "audio/wav" }, body: wav }));
 
-$("save").onclick = () => setApi($("api").value);
-setApi(new URLSearchParams(location.search).get("api") || localStorage.getItem("asrApi") || "");
+$("save").onclick = () => connect($("api").value);
+connect();
 </script>
 </body>
 </html>
