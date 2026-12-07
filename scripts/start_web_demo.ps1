@@ -6,7 +6,7 @@
 param(
     [string]$Python = 'D:\conda-envs\qwen-asr\python.exe',
     [string]$Cloudflared = 'D:\tools\cloudflared\cloudflared.exe',
-    [string]$Page = '',   # the Vercel page URL, e.g. https://whisper-cantonese-cs.vercel.app
+    [string]$Page = 'https://whisper-cantonese-cs-web.vercel.app',   # the Vercel page
     [int]$Port = 8000
 )
 $ErrorActionPreference = 'Stop'

@@ -43,7 +43,7 @@ Needs about 8 GB of GPU memory and 10 to 30 seconds to load; then about 3 second
 `configs/Q10_qwen3asr-1.7b_lora_r128_lr2.5e-5.yaml` (Section 6). The backup clips need your own copy of MCE.
 Presenting notes and a checklist are in [`docs/DEMO.md`](docs/DEMO.md).
 
-There is also a web version: a static page in [`web/`](web/) hosted on Vercel, which sends audio to the models
+There is also a web version: a static page in [`web/`](web/) hosted on Vercel at https://whisper-cantonese-cs-web.vercel.app, which sends audio to the models
 running on the GPU PC (`scripts/demo_api.py`) through a Cloudflare tunnel. `scripts/start_web_demo.ps1` starts both;
 see [`web/README.md`](web/README.md).
 

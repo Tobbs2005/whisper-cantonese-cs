@@ -16,7 +16,7 @@ Mac browser  ->  Vercel page (web/index.html)  ->  https://xxxx.trycloudflare.co
    ```
 
    It loads the models, opens the tunnel and prints a link like
-   `https://<your-project>.vercel.app/?api=https://xxxx.trycloudflare.com`.
+   `https://whisper-cantonese-cs-web.vercel.app/?api=https://xxxx.trycloudflare.com`.
 2. Open that link on the Mac. The address is remembered on that browser, but it changes every time
    the script is restarted, so use the new link each time. The dot at the bottom of the page turns green when connected.
 3. Allow the microphone when the browser asks.
