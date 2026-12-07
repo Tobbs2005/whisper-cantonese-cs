@@ -36,6 +36,8 @@ from transformers import WhisperForConditionalGeneration, WhisperProcessor
 
 from demo import BACKUP_IDS, ROOT, load_ours
 
+WEB_CLIPS = BACKUP_IDS[:3]  # the clips where Whisper also fails when the sentence is re-spoken live
+
 SR = 16000
 MAX_SECONDS = 30      # Whisper only hears the first 30 s anyway
 MAX_BYTES = 8 << 20   # 8 MB is far more than 30 s of 16 kHz WAV
@@ -56,7 +58,7 @@ def main():
     print(f"ready in {time.time() - t0:.0f}s", flush=True)
 
     test = {r["id"]: r for r in map(json.loads, open(ROOT / "data/manifests/test.jsonl", encoding="utf-8"))}
-    clips = {i: test[i] for i in BACKUP_IDS if i in test and (ROOT / test[i]["audio"]).exists()}
+    clips = {i: test[i] for i in WEB_CLIPS if i in test and (ROOT / test[i]["audio"]).exists()}
     gpu = threading.Lock()  # one request on the GPU at a time
 
     def run(audio):
