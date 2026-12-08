@@ -38,11 +38,11 @@ Remove-Item $log -ErrorAction SilentlyContinue
 $tun = Start-Process -FilePath $Cloudflared -ArgumentList @('tunnel', '--no-autoupdate', '--logfile', $log, '--url', "http://127.0.0.1:$Port") `
     -PassThru -WindowStyle Hidden
 $url = $null
-for ($i = 0; $i -lt 60 -and -not $url; $i++) {
+for ($i = 0; $i -lt 180 -and -not $url; $i++) {
     Start-Sleep 1
     if (Test-Path $log) { $url = (Select-String -Path $log -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' | Select-Object -First 1).Matches.Value }
 }
-if (-not $url) { Stop-Process $api, $tun -ErrorAction SilentlyContinue; throw 'No tunnel address after 60 s.' }
+if (-not $url) { Stop-Process $api, $tun -ErrorAction SilentlyContinue; throw 'No tunnel address after 180 s.' }
 
 Write-Host ''
 Write-Host "Model server address: $url" -ForegroundColor Green
