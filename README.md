@@ -13,12 +13,14 @@ Whisper Large-v3 gets about one token in four wrong on this kind of speech, zero
 This project starts from a published result on the [MCE dataset](https://github.com/Shelton1013/Whisper_MCE)
 (Whisper-MCE, Xie and Chen) and asks two questions:
 
-1. Does their main claim reproduce: after fine-tuning, Whisper Small beats the larger Whisper Medium?
+1. Does their main claim reproduce: after fine-tuning, Whisper Small beats the larger Whisper Medium? If not, is
+   Medium's loss caused by the model itself or by how it was trained?
 2. Can a speech LLM (Qwen3-ASR) adapted with LoRA, a parameter-efficient method that trains a small fraction of the
    weights, beat every fine-tuned Whisper model?
 
-Short answers: smaller was never better. The published result is explained by overfitting under full fine-tuning,
-not by model size. With overfitting controlled, every step up in size lowers the error, and LoRA-tuned
+Short answers: smaller was never better. The published result comes from training (most likely their Medium was
+trained past its best epoch), not from model size. With training controlled, every step up in size lowers
+the error, and LoRA-tuned
 Qwen3-ASR-1.7B is the best system we trained, with 5.76 clean MER and 9.54 paper-style MER on the MCE test set.
 
 ## 2. Live demo
@@ -58,11 +60,15 @@ speaker-level confidence intervals.
   (13.94 to 17.00), so **the Small result reproduces**.
 - Our Medium scores 12.85, 6.7 points better than their 19.51, and Medium beats Small under every recipe and seed
   we tried. So **the Small-beats-Medium claim does not reproduce**.
-- **Why their Medium lost: overfitting.** Under full fine-tuning, Medium's training loss keeps falling (0.39 to 0.04
-  over five epochs) while validation loss bottoms out after epoch 2 and then rises. Our Medium scores 16.36 at its
-  best epoch (picked on dev) but 18.77 at its last epoch, right next to their reported 19.51. Their released Small
-  trained only about 1.3 epochs, so it stopped before overfitting set in. Their Medium recipe was never released,
-  so this is the likely explanation, not proof.
+- **Model or training?** Trained the same way and stopped at its best epoch (chosen on dev), Medium beats Small
+  under every recipe and seed we tried, so the model is not the problem.
+- **Which part of training? How long.** Training past the best epoch makes both sizes worse: validation loss is
+  lowest at epoch 2 and then rises while training loss keeps falling (0.39 to 0.04). Our Medium scores 16.36 at
+  its best epoch but 18.77 at its last, right next to their 19.51. Small trained to the end also gets worse
+  (19.61 to 23.53) and still loses to Medium at the same epoch, so the published gap needs unequal stopping
+  points: their released Small trained only about 1.3 epochs. Most of Medium's drop is formatting and script
+  (paper-style +2.41) rather than recognition (clean +1.00). Their Medium recipe was never released, so this is
+  the likely explanation, not proof.
 
 ## 4. GitHub contents
 
@@ -158,7 +164,7 @@ What we learned:
    (CI 1.24 to 2.10), both with beam search.
 2. **Bigger is better when training is matched.** Medium beats Small, Large-v3 beats Medium, and Qwen 1.7B beats
    0.6B by 1.01 after LoRA.
-3. **Overfitting, not size, explains the published result.** Picking the checkpoint on dev instead of training
+3. **Training length, not size, explains the published result.** Picking the checkpoint on dev instead of training
    to the end is worth about 2.4 paper-style points for Medium. For Small, the learning rate alone moves clean MER
    by 3.33 points.
 4. **The audio encoder needs adapting.** LoRA on the language model only costs 0.46 clean MER: the model has to
@@ -172,10 +178,10 @@ What we learned:
 A speech LLM adapted with LoRA, training a small fraction of its weights on one 12 GB GPU, recognizes
 Cantonese-English code-switched speech better than every fully fine-tuned Whisper model we trained: 9.54
 paper-style MER, 33% below the best published Whisper-MCE result (14.28) under the same kind of split. The prior
-claim that Whisper Small beats Medium does not hold: smaller was never better, it was overfitting.
+claim that Whisper Small beats Medium does not hold: smaller was never better; their Medium was most likely trained too long.
 
 Limits: most configurations were trained once (seed variation is about 0.2 to 0.6 clean MER); the test speakers
-also appear in training, as in prior work; prior work's split and Medium recipe were not released, so overfitting
+also appear in training, as in prior work; prior work's split and Medium recipe were not released, so training length
 is the likely cause, not proven; and MCE is read speech, so spontaneous conversation is untested. Next steps: a
 speaker-disjoint test, conversational code-switched speech, and a smaller streaming model for live captions.
 
