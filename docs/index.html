@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fine-tuning Whisper and the Qwen3-ASR speech LLM for Cantonese-English code-switching: reproducing a paper, finding the overfitting behind its result, and cutting the error rate by a third.">
+<title>Cantonese-English Code-Switching ASR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f8; --surface: #ffffff; --fg: #16191d; --muted: #5b646e; --rule: #dde1e5;
+  --accent: #2c5bc9; --accent-soft: #e5ecfa; --before: #b9c1ca; --mid: #8fa8e0; --paper: #d08a3c;
+  --bad: #b3412f; --good: #2e7d4f;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111418; --surface: #181c21; --fg: #e5e8eb; --muted: #9aa3ad; --rule: #2a3037;
+    --accent: #85a6ff; --accent-soft: #1c2740; --before: #4a535d; --mid: #4d64a3; --paper: #e0a25c;
+    --bad: #ec7d69; --good: #6fc394; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 18px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+main { max-width: 860px; margin: 0 auto; }
+.col { max-width: 68ch; margin: 0 auto; }
+header.masthead { max-width: 68ch; margin: 0 auto; padding-block: 56px 28px; border-bottom: 1px solid var(--rule); }
+.kicker { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 6vw, 46px); line-height: 1.08; letter-spacing: -0.015em; margin: 0 0 16px; text-wrap: balance; }
+.dek { font-size: 20px; color: var(--muted); margin: 0 0 20px; text-wrap: pretty; }
+.byline { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: 0; }
+.byline a { color: var(--muted); }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; margin: 56px 0 12px; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 19px; margin: 32px 0 6px; }
+p { margin: 0 0 18px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+strong { font-weight: 600; }
+ul, ol { padding-left: 1.3em; margin: 0 0 18px; }
+li { margin-bottom: 6px; }
+code { font-family: var(--font-mono); font-size: 0.85em; background: var(--accent-soft); padding: 1px 5px; border-radius: 3px; }
+pre { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; overflow-x: auto; margin: 20px 0 24px; }
+pre code { background: none; padding: 0; font-size: 13.5px; line-height: 1.55; }
+.cm { color: var(--muted); }
+.tldr { max-width: 68ch; margin: 32px auto 0; padding: 20px 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+.tldr .label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.tldr ul { margin: 0; } .tldr li:last-child { margin-bottom: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.links a { font-family: var(--font-mono); font-size: 13px; text-decoration: none; border: 1px solid var(--rule); background: var(--surface); padding: 6px 12px; border-radius: 4px; }
+.links a:hover { border-color: var(--accent); }
+figure { margin: 28px 0 30px; }
+figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+.wide { max-width: 860px; margin-left: auto; margin-right: auto; }
+.table-wrap { overflow-x: auto; margin: 24px 0 28px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 520px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+td.num, th.num { text-align: right; padding-right: 0; padding-left: 12px; }
+td.model { font-family: var(--font-display); font-weight: 600; }
+tr.best td { color: var(--accent); }
+.down { color: var(--bad); font-weight: 600; } .up { color: var(--good); font-weight: 600; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart .t-label { font-family: var(--font-display); font-weight: 600; font-size: 15px; fill: var(--fg); }
+.chart .t-tick { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
+.chart .t-val { font-family: var(--font-mono); font-size: 12px; fill: var(--fg); }
+.chart .t-note { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
+.chart .t-end { font-family: var(--font-mono); font-size: 12px; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .axis { stroke: var(--muted); stroke-width: 1; }
+.chart .b-before { fill: var(--before); } .chart .b-after { fill: var(--accent); }
+.chart .b-mid { fill: var(--mid); } .chart .b-paper { fill: var(--paper); }
+.chart .ln { fill: none; stroke-width: 2.5; stroke-linejoin: round; } .chart .ln.dash { stroke-dasharray: 6 5; }
+.chart .whisk { stroke-width: 3; stroke-linecap: round; }
+.chart .s-acc { stroke: var(--accent); fill: var(--accent); } .chart .s-bad { stroke: var(--bad); fill: var(--bad); }
+.chart .s-good { stroke: var(--good); fill: var(--good); } .chart .s-grey { stroke: var(--muted); fill: var(--muted); }
+.chart .ln.s-acc, .chart .ln.s-bad, .chart .ln.s-good, .chart .ln.s-grey { fill: none; }
+.chart text.t-end { stroke: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 20px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.sw.before { background: var(--before); } .sw.after { background: var(--accent); }
+blockquote { margin: 24px 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--accent); font-size: 19px; }
+blockquote p { margin: 0; }
+.foot { max-width: 68ch; margin: 64px auto 0; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--muted); }
+@media (max-width: 520px) { body { font-size: 17px; } header.masthead { padding-block: 36px 22px; } h2 { font-size: 23px; margin-top: 44px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <p class="kicker">Speech recognition · Whisper · Qwen3-ASR · LoRA</p>
+    <h1>Teaching a speech model to understand Hong Kong's mixed Cantonese and English</h1>
+    <p class="dek">I set out to check a paper that found a smaller Whisper beats a bigger one. It turned out to be overfitting, and fixing it led to a model with a third less error than the best published result.</p>
+    <p class="byline">Ziyue (Toby) Fang · Columbia University · December 2026</p>
+    <div class="links">
+      <a href="https://github.com/Tobbs2005/whisper-cantonese-cs">Code on GitHub</a>
+      <a href="https://whisper-cantonese-cs-web.vercel.app">Live demo</a>
+      <a href="https://github.com/Tobbs2005/whisper-cantonese-cs/blob/main/report/group_topic_2page_report.pdf">2-page report (PDF)</a>
+      <a href="https://github.com/Tobbs2005/whisper-cantonese-cs/blob/main/poster/Ziyue_Fang_final_project_slides.pdf">Slides (PDF)</a>
+    </div>
+  </header>
+
+  <div class="col">
+    <h2>Context</h2>
+    <p>In Hong Kong, people switch between Cantonese and English in the middle of a sentence all the time: a Cantonese sentence with "deadline", "meeting" or "Grand Canyon" dropped in. Speech recognizers are bad at this. There is very little training data, and a correct transcript has to mix Chinese characters with English words. Off the shelf, Whisper Large-v3 gets about a quarter of the tokens wrong.</p>
+    <p>The largest public dataset is MCE (34.8 hours of read speech), released by Xie and Chen along with fine-tuned Whisper models. Their results table had something odd in it: <strong>Whisper Small (244M parameters) beat Whisper Medium (769M), 14.28% vs 19.51% error.</strong> Bigger models usually fine-tune better, so I wanted to know why. This was my final project for STAT UN3108 (Applied Deep Learning and AI) at Columbia.</p>
+  </div>
+
+  <section class="tldr">
+    <p class="label">TL;DR</p>
+    <ul>
+      <li>I reproduced the paper's Small result (15.39% vs their 14.28%), but under the same recipe <strong>Medium beat Small, 12.85% vs 15.39%</strong>, the opposite of the paper.</li>
+      <li>The loss curves showed why: Medium <strong>overfits after epoch 2</strong>. Taking the last epoch instead of the best one moved my Medium from 16.36% to 18.77%, close to the paper's 19.51%.</li>
+      <li>With overfitting controlled (LoRA, picking checkpoints on dev), bigger kept winning, so I moved to the Qwen3-ASR-1.7B speech LLM.</li>
+      <li>Final model: <strong>9.54% error vs the published 14.28%</strong> (5.76% with text normalization), trained on one 12 GB consumer GPU.</li>
+    </ul>
+  </section>
+
+  <figure class="wide"><div class="chart"><svg viewBox="0 0 660 224" role="img" aria-label="Whisper Large-v3: 37.45%; Qwen3-ASR-1.7B: 22.73%; Whisper Small, published: 14.28%; Whisper Large-v3 + LoRA: 11.23%; Qwen3-ASR-1.7B + LoRA: 9.54%">
+<line class="grid" x1="230.0" y1="8" x2="230.0" y2="198"/>
+<text class="t-tick" x="230.0" y="216" text-anchor="middle">0%</text>
+<line class="grid" x1="322.5" y1="8" x2="322.5" y2="198"/>
+<text class="t-tick" x="322.5" y="216" text-anchor="middle">10%</text>
+<line class="grid" x1="415.0" y1="8" x2="415.0" y2="198"/>
+<text class="t-tick" x="415.0" y="216" text-anchor="middle">20%</text>
+<line class="grid" x1="507.5" y1="8" x2="507.5" y2="198"/>
+<text class="t-tick" x="507.5" y="216" text-anchor="middle">30%</text>
+<line class="grid" x1="600.0" y1="8" x2="600.0" y2="198"/>
+<text class="t-tick" x="600.0" y="216" text-anchor="middle">40%</text>
+<line class="axis" x1="230" y1="8" x2="230" y2="198"/>
+<text class="t-label" x="0" y="25">Whisper Large-v3</text>
+<text class="t-note" x="0" y="39">no fine-tuning</text>
+<rect class="b-before" x="230" y="8" width="346.4" height="24" rx="2"/>
+<text class="t-val" x="584.4" y="25">37.45%</text>
+<text class="t-label" x="0" y="63">Qwen3-ASR-1.7B</text>
+<text class="t-note" x="0" y="77">no fine-tuning</text>
+<rect class="b-before" x="230" y="46" width="210.3" height="24" rx="2"/>
+<text class="t-val" x="448.3" y="63">22.73%</text>
+<text class="t-label" x="0" y="101">Whisper Small, published</text>
+<text class="t-note" x="0" y="115">best previous result</text>
+<rect class="b-paper" x="230" y="84" width="132.1" height="24" rx="2"/>
+<text class="t-val" x="370.1" y="101">14.28%</text>
+<text class="t-label" x="0" y="139">Whisper Large-v3 + LoRA</text>
+<text class="t-note" x="0" y="153">my best Whisper</text>
+<rect class="b-mid" x="230" y="122" width="103.9" height="24" rx="2"/>
+<text class="t-val" x="341.9" y="139">11.23%</text>
+<text class="t-label" x="0" y="177">Qwen3-ASR-1.7B + LoRA</text>
+<text class="t-note" x="0" y="191">my final model</text>
+<rect class="b-after" x="230" y="160" width="88.2" height="24" rx="2"/>
+<text class="t-val" x="326.2" y="177">9.54%</text>
+</svg></div><figcaption>MCE test set (1,405 clips), mixed error rate as scored in the paper. Lower is better. Orange is the best previously published result.</figcaption></figure>
+
+  <div class="col">
+    <h2>Setup</h2>
+    <p>Everything ran on my desktop with an RTX 4070 SUPER (12 GB), in PyTorch with Hugging Face Transformers and PEFT.</p>
+    <ul>
+      <li><strong>Data.</strong> MCE has 14,051 clips. The paper split it randomly but never released the split, so I made my own with a fixed seed: 11,381 train, 1,265 dev, 1,405 test. No test sentence appears in training.</li>
+      <li><strong>Models.</strong> Whisper Small, Medium and Large-v3, and Qwen3-ASR (0.6B and 1.7B), a speech LLM that feeds an audio encoder into a language model.</li>
+      <li><strong>Metric.</strong> Mixed error rate (MER): every Chinese character and every English word is one token, and MER is the edit distance between the model's transcript and the reference, divided by the reference length.</li>
+    </ul>
+    <p>The paper didn't say exactly how it scored, so I tested two ways on 120 clips. Scoring raw text (punctuation, case and mixed Chinese scripts all count) put zero-shot Small at 47.8%, close to the paper's 49.4%. Scoring normalized text gave 38.3%. So I report both: <strong>paper-style MER</strong> to compare with the paper, and <strong>clean MER</strong> to measure what the model actually heard.</p>
+    <pre><code><span class="cm"># src/textnorm.py: one token per Chinese character, one per English word</span>
+def normalize(text, script="s"):
+    text = unicodedata.normalize("NFKC", text).strip().lower()   <span class="cm"># full-width to half-width</span>
+    text = OpenCC("t2s").convert(text)                           <span class="cm"># MCE mixes Traditional and Simplified</span>
+    text = re.sub(rf"[^{_CJK}a-z0-9']+", " ", text)               <span class="cm"># drop punctuation</span>
+    return re.sub(r"\s+", " ", text).strip()
+
+def tokenize(text):
+    return re.findall(rf"[{_CJK}]|[a-z0-9]+(?:'[a-z0-9]+)*", normalize(text))</code></pre>
+    <p>Every result is on the same test set, and every comparison comes with a 95% confidence interval from a bootstrap over the 159 test speakers (10,000 draws). I only call a difference real if its interval excludes zero.</p>
+
+    <h2>Step 1: reproduce the paper</h2>
+    <p>The paper's recipe wasn't written down, but their released Small checkpoint shipped with its training config: learning rate 1e-4, 500 warmup steps, 1,000 steps at batch 64. I trained Small and Medium with it.</p>
+  </div>
+
+  <figure class="wide"><div class="chart"><div class="legend"><span><i class="sw before"></i>Published</span><span><i class="sw after"></i>My reproduction</span></div><svg viewBox="0 0 660 182" role="img" aria-label="Small Published: 14.28%; Small My reproduction: 15.39%; Medium Published: 19.51%; Medium My reproduction: 12.85%">
+<line class="grid" x1="110.0" y1="8" x2="110.0" y2="156"/>
+<text class="t-tick" x="110.0" y="174" text-anchor="middle">0%</text>
+<line class="grid" x1="221.4" y1="8" x2="221.4" y2="156"/>
+<text class="t-tick" x="221.4" y="174" text-anchor="middle">5%</text>
+<line class="grid" x1="332.7" y1="8" x2="332.7" y2="156"/>
+<text class="t-tick" x="332.7" y="174" text-anchor="middle">10%</text>
+<line class="grid" x1="444.1" y1="8" x2="444.1" y2="156"/>
+<text class="t-tick" x="444.1" y="174" text-anchor="middle">15%</text>
+<line class="grid" x1="555.5" y1="8" x2="555.5" y2="156"/>
+<text class="t-tick" x="555.5" y="174" text-anchor="middle">20%</text>
+<line class="axis" x1="110" y1="8" x2="110" y2="156"/>
+<text class="t-label" x="0" y="38">Small</text>
+<rect class="b-before" x="110" y="8" width="318.1" height="22" rx="2"/>
+<text class="t-val" x="436.1" y="24">14.28%</text>
+<rect class="b-after" x="110" y="34" width="342.8" height="22" rx="2"/>
+<text class="t-val" x="460.8" y="50">15.39%</text>
+<text class="t-label" x="0" y="112">Medium</text>
+<rect class="b-before" x="110" y="82" width="434.5" height="22" rx="2"/>
+<text class="t-val" x="552.5" y="98">19.51%</text>
+<rect class="b-after" x="110" y="108" width="286.2" height="22" rx="2"/>
+<text class="t-val" x="404.2" y="124">12.85%</text>
+</svg></div><figcaption>Paper-style MER (%) on MCE test. Small reproduces; Medium comes out 6.7 points better than published, and better than Small.</figcaption></figure>
+
+  <div class="col">
+    <p>Small reproduced: 15.39% (95% CI 13.94 to 17.00) against their 14.28%. Medium didn't. Mine scored 12.85%, and beat Small by 2.54 points (CI 2.00 to 3.16). I checked it wasn't luck with a second random seed and with my own recipe. Medium won every time.</p>
+  </div>
+
+  <div class="table-wrap wide">
+    <table>
+      <thead><tr><th>Recipe</th><th class="num">Small</th><th class="num">Medium</th><th class="num">Medium better by (95% CI)</th></tr></thead>
+      <tbody>
+        <tr><td class="model">Published</td><td class="num">14.28</td><td class="num">19.51</td><td class="num down">-5.23</td></tr>
+        <tr><td class="model">Paper's recipe</td><td class="num">15.39</td><td class="num">12.85</td><td class="num up">2.54 (2.00 to 3.16)</td></tr>
+        <tr><td class="model">Paper's recipe, seed 2</td><td class="num">14.86</td><td class="num">12.98</td><td class="num up">1.87 (1.43 to 2.34)</td></tr>
+        <tr><td class="model">My recipe (LR 1e-5, best epoch)</td><td class="num">19.61</td><td class="num">16.36</td><td class="num up">3.25 (1.77 to 5.00)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col">
+    <h2>Step 2: why did Medium lose? Overfitting</h2>
+    <p>My guess was that Medium was trained for too long. Fine-tuning all 769M weights on 11k clips gives a model a lot of room to memorize. The loss curves show exactly that:</p>
+  </div>
+
+  <figure class="wide"><div class="chart"><svg viewBox="0 0 660 300" role="img" aria-label="Cross-entropy loss by Epoch">
+<line class="grid" x1="56" y1="256.0" x2="510" y2="256.0"/>
+<text class="t-tick" x="48" y="260.0" text-anchor="end">0.00</text>
+<line class="grid" x1="56" y1="215.3" x2="510" y2="215.3"/>
+<text class="t-tick" x="48" y="219.3" text-anchor="end">0.10</text>
+<line class="grid" x1="56" y1="174.7" x2="510" y2="174.7"/>
+<text class="t-tick" x="48" y="178.7" text-anchor="end">0.20</text>
+<line class="grid" x1="56" y1="134.0" x2="510" y2="134.0"/>
+<text class="t-tick" x="48" y="138.0" text-anchor="end">0.30</text>
+<line class="grid" x1="56" y1="93.3" x2="510" y2="93.3"/>
+<text class="t-tick" x="48" y="97.3" text-anchor="end">0.40</text>
+<line class="grid" x1="56" y1="52.7" x2="510" y2="52.7"/>
+<text class="t-tick" x="48" y="56.7" text-anchor="end">0.50</text>
+<line class="grid" x1="56" y1="12.0" x2="510" y2="12.0"/>
+<text class="t-tick" x="48" y="16.0" text-anchor="end">0.60</text>
+<text class="t-tick" x="56.0" y="274" text-anchor="middle">1</text>
+<text class="t-tick" x="169.5" y="274" text-anchor="middle">2</text>
+<text class="t-tick" x="283.0" y="274" text-anchor="middle">3</text>
+<text class="t-tick" x="396.5" y="274" text-anchor="middle">4</text>
+<text class="t-tick" x="510.0" y="274" text-anchor="middle">5</text>
+<text class="t-note" x="283" y="294" text-anchor="middle">Epoch</text>
+<text class="t-note" x="12" y="134" transform="rotate(-90 12 134)" text-anchor="middle">Cross-entropy loss</text>
+<polyline class="ln s-grey dash" points="56.0,19.7 169.5,166.5 283.0,203.1 396.5,226.7 510.0,241.0"/>
+<circle class="pt s-grey" cx="56.0" cy="19.7" r="4"/>
+<circle class="pt s-grey" cx="169.5" cy="166.5" r="4"/>
+<circle class="pt s-grey" cx="283.0" cy="203.1" r="4"/>
+<circle class="pt s-grey" cx="396.5" cy="226.7" r="4"/>
+<circle class="pt s-grey" cx="510.0" cy="241.0" r="4"/>
+<polyline class="ln s-bad" points="56.0,118.5 169.5,124.6 283.0,121.8 396.5,114.1 510.0,105.9"/>
+<circle class="pt s-bad" cx="56.0" cy="118.5" r="4"/>
+<circle class="pt s-bad" cx="169.5" cy="124.6" r="4"/>
+<circle class="pt s-bad" cx="283.0" cy="121.8" r="4"/>
+<circle class="pt s-bad" cx="396.5" cy="114.1" r="4"/>
+<circle class="pt s-bad" cx="510.0" cy="105.9" r="4"/>
+<text class="t-end s-bad" x="520.0" y="109.9">Validation loss</text>
+<text class="t-end s-grey" x="520.0" y="245.0">Training loss</text>
+<line class="axis" x1="169.5" y1="124.6" x2="169.5" y2="90.6"/>
+<text class="t-val" x="169.5" y="85.6" text-anchor="middle">best: epoch 2 (0.32)</text>
+<line class="axis" x1="510.0" y1="105.9" x2="510.0" y2="81.9"/>
+<text class="t-val" x="510.0" y="76.9" text-anchor="middle">0.37</text>
+</svg></div><figcaption>Whisper Medium, full fine-tuning, my recipe. Training loss falls to 0.04 by epoch 5, but validation loss is lowest at epoch 2 (0.32) and then climbs: the model is memorizing the training clips.</figcaption></figure>
+
+  <div class="col">
+    <p>When I took the last epoch instead of the best one, my Medium went from 16.36% to 18.77% MER, close to the paper's 19.51%. Their released Small had trained for only about 1.3 epochs, before overfitting would kick in. Their Medium recipe was never released, so I can't prove this is what happened to them, but it's the most likely explanation.</p>
+    <blockquote><p>The "smaller model wins" result came from training past the best epoch. Picking the checkpoint on held-out data made it go away.</p></blockquote>
+
+    <h2>Step 3: control overfitting, then scale up</h2>
+    <p>LoRA freezes the pretrained weights and trains small low-rank matrices next to them, so there's much less to overfit. For Medium, LoRA at rank 128 beat full fine-tuning by 0.72 clean MER (CI 0.48 to 0.98), and more rank kept helping:</p>
+  </div>
+
+  <div class="table-wrap wide">
+    <table>
+      <thead><tr><th>Whisper Medium</th><th class="num">Clean MER (%)</th><th class="num">Paper-style MER (%)</th></tr></thead>
+      <tbody>
+        <tr><td class="model">Full fine-tuning</td><td class="num">8.98</td><td class="num">16.36</td></tr>
+        <tr><td class="model">LoRA rank 8</td><td class="num">9.61</td><td class="num">17.22</td></tr>
+        <tr><td class="model">LoRA rank 32</td><td class="num">8.71</td><td class="num">15.48</td></tr>
+        <tr class="best"><td class="model">LoRA rank 128</td><td class="num">8.26</td><td class="num">13.89</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col">
+    <p>With overfitting under control, bigger kept winning. Whisper Large-v3 with LoRA reached the lowest validation loss of any Whisper run, and beat Medium with LoRA by 0.74 clean MER (CI 0.48 to 1.00).</p>
+  </div>
+
+  <figure class="wide"><div class="chart"><svg viewBox="0 0 660 300" role="img" aria-label="Validation loss by Epoch">
+<line class="grid" x1="56" y1="241.6" x2="510" y2="241.6"/>
+<text class="t-tick" x="48" y="245.6" text-anchor="end">0.28</text>
+<line class="grid" x1="56" y1="184.2" x2="510" y2="184.2"/>
+<text class="t-tick" x="48" y="188.2" text-anchor="end">0.32</text>
+<line class="grid" x1="56" y1="126.8" x2="510" y2="126.8"/>
+<text class="t-tick" x="48" y="130.8" text-anchor="end">0.36</text>
+<line class="grid" x1="56" y1="69.4" x2="510" y2="69.4"/>
+<text class="t-tick" x="48" y="73.4" text-anchor="end">0.40</text>
+<line class="grid" x1="56" y1="12.0" x2="510" y2="12.0"/>
+<text class="t-tick" x="48" y="16.0" text-anchor="end">0.44</text>
+<text class="t-tick" x="56.0" y="274" text-anchor="middle">1</text>
+<text class="t-tick" x="169.5" y="274" text-anchor="middle">2</text>
+<text class="t-tick" x="283.0" y="274" text-anchor="middle">3</text>
+<text class="t-tick" x="396.5" y="274" text-anchor="middle">4</text>
+<text class="t-tick" x="510.0" y="274" text-anchor="middle">5</text>
+<text class="t-note" x="283" y="294" text-anchor="middle">Epoch</text>
+<text class="t-note" x="12" y="134" transform="rotate(-90 12 134)" text-anchor="middle">Validation loss</text>
+<polyline class="ln s-grey dash" points="56.0,29.2 169.5,70.8 283.0,62.2 396.5,49.3 510.0,29.2"/>
+<circle class="pt s-grey" cx="56.0" cy="29.2" r="4"/>
+<circle class="pt s-grey" cx="169.5" cy="70.8" r="4"/>
+<circle class="pt s-grey" cx="283.0" cy="62.2" r="4"/>
+<circle class="pt s-grey" cx="396.5" cy="49.3" r="4"/>
+<circle class="pt s-grey" cx="510.0" cy="29.2" r="4"/>
+<polyline class="ln s-bad dash" points="56.0,158.4 169.5,179.9 283.0,169.9 396.5,142.6 510.0,113.9"/>
+<circle class="pt s-bad" cx="56.0" cy="158.4" r="4"/>
+<circle class="pt s-bad" cx="169.5" cy="179.9" r="4"/>
+<circle class="pt s-bad" cx="283.0" cy="169.9" r="4"/>
+<circle class="pt s-bad" cx="396.5" cy="142.6" r="4"/>
+<circle class="pt s-bad" cx="510.0" cy="113.9" r="4"/>
+<polyline class="ln s-bad" points="56.0,159.8 169.5,177.1 283.0,161.3"/>
+<circle class="pt s-bad" cx="56.0" cy="159.8" r="4"/>
+<circle class="pt s-bad" cx="169.5" cy="177.1" r="4"/>
+<circle class="pt s-bad" cx="283.0" cy="161.3" r="4"/>
+<polyline class="ln s-acc" points="56.0,201.5 169.5,230.2 283.0,221.6"/>
+<circle class="pt s-acc" cx="56.0" cy="201.5" r="4"/>
+<circle class="pt s-acc" cx="169.5" cy="230.2" r="4"/>
+<circle class="pt s-acc" cx="283.0" cy="221.6" r="4"/>
+<text class="t-end s-grey" x="520.0" y="33.2">Small, full</text>
+<text class="t-end s-bad" x="520.0" y="117.9">Medium, full</text>
+<text class="t-end s-bad" x="293.0" y="181.3">Medium, LoRA r128</text>
+<text class="t-end s-acc" x="293.0" y="225.6">Large-v3, LoRA r128</text>
+</svg></div><figcaption>Validation loss per epoch. Dashed lines are full fine-tuning, solid lines are LoRA rank 128. Bigger models reach lower loss, and every run is best at epoch 2, which is why I always pick the checkpoint on dev.</figcaption></figure>
+
+  <div class="col">
+    <h2>Step 4: a speech LLM</h2>
+    <p>Qwen3-ASR-1.7B is a speech LLM: an audio encoder turns the sound into vectors, and a language model writes the transcript from them. Without any fine-tuning it already scored 10.66% clean MER, far ahead of Whisper Large-v3's 25.76%. I added LoRA (rank 128) to both the audio encoder and the language model:</p>
+    <pre><code><span class="cm"># scripts/train_qwen3asr.py: LoRA on the language model AND the audio encoder</span>
+llm = r"thinker\.model\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)"
+aud = r"thinker\.audio_tower\.layers\.\d+\.(self_attn\.(q|k|v|out)_proj|fc1|fc2)"
+targets = f"^({llm}|{aud})$"
+model = get_peft_model(model, LoraConfig(r=128, lora_alpha=256, lora_dropout=0.05,
+                                         target_modules=targets, bias="none"))</code></pre>
+    <p>Getting a 1.7B model to train on 12 GB took some work. The biggest fix was the loss. The built-in loss converted the scores for every position, audio included, across a 151k-word vocabulary, to 32-bit floats, and that spike ran out of memory. I wrote my own loss that only looks at the transcript tokens:</p>
+    <pre><code><span class="cm"># Loss only where there is a transcript token. The built-in loss upcast the logits for
+# every position (audio included, 151k-word vocabulary) to fp32: a ~1 GB spike, out of memory.</span>
+lg, lb = out.logits[:, :-1], labels[:, 1:]   <span class="cm"># predict token t+1 from tokens up to t</span>
+keep = lb != -100                            <span class="cm"># prompt and audio positions are masked</span>
+out["loss"] = F.cross_entropy(lg[keep].float(), lb[keep])</code></pre>
+    <p>Two more fixes: clips have different lengths, so PyTorch's memory cache kept growing past 12 GB and Windows quietly spilled into system RAM, which slowed training to a crawl. Capping PyTorch's share of the GPU fixed it. Gradient checkpointing (recomputing activations instead of storing them) did the rest. Peak memory ended up at 7.6 GB.</p>
+    <p>I swept the learning rate and picked it on dev:</p>
+  </div>
+
+  <figure class="wide"><div class="chart"><svg viewBox="0 0 660 300" role="img" aria-label="Dev MER (%) by Epoch">
+<line class="grid" x1="56" y1="239.7" x2="510" y2="239.7"/>
+<text class="t-tick" x="48" y="243.7" text-anchor="end">6</text>
+<line class="grid" x1="56" y1="199.1" x2="510" y2="199.1"/>
+<text class="t-tick" x="48" y="203.1" text-anchor="end">6.5</text>
+<line class="grid" x1="56" y1="158.4" x2="510" y2="158.4"/>
+<text class="t-tick" x="48" y="162.4" text-anchor="end">7</text>
+<line class="grid" x1="56" y1="117.7" x2="510" y2="117.7"/>
+<text class="t-tick" x="48" y="121.7" text-anchor="end">7.5</text>
+<line class="grid" x1="56" y1="77.1" x2="510" y2="77.1"/>
+<text class="t-tick" x="48" y="81.1" text-anchor="end">8</text>
+<line class="grid" x1="56" y1="36.4" x2="510" y2="36.4"/>
+<text class="t-tick" x="48" y="40.4" text-anchor="end">8.5</text>
+<text class="t-tick" x="56.0" y="274" text-anchor="middle">1</text>
+<text class="t-tick" x="283.0" y="274" text-anchor="middle">2</text>
+<text class="t-tick" x="510.0" y="274" text-anchor="middle">3</text>
+<text class="t-note" x="283" y="294" text-anchor="middle">Epoch</text>
+<text class="t-note" x="12" y="134" transform="rotate(-90 12 134)" text-anchor="middle">Dev MER (%)</text>
+<polyline class="ln s-acc" points="56.0,212.9 283.0,230.8 510.0,212.9"/>
+<circle class="pt s-acc" cx="56.0" cy="212.9" r="4"/>
+<circle class="pt s-acc" cx="283.0" cy="230.8" r="4"/>
+<circle class="pt s-acc" cx="510.0" cy="212.9" r="4"/>
+<polyline class="ln s-good" points="56.0,210.5 283.0,212.9 510.0,211.3"/>
+<circle class="pt s-good" cx="56.0" cy="210.5" r="4"/>
+<circle class="pt s-good" cx="283.0" cy="212.9" r="4"/>
+<circle class="pt s-good" cx="510.0" cy="211.3" r="4"/>
+<polyline class="ln s-grey" points="56.0,157.6 283.0,207.2 510.0,195.0"/>
+<circle class="pt s-grey" cx="56.0" cy="157.6" r="4"/>
+<circle class="pt s-grey" cx="283.0" cy="207.2" r="4"/>
+<circle class="pt s-grey" cx="510.0" cy="195.0" r="4"/>
+<polyline class="ln s-bad" points="56.0,25.0 283.0,123.4 510.0,123.4"/>
+<circle class="pt s-bad" cx="56.0" cy="25.0" r="4"/>
+<circle class="pt s-bad" cx="283.0" cy="123.4" r="4"/>
+<circle class="pt s-bad" cx="510.0" cy="123.4" r="4"/>
+<text class="t-end s-bad" x="520.0" y="127.4">2e-4</text>
+<text class="t-end s-grey" x="520.0" y="199.0">1e-4</text>
+<text class="t-end s-good" x="520.0" y="215.3">5e-5</text>
+<text class="t-end s-acc" x="520.0" y="230.3">2.5e-5 (picked)</text>
+</svg></div><figcaption>Qwen3-ASR-1.7B with LoRA r128, dev MER after each epoch. 2e-4 is clearly too high; 2.5e-5 had the best dev MER, so I used it. On test, every rate from 2.5e-5 to 5e-5 was a tie.</figcaption></figure>
+
+  <div class="col">
+    <p>With 5-beam search, the final model scored <strong>5.76% clean and 9.54% paper-style MER</strong>, beating my best Whisper by 1.61 clean MER (CI 1.24 to 2.10).</p>
+
+    <h3>What mattered</h3>
+    <p>To see which choices mattered, I changed one setting at a time from the final setup:</p>
+  </div>
+
+  <figure class="wide"><div class="chart"><svg viewBox="0 0 660 212" role="img" aria-label="0.6B model instead of 1.7B: +1.01 (95% CI 0.71 to 1.32); Audio encoder frozen: +0.46 (95% CI 0.19 to 0.75); LoRA rank 32 instead of 128: +0.01 (95% CI -0.25 to 0.24); +14,056 Common Voice clips: -0.02 (95% CI -0.27 to 0.21); Beam search, 5 beams: -0.44 (95% CI -0.70 to -0.22)">
+<line class="grid" x1="260.0" y1="8" x2="260.0" y2="178"/>
+<text class="t-tick" x="260.0" y="194" text-anchor="middle">-1</text>
+<line class="grid" x1="326.0" y1="8" x2="326.0" y2="178"/>
+<text class="t-tick" x="326.0" y="194" text-anchor="middle">-0.5</text>
+<line class="axis" x1="392.0" y1="8" x2="392.0" y2="178"/>
+<text class="t-tick" x="392.0" y="194" text-anchor="middle">+0</text>
+<line class="grid" x1="458.0" y1="8" x2="458.0" y2="178"/>
+<text class="t-tick" x="458.0" y="194" text-anchor="middle">+0.5</text>
+<line class="grid" x1="524.0" y1="8" x2="524.0" y2="178"/>
+<text class="t-tick" x="524.0" y="194" text-anchor="middle">+1</text>
+<line class="grid" x1="590.0" y1="8" x2="590.0" y2="178"/>
+<text class="t-tick" x="590.0" y="194" text-anchor="middle">+1.5</text>
+<text class="t-note" x="260.0" y="210">better</text>
+<text class="t-note" x="590.0" y="210" text-anchor="end">worse (clean MER points)</text>
+<text class="t-label" x="0" y="29">0.6B model instead of 1.7B</text>
+<line class="whisk s-bad" x1="485.7" y1="24" x2="566.2" y2="24"/>
+<circle class="pt s-bad" cx="525.3" cy="24" r="6"/>
+<text class="t-val" x="576.2" y="28">+1.01</text>
+<text class="t-label" x="0" y="63">Audio encoder frozen</text>
+<line class="whisk s-bad" x1="417.1" y1="58" x2="491.0" y2="58"/>
+<circle class="pt s-bad" cx="452.7" cy="58" r="6"/>
+<text class="t-val" x="501.0" y="62">+0.46</text>
+<text class="t-label" x="0" y="97">LoRA rank 32 instead of 128</text>
+<line class="whisk s-grey" x1="359.0" y1="92" x2="423.7" y2="92"/>
+<circle class="pt s-grey" cx="393.3" cy="92" r="6"/>
+<text class="t-val" x="433.7" y="96">+0.01</text>
+<text class="t-label" x="0" y="131">+14,056 Common Voice clips</text>
+<line class="whisk s-grey" x1="356.4" y1="126" x2="419.7" y2="126"/>
+<circle class="pt s-grey" cx="389.4" cy="126" r="6"/>
+<text class="t-val" x="429.7" y="130">-0.02</text>
+<text class="t-label" x="0" y="165">Beam search, 5 beams</text>
+<line class="whisk s-good" x1="299.6" y1="160" x2="363.0" y2="160"/>
+<circle class="pt s-good" cx="333.9" cy="160" r="6"/>
+<text class="t-val" x="373.0" y="164">-0.44</text>
+</svg></div><figcaption>Change in clean MER from the final setup (6.20% greedy), with 95% confidence intervals over speakers. Red is clearly worse, green clearly better, grey a tie.</figcaption></figure>
+
+  <div class="col">
+    <ul>
+      <li><strong>Model size matters.</strong> The 0.6B model is 1.01 worse after fine-tuning, and 3.19 worse without it.</li>
+      <li><strong>The audio encoder has to be adapted.</strong> Freezing it costs 0.46, so the model needs to relearn how mixed speech sounds, not just how to write it.</li>
+      <li><strong>Rank 32 ties rank 128</strong> with a quarter of the adapter size and less memory (6.7 vs 7.6 GB), so a cheaper adapter would do.</li>
+      <li><strong>More data didn't help.</strong> Adding 14,056 Cantonese clips from Common Voice changed nothing, for Whisper either.</li>
+      <li><strong>Beam search is free accuracy:</strong> 0.44 better with no extra training.</li>
+    </ul>
+
+    <h2>Results</h2>
+  </div>
+
+  <div class="table-wrap wide">
+    <table>
+      <thead><tr><th>Model</th><th>Adaptation</th><th class="num">Clean MER (%)</th><th class="num">Paper-style MER (%)</th></tr></thead>
+      <tbody>
+        <tr class="best"><td class="model">Qwen3-ASR-1.7B (mine)</td><td>LoRA r128, beam 5</td><td class="num">5.76</td><td class="num">9.54</td></tr>
+        <tr><td class="model">Whisper Large-v3</td><td>LoRA r128, beam 5</td><td class="num">7.38</td><td class="num">11.23</td></tr>
+        <tr><td class="model">Whisper Medium</td><td>Full, paper's recipe</td><td class="num">9.41</td><td class="num">12.85</td></tr>
+        <tr><td class="model">Qwen3-ASR-1.7B</td><td>None</td><td class="num">10.66</td><td class="num">22.73</td></tr>
+        <tr><td class="model">Whisper Small</td><td>Full, paper's recipe</td><td class="num">11.42</td><td class="num">15.39</td></tr>
+        <tr><td class="model">Whisper Small, published</td><td>Full</td><td class="num"></td><td class="num">14.28</td></tr>
+        <tr><td class="model">Whisper Large-v3</td><td>None</td><td class="num">25.76</td><td class="num">37.45</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col">
+    <p>Zero-shot Whisper fails in four typical ways: it translates English words into Chinese, translates the whole sentence into English, mishears the English ("Grand Canyon" became "Great Camel"), or rewrites Cantonese as Mandarin. The fine-tuned Qwen model got all four of my example clips exactly right.</p>
+
+    <h2>Live demo</h2>
+    <p>The <a href="https://whisper-cantonese-cs-web.vercel.app">demo</a> runs the fine-tuned model on my GPU through a FastAPI server, exposed with a Cloudflare tunnel, with a small front end on Vercel. You can play a test clip or send your own audio, and compare zero-shot Whisper Large-v3 with my model. It's only up while my desktop is running it.</p>
+
+    <h2>What I learned</h2>
+    <ul>
+      <li><strong>Pick checkpoints on held-out data.</strong> The paper's surprising result came from training past the best epoch, and fixing that flipped the conclusion.</li>
+      <li><strong>Measure uncertainty before ranking models.</strong> Two seeds of the exact same recipe differed by 0.55 clean MER, so I treat differences under about 0.3 as ties.</li>
+      <li><strong>Separate recognition from formatting.</strong> The paper's recipe improved Medium by 3.50 paper-style MER but made clean MER slightly worse (by 0.42). It was mostly teaching the dataset's writing conventions, not better listening.</li>
+      <li><strong>The training recipe matters as much as model size.</strong> My first recipe (learning rate 1e-5) undertrained Small, and the paper's recipe improved it by 3.33 clean MER.</li>
+    </ul>
+
+    <h2>Limitations and next steps</h2>
+    <ul>
+      <li>MCE is read speech, not conversation, and as in the paper every test speaker also appears in training.</li>
+      <li>The paper never released its split or its Medium recipe, so I compare against its reported numbers.</li>
+      <li>Next: a speaker-disjoint split, conversational speech, more seeds, and a smaller streaming model for live captions.</li>
+    </ul>
+  </div>
+
+  <footer class="foot">
+    <p>Built with PyTorch, <a href="https://github.com/huggingface/transformers">Transformers</a>, <a href="https://github.com/huggingface/peft">PEFT</a>, <a href="https://github.com/openai/whisper">Whisper</a> and <a href="https://arxiv.org/abs/2601.21337">Qwen3-ASR</a>. Data: MCE by Xie and Chen (<a href="https://arxiv.org/abs/2310.17953">arXiv:2310.17953</a>) and Common Voice. Final project for STAT UN3108, Applied Deep Learning and AI, Columbia University, Fall 2026. I used Claude to help write the training and analysis scripts and draft parts of this post.</p>
+  </footer>
+</main>
+</body>
+</html>
